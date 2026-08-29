@@ -18,7 +18,7 @@ export function SiteLogo({
 }: SiteLogoProps) {
     const landingHref =
         process.env.NODE_ENV === "production"
-            ? "https://mikeoss.com"
+            ? "https://www.abedi-tech.com"
             : "http://localhost:3000";
     const sizeClasses = {
         sm: "text-xl",
@@ -36,16 +36,15 @@ export function SiteLogo({
 
     const logo = (
         <h1
-            className={`flex items-center gap-1.5 ${sizeClasses[size]} font-light font-serif ${
-                animate ? "sidebar-fade-in" : ""
-            } ${className}`}
+            className={`flex items-center gap-1.5 ${sizeClasses[size]} font-light font-serif ${animate ? "sidebar-fade-in" : ""
+                } ${className}`}
         >
             <span
                 className={`inline-flex shrink-0 items-center leading-none ${iconClassName}`}
             >
                 <MikeIcon size={iconSizes[size]} />
             </span>
-            <span>Mike</span>
+            <span>LexHub</span>
         </h1>
     );
 

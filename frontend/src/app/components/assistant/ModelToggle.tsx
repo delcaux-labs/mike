@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
   ModelToggleUI,
   nearestReasoningLevelForModel,
@@ -276,10 +278,13 @@ export function ModelToggle({
       onReasoningChange(normalizedReasoningLevel);
     }
   }, [normalizedReasoningLevel, onReasoningChange, reasoningLevel]);
+  const { t } = useTranslation(["chat", "common"]);
+  const selectModelLabel = t("chat:select_model", "Select model");
+  const noModelsLabel = t("chat:no_models", "No Models");
   const selectedLabel = apiKeysLoading
-    ? (models.find((model) => model.id === value)?.label ?? "Select model")
+    ? (models.find((model) => model.id === value)?.label ?? selectModelLabel)
     : (selected?.label ??
-      (availableModels.length > 0 ? "Select model" : "No Models"));
+      (availableModels.length > 0 ? selectModelLabel : noModelsLabel));
   const emptyReason = noModelsReason(apiKeys, {
     openrouter: openRouterModels,
     vercel: vercelModels,
@@ -295,7 +300,7 @@ export function ModelToggle({
       loading={apiKeysLoading}
       compact={compact}
       modalInput={modalInput}
-      emptyLabel="No Models"
+      emptyLabel={noModelsLabel}
       onEmptyClick={
         onNoModelsClick ? () => onNoModelsClick(emptyReason) : undefined
       }

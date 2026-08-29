@@ -221,7 +221,10 @@ export function QuickActionsModal({
                   className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-700 transition-colors ${LIQUID_GLASS_MODAL_ROW_HOVER_CLASS}`}
                 >
                   <span className="min-w-0 flex-1 truncate font-medium">
-                    {action.name}
+                    {getWorkflowTitle(
+                      action.name?.trim() || action.workflow.title,
+                      t,
+                    )}
                   </span>
                   <span
                     className={
@@ -230,7 +233,9 @@ export function QuickActionsModal({
                         : "text-xs text-gray-400"
                     }
                   >
-                    {action.enabled ? "Active" : "Inactive"}
+                    {action.enabled
+                      ? t("common:status.active", "Active")
+                      : t("common:status.inactive", "Inactive")}
                   </span>
                 </button>
               ))

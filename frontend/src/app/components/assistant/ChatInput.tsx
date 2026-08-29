@@ -684,7 +684,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput(
                                                 : "hidden sm:inline"
                                         }
                                     >
-                                        Workflows
+                                        {t("chat:workflows", "Workflows")}
                                     </span>
                                 </button>
                             )}

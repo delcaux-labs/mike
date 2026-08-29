@@ -1,6 +1,8 @@
 "use client";
 
 import { PlusIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 
 interface Props {
     onBrowseAll: () => void;
@@ -13,6 +15,7 @@ export function AddDocButton({
     selectedDocIds = [],
     hideLabel = false,
 }: Props) {
+    const { t } = useTranslation(["chat", "common"]);
     return (
         <button
             type="button"
@@ -22,8 +25,8 @@ export function AddDocButton({
                     ? "text-gray-700 hover:text-gray-900"
                     : "text-gray-400 hover:text-gray-700"
             }`}
-            title="Add documents"
-            aria-label="Add documents"
+            title={t("chat:add_documents", "Add documents")}
+            aria-label={t("chat:add_documents", "Add documents")}
         >
             {selectedDocIds.length > 0 ? (
                 <span className="font-medium tabular-nums">
@@ -33,7 +36,9 @@ export function AddDocButton({
                 <PlusIcon className="h-4 w-4 shrink-0" />
             )}
             <span className={hideLabel ? "hidden" : "hidden sm:inline"}>
-                {selectedDocIds.length === 1 ? "Document" : "Documents"}
+                {selectedDocIds.length === 1
+                    ? t("chat:document", "Document")
+                    : t("chat:documents", "Documents")}
             </span>
         </button>
     );
