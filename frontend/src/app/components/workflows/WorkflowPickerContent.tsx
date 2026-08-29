@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { ChevronDown, X } from "lucide-react";
 import { SearchBar } from "@/app/components/ui/search-bar";
 import {
@@ -22,6 +24,7 @@ import {
     LIQUID_GLASS_MODAL_ROW_SELECTED_CLASS,
 } from "@/app/components/ui/liquid-surface";
 import { LIQUID_GLASS_SUBTLE_CLASS } from "@/shared/ui/LiquidGlassUI";
+import { getWorkflowTitle } from "@/app/lib/workflowTitle";
 
 type WorkflowPreviewMode = "auto" | "prompt" | "columns";
 type MobilePickerPane = "list" | "details";
@@ -55,6 +58,7 @@ export function WorkflowPickerContent({
     showTypeIcon = false,
     allowClearPreview = true,
 }: WorkflowPickerContentProps) {
+    const { t } = useTranslation(["workflows", "common"]);
     const selectedRowRef = useRef<HTMLButtonElement>(null);
     const selectedId = selected?.id ?? null;
     const [mobilePaneState, setMobilePaneState] = useState<{
@@ -85,6 +89,7 @@ export function WorkflowPickerContent({
         ? workflows.filter((workflow) =>
               [
                   workflow.metadata.title,
+                  getWorkflowTitle(workflow, t),
                   workflow.metadata.practice ?? "",
               ]
                   .join(" ")
@@ -180,7 +185,7 @@ export function WorkflowPickerContent({
                                                     : "text-gray-700"
                                             }`}
                                         >
-                                            {workflow.metadata.title}
+                                            {getWorkflowTitle(workflow, t)}
                                         </span>
                                         {showTypeIcon ? (
                                             <TypeIcon className="h-3.5 w-3.5 shrink-0 text-gray-400" />
@@ -226,6 +231,7 @@ function WorkflowPreview({
     allowClear: boolean;
     className?: string;
 }) {
+    const { t } = useTranslation(["workflows", "common"]);
     const resolvedMode =
         mode === "auto"
             ? workflow.metadata.type === "tabular"
@@ -241,7 +247,7 @@ function WorkflowPreview({
             >
                 <div className="flex h-9 shrink-0 items-center justify-between px-3">
                     <p className="min-w-0 flex-1 truncate text-xs font-medium text-gray-700">
-                        {workflow.metadata.title}
+                        {getWorkflowTitle(workflow, t)}
                     </p>
                     {allowClear ? (
                         <button

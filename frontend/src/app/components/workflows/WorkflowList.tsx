@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { ChevronDown, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import {
   deleteWorkflow,
@@ -34,6 +36,7 @@ import {
 import { workflowDetailPath } from "./workflowRoutes";
 import { ConfirmPopup } from "../popups/ConfirmPopup";
 import { WorkflowAddonPreviewModal } from "./WorkflowAddonPreviewModal";
+import { getWorkflowTitle, getWorkflowPackTitle } from "@/app/lib/workflowTitle";
 import { TableLoadMoreRow } from "@/app/components/shared/TableLoadMoreRow";
 import { userFacingApiError } from "@/app/lib/userFacingError";
 import {
@@ -92,6 +95,7 @@ export function WorkflowList({
   initialTab?: WorkflowListTab;
   packKey?: string | null;
 }) {
+  const { t } = useTranslation(["workflows", "common"]);
   const router = useRouter();
   const searchParams = useSearchParams();
   const [addons, setAddons] = useState<WorkflowAddon[]>([]);
@@ -514,6 +518,7 @@ export function WorkflowList({
 
       {activeTab === "addons" ? (
         <AddonTable
+          t={t}
           addons={visibleAddons}
           loading={loading}
           error={addonsError}
@@ -528,6 +533,7 @@ export function WorkflowList({
         />
       ) : (
         <WorkflowTable
+          t={t}
           key={activeTab}
           workflows={visibleWorkflows}
           loading={loading}
@@ -620,6 +626,7 @@ export function WorkflowList({
 }
 
 function WorkflowTable({
+  t,
   workflows,
   loading,
   error,
@@ -647,6 +654,7 @@ function WorkflowTable({
   loadMoreError,
   onLoadMore,
 }: {
+  t: any;
   workflows: Workflow[];
   loading: boolean;
   error: string;
@@ -919,22 +927,27 @@ function WorkflowTable({
                     : undefined
                 }
               >
-                <TablePrimaryCell
-                  label={workflow.metadata.title}
-                  selected={isSelected}
-                  onSelectionChange={() => toggleOne(workflow.id)}
-                  selectionIndicator={
-                    canDelete ? undefined : (
-                      <input
-                        type="checkbox"
-                        disabled
-                        className={TABLE_CHECKBOX_CLASS}
-                        title="Shared workflows cannot be deleted"
-                        aria-label={`Select ${workflow.metadata.title}`}
-                      />
-                    )
-                  }
-                />
+                {(() => {
+                  const displayTitle = getWorkflowTitle(workflow, t);
+                  return (
+                    <TablePrimaryCell
+                      label={displayTitle}
+                      selected={isSelected}
+                      onSelectionChange={() => toggleOne(workflow.id)}
+                      selectionIndicator={
+                        canDelete ? undefined : (
+                          <input
+                            type="checkbox"
+                            disabled
+                            className={TABLE_CHECKBOX_CLASS}
+                            title="Shared workflows cannot be deleted"
+                            aria-label={`Select ${displayTitle}`}
+                          />
+                        )
+                      }
+                    />
+                  );
+                })()}
                 <TableCell className="ml-auto w-28">
                   <span className="inline-flex items-center gap-1.5 text-xs text-gray-600">
                     <Icon className="h-3 w-3 shrink-0" />
@@ -982,6 +995,7 @@ function WorkflowTable({
 }
 
 function AddonTable({
+  t,
   addons,
   loading,
   error,
@@ -994,6 +1008,7 @@ function AddonTable({
   onOpen,
   onImport,
 }: {
+  t: any;
   addons: WorkflowAddon[];
   loading: boolean;
   error: string;
@@ -1082,6 +1097,7 @@ function AddonTable({
   function renderAddonRow(addon: WorkflowAddon, nested = false) {
     const Icon =
       addon.type === "tabular" ? TabularReviewSkeuoIcon : ChatSkeuoIcon;
+    const displayTitle = getWorkflowTitle(addon, t);
     return (
       <TableRow
         key={addon.id}
@@ -1090,7 +1106,7 @@ function AddonTable({
       >
         <TablePrimaryCell
           style={nested ? tableTreeCellStyle(1) : undefined}
-          label={addon.title}
+          label={displayTitle}
           selected={selectedIds.includes(addon.id)}
           onSelectionChange={() => toggleOne(addon.id)}
         />
@@ -1211,6 +1227,7 @@ function AddonTable({
                   pack.addons.some((addon) =>
                     selectedIds.includes(addon.id),
                   );
+                const displayPackTitle = getWorkflowPackTitle(pack.title, t);
                 return [
                   <TableRow
                     key={`${pack.key}:folder`}
@@ -1236,8 +1253,8 @@ function AddonTable({
                           onChange={() => togglePackSelection(pack.addons)}
                           onClick={(event) => event.stopPropagation()}
                           className={TABLE_CHECKBOX_CLASS}
-                          title={`Select ${pack.title}`}
-                          aria-label={`Select ${pack.title}`}
+                          title={`Select ${displayPackTitle}`}
+                          aria-label={`Select ${displayPackTitle}`}
                         />
                       }
                       label={
@@ -1246,8 +1263,8 @@ function AddonTable({
                             type="button"
                             aria-label={
                               expanded
-                                ? `Collapse ${pack.title}`
-                                : `Expand ${pack.title}`
+                                ? `Collapse ${displayPackTitle}`
+                                : `Expand ${displayPackTitle}`
                             }
                             onClick={(event) => {
                               event.stopPropagation();
@@ -1266,7 +1283,7 @@ function AddonTable({
                             className="mr-2 h-4 w-4 shrink-0"
                           />
                           <span className="truncate text-xs text-gray-700">
-                            {pack.title}
+                            {displayPackTitle}
                           </span>
                         </span>
                       }

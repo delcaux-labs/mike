@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import type { Workflow } from "../shared/types";
 import { workflowSlashCommand } from "./workflowSlashCommands";
 import { LIQUID_GLASS_TRANSLUCENT_CLASS } from "@/app/components/ui/liquid-surface";
+import { getWorkflowTitle } from "@/app/lib/workflowTitle";
 
 export const WORKFLOW_SLASH_MENU_ID = "workflow-slash-menu";
 
@@ -14,6 +17,7 @@ interface Props {
 }
 
 export function WorkflowSlashMenu({ workflows, activeIndex, onSelect }: Props) {
+    const { t } = useTranslation(["workflows", "common"]);
     const activeOptionRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
@@ -33,6 +37,7 @@ export function WorkflowSlashMenu({ workflows, activeIndex, onSelect }: Props) {
                 const trigger = workflowSlashCommand(workflow);
                 if (!trigger) return null;
                 const active = index === activeIndex;
+                const displayTitle = getWorkflowTitle(workflow, t);
                 return (
                     <button
                         ref={active ? activeOptionRef : undefined}
@@ -40,7 +45,7 @@ export function WorkflowSlashMenu({ workflows, activeIndex, onSelect }: Props) {
                         id={`${WORKFLOW_SLASH_MENU_ID}-${index}`}
                         type="button"
                         role="option"
-                        aria-label={`${trigger} ${workflow.metadata.title}`}
+                        aria-label={`${trigger} ${displayTitle}`}
                         aria-selected={active}
                         onClick={() => onSelect(workflow)}
                         className={`theme-dropdown-item flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
@@ -53,7 +58,7 @@ export function WorkflowSlashMenu({ workflows, activeIndex, onSelect }: Props) {
                             {trigger}
                         </span>
                         <span className="truncate text-gray-500">
-                            {workflow.metadata.title}
+                            {displayTitle}
                         </span>
                     </button>
                 );

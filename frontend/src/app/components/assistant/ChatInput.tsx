@@ -32,6 +32,7 @@ import {
     workflowSlashCommand,
 } from "./workflowSlashCommands";
 import { ApiKeyMissingPopup } from "../popups/ApiKeyMissingPopup";
+import { getWorkflowTitle } from "@/app/lib/workflowTitle";
 import {
     ModelToggle,
     type NoModelsReason,
@@ -447,7 +448,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput(
         if (!workflowSlashCommand(workflow)) return;
         setSelectedWorkflow({
             id: workflow.id,
-            title: workflow.metadata.title,
+            title: getWorkflowTitle(workflow, t),
         });
         setValue("");
         setSlashMenuDismissed(true);
@@ -760,7 +761,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput(
                 onSelect={(wf) => {
                     setSelectedWorkflow({
                         id: wf.id,
-                        title: wf.metadata.title,
+                        title: getWorkflowTitle(wf, t),
                     });
                     setWorkflowModalOpen(false);
                 }}

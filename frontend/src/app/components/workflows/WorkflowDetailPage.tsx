@@ -38,6 +38,7 @@ import { WFEditColumnModal } from "@/app/components/workflows/WFEditColumnModal"
 import { WFColumnViewModal } from "@/app/components/workflows/WFColumnViewModal";
 import { AddColumnModal } from "@/app/components/tabular/AddColumnModal";
 import type { ColumnConfig, Workflow } from "@/app/components/shared/types";
+import { getWorkflowTitle } from "@/app/lib/workflowTitle";
 import {
   formatIcon,
   formatIconClassName,
@@ -514,7 +515,7 @@ export function WorkflowDetailPage({ id, workflowType }: Props) {
           {
             label: (
               <span className="text-gray-900 truncate max-w-xs">
-                {workflow.metadata.title}
+                {getWorkflowTitle(workflow, t)}
               </span>
             ),
           },
@@ -599,7 +600,7 @@ export function WorkflowDetailPage({ id, workflowType }: Props) {
           resource={{ id, shared_with: workflowSharedWith }}
           fetchPeople={fetchWorkflowPeople}
           currentUserEmail={user?.email ?? null}
-          breadcrumb={["Workflows", workflow.metadata.title, "People"]}
+          breadcrumb={["Workflows", getWorkflowTitle(workflow, t), "People"]}
           onSharedWithChange={handleWorkflowSharedWithChange}
         />
       )}

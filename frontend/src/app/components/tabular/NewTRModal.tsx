@@ -24,6 +24,7 @@ import {
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
 import { isModelAvailable } from "@/app/lib/modelAvailability";
 import { NoModelsWarningPopup } from "../popups/NoModelsWarningPopup";
+import { getWorkflowTitle } from "@/app/lib/workflowTitle";
 
 const isDev = process.env.NODE_ENV !== "production";
 const devLog = (...args: Parameters<typeof console.log>) => {
@@ -272,7 +273,7 @@ export function NewTRModal({
         },
         ...workflows.map((workflow) => ({
             value: workflow.id,
-            label: workflow.metadata.title,
+            label: getWorkflowTitle(workflow, t),
         })),
     ];
     const projectOptions = projects.length

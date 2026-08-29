@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { Check, Code2, Plus } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -13,6 +15,7 @@ import {
 } from "@/app/components/ui/liquid-surface";
 import { Modal } from "../modals/Modal";
 import { FileTypeIcon } from "../shared/FileTypeIcon";
+import { getWorkflowTitle } from "@/app/lib/workflowTitle";
 
 type DetailView = "columns" | "skill" | "assets";
 
@@ -236,6 +239,7 @@ function WorkflowAddonPreviewDialog({
   onClose: () => void;
   onImport: (addon: WorkflowAddon) => Promise<void>;
 }) {
+  const { t } = useTranslation(["workflows", "common"]);
   const [view, setView] = useState<DetailView>(
     addon.type === "tabular" ? "columns" : "skill",
   );
@@ -264,11 +268,12 @@ function WorkflowAddonPreviewDialog({
             : []),
         ];
 
+  const displayTitle = getWorkflowTitle(addon, t);
   return (
     <Modal
       open
       onClose={onClose}
-      breadcrumbs={["Workflows", "Add-ons", addon.title]}
+      breadcrumbs={["Workflows", "Add-ons", displayTitle]}
       primaryAction={{
         label: importing ? "Importing…" : "Import",
         icon: <Plus className="h-4 w-4" />,
@@ -281,7 +286,7 @@ function WorkflowAddonPreviewDialog({
       <div className="flex min-h-0 flex-1 flex-col pb-3">
         <div className="flex shrink-0 items-start justify-between gap-4 pb-5">
           <h2 className="min-w-0 font-serif text-xl font-medium leading-tight tracking-tight text-gray-950">
-            {addon.title}
+            {displayTitle}
           </h2>
         </div>
         <section className="shrink-0">

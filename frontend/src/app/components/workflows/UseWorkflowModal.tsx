@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import type { Document, Workflow } from "../shared/types";
 import { createTabularReview, listWorkflows } from "@/app/lib/mikeApi";
 import { useRouter } from "next/navigation";
@@ -22,6 +24,7 @@ import {
 import { NoModelsWarningPopup } from "../popups/NoModelsWarningPopup";
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
 import { isModelAvailable } from "@/app/lib/modelAvailability";
+import { getWorkflowTitle } from "@/app/lib/workflowTitle";
 
 interface Props {
     workflow: Workflow | null;
@@ -30,13 +33,14 @@ interface Props {
 }
 
 function SelectedWorkflowSummary({ workflow }: { workflow: Workflow }) {
+    const { t } = useTranslation(["workflows", "common"]);
     return (
         <div className="mb-3 flex shrink-0 items-center justify-between gap-3">
             <span className="shrink-0 text-xs font-medium text-gray-700">
                 Selected workflow
             </span>
             <span className="min-w-0 flex-1 truncate text-right text-xs text-gray-500">
-                {workflow.metadata.title}
+                {getWorkflowTitle(workflow, t)}
             </span>
         </div>
     );
@@ -46,6 +50,7 @@ function SelectedWorkflowSummary({ workflow }: { workflow: Workflow }) {
 // UseWorkflowModal
 // ---------------------------------------------------------------------------
 export function UseWorkflowModal({ workflow, onClose, skipSelect = false }: Props) {
+    const { t } = useTranslation(["workflows", "common"]);
     const [screen, setScreen] = useState<"select" | "details" | "documents">("select");
     const [selected, setSelected] = useState<Workflow | null>(workflow);
     const [listSearch, setListSearch] = useState("");
@@ -265,7 +270,7 @@ export function UseWorkflowModal({ workflow, onClose, skipSelect = false }: Prop
                   >
                       Workflows
                   </button>,
-                  wf.metadata.title,
+                  getWorkflowTitle(wf, t),
                   wf.metadata.type === "assistant" ? "New Chat" : "New Review",
                   screen === "details" ? "Details" : "Attach Documents",
               ];

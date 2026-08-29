@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { Plus } from "lucide-react";
 import type { QuickAction, Workflow } from "../shared/types";
 import { Modal } from "../modals/Modal";
@@ -12,6 +14,7 @@ import { SearchBar } from "../ui/search-bar";
 import { listWorkflows } from "@/app/lib/mikeApi";
 import { userFacingApiError } from "@/app/lib/userFacingError";
 import { LIQUID_GLASS_MODAL_ROW_HOVER_CLASS } from "@/app/components/ui/liquid-surface";
+import { getWorkflowTitle } from "@/app/lib/workflowTitle";
 
 type Screen = "list" | "details" | "create";
 
@@ -35,6 +38,7 @@ export function QuickActionsModal({
   onCreate,
   onClose,
 }: QuickActionsModalProps) {
+  const { t } = useTranslation(["workflows", "common"]);
   const [screen, setScreen] = useState<Screen>("list");
   const [selected, setSelected] = useState<QuickAction | null>(null);
   const [workflows, setWorkflows] = useState<Workflow[]>([]);
@@ -239,7 +243,7 @@ export function QuickActionsModal({
           workflowId={workflowId}
           workflowOptions={availableWorkflows.map((workflow) => ({
             value: workflow.id,
-            label: workflow.metadata.title,
+            label: getWorkflowTitle(workflow, t),
           }))}
           prompt={prompt}
           documentUpload={documentUpload}
@@ -247,10 +251,10 @@ export function QuickActionsModal({
           onWorkflowChange={(value) => {
             setWorkflowId(value);
             if (!name.trim()) {
-              setName(
-                availableWorkflows.find((workflow) => workflow.id === value)
-                  ?.metadata.title ?? "",
+              const matched = availableWorkflows.find(
+                (workflow) => workflow.id === value,
               );
+              setName(matched ? getWorkflowTitle(matched, t) : "");
             }
           }}
           onPromptChange={setPrompt}
@@ -264,11 +268,11 @@ export function QuickActionsModal({
           workflowOptions={[
             {
               value: selected.workflow_id,
-              label: selected.workflow.title,
+              label: getWorkflowTitle(selected.workflow.title, t),
             },
             ...availableWorkflows.map((workflow) => ({
               value: workflow.id,
-              label: workflow.metadata.title,
+              label: getWorkflowTitle(workflow, t),
             })),
           ]}
           prompt={selected.prompt}
@@ -281,7 +285,10 @@ export function QuickActionsModal({
             setSelected({
               ...selected,
               workflow_id: workflow.id,
-              workflow: { id: workflow.id, title: workflow.metadata.title },
+              workflow: {
+                id: workflow.id,
+                title: getWorkflowTitle(workflow, t),
+              },
             });
           }}
           onPromptChange={(value) =>
