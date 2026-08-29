@@ -79,7 +79,7 @@ function ProfileDetailsForm({
         <OnboardingShell
             step={t("auth:onboarding.step1", "Step 1 of 2")}
             title={t("auth:onboarding.step1_title", "Tell us about you")}
-            description={t("auth:onboarding.step1_desc", "Add the details we should use across Mike.")}
+            description={t("auth:onboarding.step1_desc", "Add the details we should use across LexHub.")}
         >
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>

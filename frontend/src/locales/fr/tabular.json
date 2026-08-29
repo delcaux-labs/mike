@@ -61,7 +61,7 @@
     "add_tag": "Ajouter une étiquette…",
     "tag_hint": "Appuyez sur Entrée ou virgule pour ajouter une étiquette.",
     "prompt": "Invite",
-    "prompt_placeholder": "Rédigez l'invite d'analyse — décrivez ce que Mike doit extraire de chaque document pour cette colonne…",
+    "prompt_placeholder": "Rédigez l'invite d'analyse — décrivez ce que LexHub doit extraire de chaque document pour cette colonne…",
     "auto_generate": "Générer l'invite automatiquement",
     "no_preset": "Aucun préréglage",
     "presets": "Préréglages de colonne",

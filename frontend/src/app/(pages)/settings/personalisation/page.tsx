@@ -152,7 +152,7 @@ function PersonalisationForm({
                 <p className="text-sm text-gray-500">
                     {t(
                         "personalisation.description",
-                        "Tell Mike about your role and practice so responses can be tailored to your professional context.",
+                        "Tell LexHub about your role and practice so responses can be tailored to your professional context.",
                     )}
                 </p>
                 <SettingsSection>

@@ -47,7 +47,7 @@
     "theme_dark": "Dark",
     "theme_system": "System",
     "dark_mode": "Dark mode",
-    "dark_mode_desc": "Use a darker color palette throughout Mike."
+    "dark_mode_desc": "Use a darker color palette throughout LexHub."
   },
   "models": {
     "title": "Model Preferences",
@@ -73,7 +73,7 @@
   "personalisation": {
     "title": "Personalisation",
     "heading": "Professional Profile",
-    "description": "Customise how Mike tailors responses to your jurisdiction, practice setting, and legal specialisation.",
+    "description": "Customise how LexHub tailors responses to your jurisdiction, practice setting, and legal specialisation.",
     "saving": "Saving...",
     "saved": "Saved",
     "save_error": "Unable to save your personalisation settings",
@@ -154,7 +154,7 @@
   "privacy_data": {
     "title": "Privacy & Data",
     "export_title": "Export Data",
-    "export_desc": "Download an archive of your data stored in Mike.",
+    "export_desc": "Download an archive of your data stored in LexHub.",
     "export_chats": "Export Chats",
     "export_tabular": "Export Tabular Reviews",
     "export_account": "Export All Account Data",

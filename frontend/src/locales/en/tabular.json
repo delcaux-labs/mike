@@ -61,7 +61,7 @@
     "add_tag": "Add tag…",
     "tag_hint": "Press Enter or comma to add a tag.",
     "prompt": "Prompt",
-    "prompt_placeholder": "Write the analysis prompt — describe what Mike should extract from each document for this column…",
+    "prompt_placeholder": "Write the analysis prompt — describe what LexHub should extract from each document for this column…",
     "auto_generate": "Auto-Generate Prompt",
     "no_preset": "No Preset",
     "presets": "Column presets",

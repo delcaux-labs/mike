@@ -46,7 +46,7 @@ export default function AppearancePage() {
                             {t("appearance.dark_mode", "Dark mode")}
                         </p>
                         <p className="text-sm text-gray-500">
-                            {t("appearance.dark_mode_desc", "Use a darker color palette throughout Mike.")}
+                            {t("appearance.dark_mode_desc", "Use a darker color palette throughout LexHub.")}
                         </p>
                         {error && (
                             <p role="alert" className="text-xs text-red-600">

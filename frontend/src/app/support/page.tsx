@@ -47,7 +47,7 @@ export default function SupportPage() {
             {
                 value: "question",
                 label: t("auth:support.types.question", "Question"),
-                description: t("auth:support.types.question_desc", "Ask a question about using Mike"),
+                description: t("auth:support.types.question_desc", "Ask a question about using LexHub"),
             },
             {
                 value: "other",

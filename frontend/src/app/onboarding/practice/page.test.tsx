@@ -36,7 +36,7 @@ vi.mock("@/app/contexts/UserProfileContext", () => ({
 }));
 
 vi.mock("@/app/components/site-logo", () => ({
-    SiteLogo: () => <div>Mike</div>,
+    SiteLogo: () => <div>LexHub</div>,
 }));
 
 describe("OnboardingPracticePage", () => {

@@ -553,7 +553,7 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                     }
                                     placeholder={t(
                                         "tabular:add_column_modal.prompt_placeholder",
-                                        "Write the analysis prompt — describe what Mike should extract from each document for this column…",
+                                        "Write the analysis prompt — describe what LexHub should extract from each document for this column…",
                                     )}
                                     className="mt-2 min-h-36"
                                 />

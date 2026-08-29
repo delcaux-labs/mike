@@ -47,7 +47,7 @@
     "theme_dark": "Sombre",
     "theme_system": "Système",
     "dark_mode": "Mode sombre",
-    "dark_mode_desc": "Utiliser une palette de couleurs plus sombre dans toute l'application Mike."
+    "dark_mode_desc": "Utiliser une palette de couleurs plus sombre dans toute l'application LexHub."
   },
   "models": {
     "title": "Préférences des modèles",
@@ -73,7 +73,7 @@
   "personalisation": {
     "title": "Personnalisation",
     "heading": "Profil professionnel",
-    "description": "Personnalisez la façon dont Mike adapte ses réponses à votre juridiction, votre cadre d'exercice et votre spécialisation juridique.",
+    "description": "Personnalisez la façon dont LexHub adapte ses réponses à votre juridiction, votre cadre d'exercice et votre spécialisation juridique.",
     "saving": "Enregistrement...",
     "saved": "Enregistré",
     "save_error": "Impossible d'enregistrer vos paramètres de personnalisation",
@@ -154,7 +154,7 @@
   "privacy_data": {
     "title": "Confidentialité & Données",
     "export_title": "Exporter les données",
-    "export_desc": "Téléchargez une archive de vos données stockées dans Mike.",
+    "export_desc": "Téléchargez une archive de vos données stockées dans LexHub.",
     "export_chats": "Exporter les discussions",
     "export_tabular": "Exporter les revues tabulaires",
     "export_account": "Exporter toutes les données du compte",
