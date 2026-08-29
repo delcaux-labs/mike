@@ -74,6 +74,7 @@ export function usePersonalisationFields(
     initial: PersonalisationInitialValues,
     onFieldChange?: (field: PersonalisationField) => void,
 ) {
+    const { t } = useTranslation(["settings", "common"]);
     const commonAreas = initial.practiceAreas.filter((area) =>
         COMMON_PRACTICE_AREAS.includes(
             area as (typeof COMMON_PRACTICE_AREAS)[number],
@@ -159,9 +160,15 @@ export function usePersonalisationFields(
         details,
         invalidGroups,
         validationError: jurisdictionIncomplete
-            ? "Enter your jurisdiction of practice"
+            ? t(
+                  "personalisation.enter_jurisdiction",
+                  "Enter your jurisdiction of practice",
+              )
             : practiceAreasIncomplete
-              ? "Enter your other practice area"
+              ? t(
+                    "personalisation.enter_other_practice_area",
+                    "Enter your other practice area",
+                )
               : null,
         setJurisdictionChoice(value: string) {
             setJurisdictionChoiceState(value);
@@ -234,7 +241,7 @@ export function PersonalisationFields({
                 )}
                 options={PROFESSIONAL_TITLE_OPTIONS.map((title) => ({
                     value: title,
-                    label: title,
+                    label: t(`personalisation.titles.${title}`, title),
                 }))}
                 onChange={(value) =>
                     form.setProfessionalTitle(
@@ -253,7 +260,10 @@ export function PersonalisationFields({
                     "personalisation.practice_setting_placeholder",
                     "Select a professional setting",
                 )}
-                options={PRACTICE_SETTING_OPTIONS}
+                options={PRACTICE_SETTING_OPTIONS.map((opt) => ({
+                    value: opt.value,
+                    label: t(`personalisation.settings.${opt.value}`, opt.label),
+                }))}
                 onChange={(value) =>
                     form.setPracticeSetting(
                         value ? (value as PracticeSetting) : null,
@@ -282,7 +292,10 @@ export function PersonalisationFields({
                         })),
                         {
                             value: OTHER_JURISDICTION_OPTION,
-                            label: OTHER_JURISDICTION_OPTION,
+                            label: t(
+                                "personalisation.other",
+                                OTHER_JURISDICTION_OPTION,
+                            ),
                         },
                     ]}
                     onChange={form.setJurisdictionChoice}
@@ -338,7 +351,19 @@ export function PersonalisationFields({
                         >
                             <span className="truncate">
                                 {form.practiceAreas.length
-                                    ? `${form.practiceAreas.length} selected`
+                                    ? form.practiceAreas.length === 1
+                                        ? t(
+                                              "personalisation.selected_count_one",
+                                              "1 selected",
+                                          )
+                                        : t(
+                                              "personalisation.selected_count_other",
+                                              {
+                                                  count: form.practiceAreas
+                                                      .length,
+                                                  defaultValue: `${form.practiceAreas.length} selected`,
+                                              },
+                                          )
                                     : t(
                                           "personalisation.select_practice_areas",
                                           "Select practice areas",
@@ -359,7 +384,7 @@ export function PersonalisationFields({
                                 onCheckedChange={() => form.toggleArea(area)}
                                 onSelect={(event) => event.preventDefault()}
                             >
-                                {area}
+                                {t(`personalisation.areas.${area}`, area)}
                             </LiquidDropdownCheckboxItem>
                         ))}
                         <LiquidDropdownCheckboxItem
@@ -369,7 +394,7 @@ export function PersonalisationFields({
                             }
                             onSelect={(event) => event.preventDefault()}
                         >
-                            Other
+                            {t("personalisation.other", "Other")}
                         </LiquidDropdownCheckboxItem>
                     </LiquidDropdownContent>
                 </DropdownMenu>
@@ -380,16 +405,25 @@ export function PersonalisationFields({
                             <OptionPill
                                 key={area}
                                 onClick={() => form.toggleArea(area)}
-                                aria-label={`Remove ${area}`}
+                                aria-label={t("personalisation.remove_area", {
+                                    area: t(
+                                        `personalisation.areas.${area}`,
+                                        area,
+                                    ),
+                                    defaultValue: `Remove ${area}`,
+                                })}
                             >
-                                {area}
+                                {t(`personalisation.areas.${area}`, area)}
                                 <X className="h-3 w-3" />
                             </OptionPill>
                         ))}
                         {form.otherSelected && form.otherArea.trim() && (
                             <OptionPill
                                 onClick={() => form.setOtherSelected(false)}
-                                aria-label={`Remove ${form.otherArea.trim()}`}
+                                aria-label={t("personalisation.remove_area", {
+                                    area: form.otherArea.trim(),
+                                    defaultValue: `Remove ${form.otherArea.trim()}`,
+                                })}
                             >
                                 {form.otherArea.trim()}
                                 <X className="h-3 w-3" />
@@ -401,7 +435,10 @@ export function PersonalisationFields({
                 {form.otherSelected && (
                     <div className="mt-4">
                         <FieldLabelRow
-                            label="Other practice area"
+                            label={t(
+                                "personalisation.other_practice_area",
+                                "Other practice area",
+                            )}
                             htmlFor="other-practice-area"
                             status={statusFor?.("otherPracticeArea")}
                         />
@@ -412,7 +449,10 @@ export function PersonalisationFields({
                                 form.setOtherArea(event.target.value)
                             }
                             maxLength={100}
-                            placeholder="Enter your practice area"
+                            placeholder={t(
+                                "personalisation.other_practice_area_placeholder",
+                                "Enter your practice area",
+                            )}
                             className={`w-full ${authInputClassName}`}
                         />
                     </div>
@@ -449,6 +489,7 @@ function ProfileDropdown({
     onChange: (value: string) => void;
     maxHeight?: boolean;
 }) {
+    const { t } = useTranslation(["settings", "common"]);
     return (
         <div>
             <FieldLabelRow label={label} htmlFor={id} status={status} />
@@ -488,7 +529,7 @@ function ProfileDropdown({
                         }
                     >
                         <LiquidDropdownRadioItem value={NOT_SET_OPTION}>
-                            Not set
+                            {t("personalisation.not_set", "Not set")}
                         </LiquidDropdownRadioItem>
                         {options.map((option) => (
                             <LiquidDropdownRadioItem

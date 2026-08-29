@@ -68,7 +68,7 @@ function ProfileDetailsForm({
             setError(
                 submitError instanceof Error
                     ? submitError.message
-                    : "Unable to save your details",
+                    : t("auth:onboarding.error_saving_details", "Unable to save your details"),
             );
         } finally {
             setSubmitting(false);
@@ -90,6 +90,7 @@ function ProfileDetailsForm({
                         id="name"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
+                        placeholder={t("auth:onboarding.name_placeholder", "Enter your name")}
                         maxLength={200}
                         autoComplete="name"
                         className={`w-full ${authInputClassName}`}
@@ -106,6 +107,7 @@ function ProfileDetailsForm({
                         onChange={(event) =>
                             setOrganisation(event.target.value)
                         }
+                        placeholder={t("auth:onboarding.organisation_placeholder", "Enter your organisation")}
                         maxLength={200}
                         autoComplete="organization"
                         className={`w-full ${authInputClassName}`}

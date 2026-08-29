@@ -99,7 +99,7 @@ function PersonalisationForm({
                 );
                 if (latestSnapshotRef.current !== snapshot) return;
                 if (!success) {
-                    setError("Unable to save your personalisation settings");
+                    setError(t("personalisation.save_error", "Unable to save your personalisation settings"));
                     return;
                 }
                 setSavedField(field);

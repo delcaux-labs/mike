@@ -68,4 +68,23 @@ describe("OnboardingProfilePage", () => {
         expect(reloadProfile).toHaveBeenCalled();
         expect(push).toHaveBeenCalledWith("/onboarding/practice");
     });
+
+    it("renders in French when language is switched", async () => {
+        const { changeLanguage } = await import("@/i18n");
+        const { act } = await import("@testing-library/react");
+        act(() => {
+            changeLanguage("fr");
+        });
+        render(<OnboardingProfilePage />);
+
+        expect(screen.getByText("Étape 1 sur 2")).toBeInTheDocument();
+        expect(screen.getByText("Parlez-nous de vous")).toBeInTheDocument();
+        expect(screen.getByRole("textbox", { name: "Nom" })).toBeInTheDocument();
+        expect(screen.getByRole("textbox", { name: "Organisation" })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Continuer" })).toBeInTheDocument();
+
+        act(() => {
+            changeLanguage("en");
+        });
+    });
 });

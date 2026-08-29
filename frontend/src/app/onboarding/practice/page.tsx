@@ -57,7 +57,7 @@ function PracticeDetailsForm({
         if (saved) {
             router.replace("/assistant");
         } else {
-            setError("Unable to save your practice details");
+            setError(t("auth:onboarding.error_saving_practice", "Unable to save your practice details"));
             setSubmitting(false);
         }
     };
