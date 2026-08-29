@@ -81,6 +81,20 @@ export function parseOptionalReasoning(
   return { ok: true, value: value as ReasoningLevel };
 }
 
+export const SUPPORTED_CHAT_LOCALES = ["en", "fr"] as const;
+export type SupportedChatLocale = (typeof SUPPORTED_CHAT_LOCALES)[number];
+
+export function parseOptionalLocale(
+  value: unknown,
+): SupportedChatLocale | undefined {
+  if (typeof value === "string") {
+    const normalized = value.trim().toLowerCase();
+    if (normalized === "fr" || normalized.startsWith("fr-")) return "fr";
+    if (normalized === "en" || normalized.startsWith("en-")) return "en";
+  }
+  return undefined;
+}
+
 function parseMessageFiles(
   value: unknown,
   messageIndex: number,

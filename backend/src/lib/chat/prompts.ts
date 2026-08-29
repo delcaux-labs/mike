@@ -110,3 +110,14 @@ export function buildSystemPrompt(includeResearchTools = true): string {
 }
 
 export const SYSTEM_PROMPT = buildSystemPrompt(true);
+
+/**
+ * Returns a strict language instruction if the user's UI locale is French.
+ * Default English usage returns an empty string to avoid altering model behavior.
+ */
+export function buildLocaleInstruction(locale: string | undefined): string {
+    if (locale === "fr" || locale?.startsWith("fr-")) {
+        return "LANGUAGE:\nYou MUST reply in French (fr). This applies to all prose, headings, lists, and generated document content.";
+    }
+    return "";
+}

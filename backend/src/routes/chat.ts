@@ -22,6 +22,7 @@ import {
     parseChatMessages,
     parseOptionalAskInputsResponse,
     parseOptionalChatId,
+    parseOptionalLocale,
     parseOptionalModel,
     parseOptionalReasoning,
     parseOptionalProjectId,
@@ -450,10 +451,12 @@ chatRouter.post("/:chatId/generate-title", requireAuth, async (req, res) => {
                 detail: resolution.detail,
             });
         }
+        const locale = parseOptionalLocale(req.body?.locale);
         const title = await generateAssistantChatTitle({
             model: titleModelForChat(resolution.model, settings.title_model),
             message,
             apiKeys: settings.api_keys,
+            locale,
         });
 
         await db.from("chats").update({ title }).eq("id", chatId);
@@ -492,6 +495,7 @@ chatRouter.post("/", requireAuth, async (req, res) => {
     if (!parsedReasoning.ok) {
         return void res.status(400).json({ detail: parsedReasoning.detail });
     }
+    const locale = parseOptionalLocale(body.locale);
     const parsedAskInputsResponse = parseOptionalAskInputsResponse(
         body.ask_inputs_response,
     );
@@ -679,6 +683,8 @@ chatRouter.post("/", requireAuth, async (req, res) => {
         undefined,
         legalResearchUs,
         nonce,
+        "append",
+        locale,
     );
 
     const workflowStore = await buildWorkflowStore(userId, userEmail, db);
@@ -751,6 +757,7 @@ chatRouter.post("/", requireAuth, async (req, res) => {
                   model: titleModelForChat(selectedModel, titleModel),
                   message: titleMessage,
                   apiKeys,
+                  locale,
               })
                   .then(async (title) => {
                       const { error } = await db

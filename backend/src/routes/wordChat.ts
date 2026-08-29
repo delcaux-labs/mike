@@ -19,6 +19,7 @@ import {
   parseChatMessages,
   parseOptionalChatId,
   parseOptionalDocumentContext,
+  parseOptionalLocale,
   parseOptionalModel,
   parseOptionalReasoning,
   createReservedAssistantMessageUpdater,
@@ -822,6 +823,7 @@ wordChatRouter.post("/", requireAuth, async (req, res) => {
   if (!parsedReasoning.ok) {
     return void res.status(400).json({ detail: parsedReasoning.detail });
   }
+  const locale = parseOptionalLocale(body.locale);
   const parsedDocumentContext = parseOptionalDocumentContext(
     body.document_context,
   );
@@ -1044,6 +1046,7 @@ wordChatRouter.post("/", requireAuth, async (req, res) => {
     false,
     nonce,
     "replace",
+    locale,
   );
   const workflowStore = await buildWorkflowStore(userId, userEmail, db);
   const assistantMessageId = randomUUID();

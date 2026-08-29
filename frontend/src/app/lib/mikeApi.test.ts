@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AssistantEvent, Chat } from "@/app/components/shared/types";
+import { changeLanguage } from "@/i18n";
 
 import {
     MikeApiError,
@@ -752,10 +753,27 @@ describe("streamChat", () => {
         expect(init.signal).toBe(controller.signal);
         // The abort signal must not leak into the JSON payload.
         expect(JSON.parse(init.body as string)).toEqual({
+            locale: "en",
             messages: [{ role: "user", content: "hi" }],
             chat_id: "c1",
             model: "gemini-3-flash-preview",
         });
+    });
+
+    it("sends French locale when active language is French", async () => {
+        changeLanguage("fr");
+        fetchMock.mockResolvedValue(streamResponse([]));
+
+        await streamChat({
+            messages: [{ role: "user", content: "bonjour" }],
+        });
+
+        const { init } = lastFetchCall();
+        expect(JSON.parse(init.body as string)).toMatchObject({
+            locale: "fr",
+            messages: [{ role: "user", content: "bonjour" }],
+        });
+        changeLanguage("en");
     });
 
     it("returns the streaming Response body unconsumed", async () => {
@@ -790,6 +808,7 @@ describe("streamProjectChat", () => {
         expect(url).toBe("/api/projects/p1/chat");
         expect(init.signal).toBe(controller.signal);
         expect(JSON.parse(init.body as string)).toEqual({
+            locale: "en",
             messages: [{ role: "user", content: "hi" }],
             displayed_doc: { filename: "a.pdf", document_id: "d1" },
         });
@@ -813,6 +832,7 @@ describe("streamTabularChat", () => {
         const { url, init } = lastFetchCall();
         expect(url).toBe("/api/tabular-review/r1/chat");
         expect(JSON.parse(init.body as string)).toEqual({
+            locale: "en",
             messages: [{ role: "user", content: "summarize" }],
             review_title: "Leases",
             model: "openai-gpt-5.2",
@@ -1552,6 +1572,7 @@ describe("tabular review chats", () => {
         await streamTabularChat("r1", [{ role: "user", content: "q" }], "c9");
 
         expect(JSON.parse(lastFetchCall().init.body as string)).toEqual({
+            locale: "en",
             messages: [{ role: "user", content: "q" }],
             chat_id: "c9",
         });
@@ -2292,7 +2313,7 @@ describe("thin endpoint wrappers", () => {
                 generateChatTitle("c1", "first message", "gpt-5.6-terra"),
             url: "/chat/c1/generate-title",
             method: "POST",
-            body: { message: "first message", model: "gpt-5.6-terra" },
+            body: { message: "first message", model: "gpt-5.6-terra", locale: "en" },
         },
         // Tabular review
         {

@@ -18,12 +18,14 @@ import {
     AssistantStreamError,
     ASSISTANT_ERROR_MESSAGE,
     buildCancelledAssistantMessage,
+    buildLocaleInstruction,
     isAbortError,
     runLLMStream,
     stripTransientAssistantEvents,
     TABULAR_TOOLS,
     type ChatMessage,
     type TabularCellStore,
+    parseOptionalLocale,
     parseOptionalModel,
     parseOptionalReasoning,
 } from "../lib/chat";
@@ -2055,6 +2057,7 @@ function buildTabularMessages(
     messages: ChatMessage[],
     tabularStore: TabularCellStore,
     reviewTitle: string,
+    locale?: string,
 ): unknown[] {
     const docList = tabularStore.documents
         .map((d, i) => `- ROW:${i} "${d.filename}"`)
@@ -2063,7 +2066,7 @@ function buildTabularMessages(
         .map((c, i) => `- COL:${i} "${c.name}"`)
         .join("\n");
 
-    const systemContent = `You are Mike, an AI legal assistant. You are helping with the tabular review titled "${reviewTitle}".
+    let systemContent = `You are Mike, an AI legal assistant. You are helping with the tabular review titled "${reviewTitle}".
 
 The review extracts specific fields from multiple legal documents into a structured table.
 You do NOT have the cell content yet — call read_table_cells to fetch the cells you need before answering.
@@ -2093,6 +2096,11 @@ Rules:
 - Omit <CITATIONS> if you make no citations
 - Do not fabricate cell content
 - Answer in clear, concise prose. You may use markdown formatting.`;
+
+    const localeInstruction = buildLocaleInstruction(locale);
+    if (localeInstruction) {
+        systemContent += `\n\n${localeInstruction}`;
+    }
 
     const formatted: unknown[] = [{ role: "system", content: systemContent }];
     for (const msg of messages) {
@@ -2134,6 +2142,9 @@ tabularRouter.post("/:reviewId/chat", requireAuth, async (req, res) => {
     if (!parsedReasoning.ok) {
         return void res.status(400).json({ detail: parsedReasoning.detail });
     }
+    const locale = parseOptionalLocale(
+        (req.body as Record<string, unknown>)?.locale,
+    );
 
     const lastUser = [...(messages ?? [])]
         .reverse()
@@ -2290,6 +2301,7 @@ tabularRouter.post("/:reviewId/chat", requireAuth, async (req, res) => {
         messages,
         tabularStore,
         review.title || "Untitled Review",
+        locale,
     );
 
     res.setHeader("Content-Type", "text/event-stream");
@@ -2353,6 +2365,7 @@ tabularRouter.post("/:reviewId/chat", requireAuth, async (req, res) => {
                     projectName: clientProjectName ?? null,
                 },
                 api_keys,
+                locale,
             );
             if (title) {
                 await db
@@ -2554,8 +2567,13 @@ async function generateChatTitle(
     firstUserMessage: string,
     context?: { reviewTitle?: string | null; projectName?: string | null },
     apiKeys?: import("../lib/llm").UserApiKeys,
+    locale?: string,
 ): Promise<string | null> {
     try {
+        const isFrench = locale === "fr" || locale?.startsWith("fr-");
+        const langInstruction = isFrench
+            ? " The title MUST be written in French."
+            : "";
         const contextLines: string[] = [];
         if (context?.projectName)
             contextLines.push(`Project: ${context.projectName}`);
@@ -2567,7 +2585,7 @@ async function generateChatTitle(
 
         const raw = await completeText({
             model,
-            user: `${contextBlock}Generate a short title (4-6 words) for a chat that starts with the message below. The title should reflect the user's specific question, not the review or project name. Return only the title, no punctuation, no quotes:\n\n${firstUserMessage}`,
+            user: `${contextBlock}Generate a short title (4-6 words) for a chat that starts with the message below.${langInstruction} The title should reflect the user's specific question, not the review or project name. Return only the title, no punctuation, no quotes:\n\n${firstUserMessage}`,
             maxTokens: 64,
             apiKeys,
         });

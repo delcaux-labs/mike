@@ -13,7 +13,7 @@ import {
   MAX_ASK_INPUT_TEXT_LENGTH,
   devLog,
 } from "./types";
-import { buildSystemPrompt } from "./prompts";
+import { buildSystemPrompt, buildLocaleInstruction } from "./prompts";
 import { ACTIVE_WORD_DOCUMENT_LIVE_FILENAME } from "./wordPrompt";
 import { parseCitations, createCitation } from "./citations";
 import type { AssistantEvent } from "./streaming";
@@ -318,6 +318,7 @@ export function buildMessages(
   includeResearchTools = true,
   nonce?: string,
   systemPromptMode: "append" | "replace" = "append",
+  locale?: string,
 ) {
   const formatted: unknown[] = [];
   let systemContent =
@@ -327,6 +328,11 @@ export function buildMessages(
 
   if (systemPromptMode === "append" && systemPromptExtra) {
     systemContent += `\n\n${systemPromptExtra.trim()}`;
+  }
+
+  const localeInstruction = buildLocaleInstruction(locale);
+  if (localeInstruction) {
+    systemContent += `\n\n${localeInstruction}`;
   }
 
   if (docAvailability.length) {

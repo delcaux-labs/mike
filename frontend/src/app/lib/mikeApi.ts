@@ -5,6 +5,7 @@
 
 import { isPanelDocument } from "@/app/components/shared/types";
 import { authenticatedFetch } from "@/app/lib/authEvents";
+import i18n from "@/i18n";
 import type {
     AskInputResponseItem,
     AssistantEvent,
@@ -55,6 +56,10 @@ const isDev = process.env.NODE_ENV !== "production";
 const devLog = (...args: Parameters<typeof console.log>) => {
     if (isDev) console.log(...args);
 };
+
+function getActiveLocale(): "en" | "fr" {
+    return i18n.language?.startsWith("fr") ? "fr" : "en";
+}
 
 export class MikeApiError extends Error {
     status: number;
@@ -1500,7 +1505,7 @@ export async function generateChatTitle(
     return apiRequest<{ title: string }>(`/chat/${chatId}/generate-title`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, model }),
+        body: JSON.stringify({ message, model, locale: getActiveLocale() }),
     });
 }
 
@@ -1547,7 +1552,7 @@ export async function streamChat(payload: {
             "Content-Type": "application/json",
             Accept: "text/event-stream",
         },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ locale: getActiveLocale(), ...body }),
         signal,
     });
 }
@@ -1577,7 +1582,7 @@ export async function streamProjectChat(payload: {
             "Content-Type": "application/json",
             Accept: "text/event-stream",
         },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ locale: getActiveLocale(), ...body }),
         signal,
     });
 }
@@ -1759,6 +1764,7 @@ export async function streamTabularChat(
             project_name: context?.projectName ?? undefined,
             model,
             reasoning,
+            locale: getActiveLocale(),
         }),
         signal: signal ?? undefined,
     });

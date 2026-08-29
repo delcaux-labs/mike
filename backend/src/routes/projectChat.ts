@@ -25,6 +25,7 @@ import {
     parseOptionalAttachedDocuments,
     parseOptionalChatId,
     parseOptionalDisplayedDoc,
+    parseOptionalLocale,
     parseOptionalModel,
     parseOptionalReasoning,
     type ChatMessage,
@@ -73,6 +74,7 @@ projectChatRouter.post("/", requireAuth, async (req, res) => {
     if (!parsedReasoning.ok) {
         return void res.status(400).json({ detail: parsedReasoning.detail });
     }
+    const locale = parseOptionalLocale(body.locale);
     const parsedDisplayedDoc = parseOptionalDisplayedDoc(body.displayed_doc);
     if (!parsedDisplayedDoc.ok) {
         return void res.status(400).json({ detail: parsedDisplayedDoc.detail });
@@ -302,6 +304,8 @@ projectChatRouter.post("/", requireAuth, async (req, res) => {
         undefined,
         legalResearchUs,
         nonce,
+        "append",
+        locale,
     );
 
     const workflowStore = await buildWorkflowStore(userId, userEmail, db);
@@ -342,6 +346,7 @@ projectChatRouter.post("/", requireAuth, async (req, res) => {
                   model: titleModelForChat(selectedModel, titleModel),
                   message: titleMessage,
                   apiKeys,
+                  locale,
               })
                   .then(async (title) => {
                       const { error } = await db

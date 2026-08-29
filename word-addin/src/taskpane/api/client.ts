@@ -329,6 +329,7 @@ export async function streamWordChat(payload: {
   edit_apply_mode: "direct" | "approval";
   /** Declares that this pane executes client_tool_call frames. */
   client_tools?: boolean;
+  locale?: "en" | "fr";
   signal?: AbortSignal;
 }): Promise<Response> {
   const { signal, ...body } = payload;
