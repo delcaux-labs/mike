@@ -94,7 +94,7 @@ export function AskInputPopup({
 
     const firstUnresolvedId = useCallback(
         (resolvedId?: string) =>
-            event.items.find((item) => {
+            event.items.find((item: AskInputItem) => {
                 if (item.id === resolvedId) return false;
                 return !itemResolved(item);
             })?.id ?? null,

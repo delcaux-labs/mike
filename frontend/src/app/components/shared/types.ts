@@ -1,18 +1,113 @@
-// Shared TypeScript types for Mike AI legal assistant
+export type SourceDocumentType =
+    | "docx"
+    | "pdf"
+    | "spreadsheet"
+    | "case"
+    | "legislation";
 
-import type {
-    SourceDocument,
-    SourceDocumentAction,
-    SourceDocumentMetadata,
-    SourceDocumentQuote,
-    SourceDocumentType,
-    SourceSubdocument,
-} from "../../../../../backend/src/lib/sourceDocuments";
-import type {
-    AskInputItem as SharedAskInputItem,
-    AskInputResponseItem as SharedAskInputResponseItem,
-    AskInputsEvent as SharedAskInputsEvent,
-} from "../../../../../backend/src/lib/chat/types";
+export type SourceDocumentMetadata = {
+    label: string;
+    value: string;
+    format?: "date";
+};
+
+export type SourceDocumentAction = {
+    type: "download" | "link";
+    url: string;
+    label: string;
+    title?: string;
+};
+
+export type SourceDocumentQuote = {
+    quote: string;
+    verification?: {
+        verified: boolean;
+        source_excerpt?: string;
+        start_char?: number;
+        end_char?: number;
+    };
+    target: {
+        page?: number | string;
+        sheet?: string;
+        cell?: string;
+        subdocument_id?: string;
+    };
+};
+
+export type SourceSubdocument = {
+    document_id: string;
+    title: string;
+    type: "html";
+    html?: string | null;
+    text?: string | null;
+};
+
+export type SourceDocument = {
+    document_id: string;
+    title: string;
+    type: SourceDocumentType;
+    metadata: SourceDocumentMetadata[];
+    actions?: SourceDocumentAction[];
+    quotes: SourceDocumentQuote[];
+    subdocuments?: SourceSubdocument[];
+    version_id?: string | null;
+    version_number?: number | null;
+};
+
+export type AskInputOption = {
+    value: string;
+};
+
+export type AskInputItem =
+    | {
+          id: string;
+          kind: "choice";
+          question: string;
+          options: AskInputOption[];
+          allow_other: boolean;
+          other_label: string;
+          response_prefix?: string;
+      }
+    | {
+          id: string;
+          kind: "text";
+          question: string;
+          response_prefix?: string;
+      }
+    | {
+          id: string;
+          kind: "documents";
+          document_types: string[];
+          response_prefix?: string;
+      };
+
+export type AskInputsEvent = {
+    type: "ask_inputs";
+    items: AskInputItem[];
+};
+
+export type AskInputResponseItem =
+    | {
+          id: string;
+          kind: "choice";
+          question: string;
+          answer?: string;
+          skipped?: boolean;
+      }
+    | {
+          id: string;
+          kind: "text";
+          question: string;
+          answer?: string;
+          skipped?: boolean;
+      }
+    | {
+          id: string;
+          kind: "documents";
+          filenames: string[];
+          skipped?: boolean;
+      };
+
 
 export interface Folder {
     id: string;
@@ -144,10 +239,6 @@ export interface EditAnnotation {
     reason?: string;
     status: "pending" | "accepted" | "rejected";
 }
-
-export type AskInputItem = SharedAskInputItem;
-export type AskInputResponseItem = SharedAskInputResponseItem;
-export type AskInputsEvent = SharedAskInputsEvent;
 
 export type AskInputsResponseEvent = {
     type: "ask_inputs_response";
