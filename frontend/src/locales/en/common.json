@@ -60,5 +60,22 @@
   "empty": {
     "no_results": "No results found",
     "no_items": "No items yet"
-  }
+  },
+  "upload": "Upload",
+  "uploading": "Uploading...",
+  "create": "Create",
+  "save": "Save",
+  "saving": "Saving...",
+  "saved": "Saved",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "back": "Back",
+  "next": "Next",
+  "delete": "Delete",
+  "edit": "Edit",
+  "update": "Update",
+  "updating": "Updating...",
+  "updated": "Updated",
+  "details": "Details",
+  "or": "or"
 }

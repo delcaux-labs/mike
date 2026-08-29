@@ -59,8 +59,20 @@ export default function LoginPage() {
             setError(
                 knownErrorCodeMessage(
                     error,
-                    LOGIN_ERROR_MESSAGES,
-                    "Unable to log in right now. Please try again.",
+                    {
+                        invalid_credentials: t(
+                            "auth:login.errors.invalid_credentials",
+                            LOGIN_ERROR_MESSAGES.invalid_credentials,
+                        ),
+                        email_not_confirmed: t(
+                            "auth:login.errors.email_not_confirmed",
+                            LOGIN_ERROR_MESSAGES.email_not_confirmed,
+                        ),
+                    },
+                    t(
+                        "auth:login.errors.fallback",
+                        "Unable to log in right now. Please try again.",
+                    ),
                 ),
             );
         } finally {

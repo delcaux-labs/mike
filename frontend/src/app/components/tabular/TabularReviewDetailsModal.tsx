@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { Modal } from "../modals/Modal";
 import { ModalSelect } from "../modals/ModalSelect";
 import { FieldLabel, FormTextInput } from "../ui/form-field";
@@ -29,6 +31,7 @@ export function TabularReviewDetailsModal({
     onClose,
     onSave,
 }: TabularReviewDetailsModalProps) {
+    const { t } = useTranslation(["tabular", "common"]);
     const [titleDraft, setTitleDraft] = useState("");
     const [underProject, setUnderProject] = useState(false);
     const [selectedProjectId, setSelectedProjectId] = useState("");
@@ -90,7 +93,12 @@ export function TabularReviewDetailsModal({
             });
             setSaved(true);
         } catch {
-            setError("Could not update tabular review details.");
+            setError(
+                t(
+                    "tabular:details_modal.error_update",
+                    "Could not update tabular review details.",
+                ),
+            );
         } finally {
             setSaving(false);
         }
@@ -101,21 +109,25 @@ export function TabularReviewDetailsModal({
             open={open}
             onClose={onClose}
             breadcrumbs={[
-                "Tabular Reviews",
-                review.title || "Untitled Review",
-                "Details",
+                t("tabular:title_plural", "Tabular Reviews"),
+                review.title || t("common:untitled", "Untitled Review"),
+                t("common:details", "Details"),
             ]}
             footerStatus={
                 error ? (
                     <span className="text-sm text-red-600">{error}</span>
                 ) : saved ? (
-                    <span className="text-sm text-gray-400">Updated</span>
+                    <span className="text-sm text-gray-400">
+                        {t("common:updated", "Updated")}
+                    </span>
                 ) : null
             }
             primaryAction={
                 canEdit
                     ? {
-                          label: saving ? "Saving..." : "Save",
+                          label: saving
+                              ? t("common:saving", "Saving...")
+                              : t("common:save", "Save"),
                           onClick: () => void handleSave(),
                           disabled:
                               saving ||
@@ -130,7 +142,7 @@ export function TabularReviewDetailsModal({
             <div className="space-y-6">
                 <div>
                     <FieldLabel htmlFor="tabular-review-details-title">
-                        Review name
+                        {t("tabular:details_modal.name_label", "Review name")}
                     </FieldLabel>
                     <FormTextInput
                         id="tabular-review-details-title"
@@ -141,7 +153,10 @@ export function TabularReviewDetailsModal({
                             setSaved(false);
                             setError(null);
                         }}
-                        placeholder="Review name"
+                        placeholder={t(
+                            "tabular:details_modal.name_label",
+                            "Review name",
+                        )}
                         variant="minimal"
                         className="placeholder:text-gray-400"
                         disabled={!canEdit || saving}
@@ -151,7 +166,9 @@ export function TabularReviewDetailsModal({
 
                 {!lockProject && (
                     <div className="space-y-3">
-                        <FieldLabel as="p">Project</FieldLabel>
+                        <FieldLabel as="p">
+                            {t("tabular:details_modal.project_label", "Project")}
+                        </FieldLabel>
                         <ToggleSwitch
                             checked={underProject}
                             disabled={!canEdit || saving}
@@ -162,7 +179,10 @@ export function TabularReviewDetailsModal({
                                 setError(null);
                             }}
                         >
-                            Move under a project
+                            {t(
+                                "tabular:details_modal.move_under_project",
+                                "Move under a project",
+                            )}
                         </ToggleSwitch>
 
                         {underProject && (
@@ -175,7 +195,10 @@ export function TabularReviewDetailsModal({
                                     setSaved(false);
                                     setError(null);
                                 }}
-                                placeholder="Select project..."
+                                placeholder={t(
+                                    "tabular:details_modal.select_project",
+                                    "Select project...",
+                                )}
                                 disabled={
                                     !canEdit || saving || projects.length === 0
                                 }

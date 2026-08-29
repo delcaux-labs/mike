@@ -7,6 +7,8 @@ import {
     useRef,
     useState,
 } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -128,6 +130,7 @@ export function TRSidePanel({
     citationDocumentId,
     citationRef,
 }: Props) {
+    const { t } = useTranslation(["tabular", "documents", "common"]);
     const sortedColumns = [...columns].sort((a, b) => a.index - b.index);
     const currentPos = sortedColumns.findIndex((c) => c.index === column.index);
     const previousColumn =
@@ -497,7 +500,7 @@ export function TRSidePanel({
                                 </div>
                                 <div>
                                     <div className="mb-3 text-xs font-medium text-gray-900">
-                                        Version
+                                        {t("documents:table.version", "Version")}
                                     </div>
                                     <div className="min-h-6 text-xs leading-6 text-gray-800">
                                         V{activeVersionNumber}
@@ -510,8 +513,8 @@ export function TRSidePanel({
                                 <div className="mb-4">
                                     <div className="mb-3 text-xs font-medium text-gray-900">
                                         {row.row_type === "folder"
-                                            ? "Folder"
-                                            : "Document"}
+                                            ? t("documents:library.folder", "Folder")
+                                            : t("tabular:document", "Document")}
                                     </div>
                                     {row.row_type === "folder" ? (
                                         <div>
@@ -610,7 +613,7 @@ export function TRSidePanel({
                                 {/* Column field */}
                                 <div className="mb-4">
                                     <div className="mb-3 text-xs font-medium text-gray-900">
-                                        Column
+                                        {t("tabular:columns", "Column")}
                                     </div>
                                     <div className="min-h-6 truncate text-xs leading-6 text-gray-800">
                                         {column.name}
@@ -621,7 +624,7 @@ export function TRSidePanel({
                                 {cell.content?.flag && (
                                     <div className="mb-5">
                                         <h4 className="mb-2 text-xs font-medium text-gray-900">
-                                            Flag
+                                            {t("tabular:flags", "Flag")}
                                         </h4>
                                         <span
                                             className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${FLAG_BADGE[cell.content.flag] ?? FLAG_BADGE.grey}`}
@@ -637,7 +640,7 @@ export function TRSidePanel({
                                 {/* Results */}
                                 <div className="mb-6">
                                     <h4 className="mb-2 text-xs font-medium text-gray-900">
-                                        Results
+                                        {t("tabular:cell_summary", "Results")}
                                     </h4>
                                     <div className="text-xs leading-relaxed text-gray-700">
                                         <MarkdownContent
@@ -654,7 +657,7 @@ export function TRSidePanel({
                                 {cell.content?.reasoning && (
                                     <div>
                                         <h4 className="mb-2 text-xs font-medium text-gray-900">
-                                            Reasoning
+                                            {t("tabular:cell_reasoning", "Reasoning")}
                                         </h4>
                                         <div className="text-xs leading-relaxed text-gray-700">
                                             <MarkdownContent

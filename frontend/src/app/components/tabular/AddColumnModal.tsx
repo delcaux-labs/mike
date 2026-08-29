@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { ChevronDown, Plus, X } from "lucide-react";
 import type { ColumnConfig, ColumnFormat } from "../shared/types";
 import { generateTabularColumnPrompt } from "@/app/lib/mikeApi";
@@ -43,6 +45,7 @@ interface Props {
 }
 
 export function AddColumnModal({ open, existingCount, onClose, onAdd, editingColumn, onSave, onDelete }: Props) {
+    const { t } = useTranslation(["tabular", "common"]);
     const isEditing = !!editingColumn;
     const formId = "add-column-modal-form";
     const [columns, setColumns] = useState<ColumnDraft[]>([{ ...EMPTY_DRAFT }]);
@@ -217,22 +220,29 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
             open={open}
             onClose={handleClose}
             breadcrumbs={[
-                "Tabular Review",
-                isEditing ? "Edit column" : "New column",
+                t("tabular:title", "Tabular Review"),
+                isEditing
+                    ? t("tabular:add_column_modal.edit_title", "Edit Column")
+                    : t("tabular:add_column_modal.title", "Add Columns"),
             ]}
             primaryAction={{
-                label: isEditing ? "Save changes" : "Add columns",
+                label: isEditing
+                    ? t("tabular:add_column_modal.save_changes", "Save changes")
+                    : t("tabular:add_columns", "Add columns"),
                 type: "submit",
                 form: formId,
                 disabled: columns.some(
                     (col) => !col.name.trim() || !col.prompt.trim(),
                 ),
             }}
-            cancelAction={{ label: "Cancel", onClick: handleClose }}
+            cancelAction={{
+                label: t("common:cancel", "Cancel"),
+                onClick: handleClose,
+            }}
             secondaryAction={
                 isEditing && onDelete
                     ? {
-                          label: "Delete",
+                          label: t("common:delete", "Delete"),
                           variant: "danger",
                           onClick: onDelete,
                       }
@@ -275,7 +285,11 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                                         className={`h-4 w-4 shrink-0 text-gray-600 transition-transform ${isCollapsed ? "-rotate-90" : ""}`}
                                                     />
                                                     <h3 className="font-serif text-2xl text-gray-950">
-                                                        Column {index + 1}
+                                                        {t(
+                                                            "tabular:add_column_modal.column_number",
+                                                            "Column {{number}}",
+                                                            { number: index + 1 },
+                                                        )}
                                                     </h3>
                                                 </button>
                                                 {columns.length > 1 && (
@@ -285,7 +299,10 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                                             removeColumn(index)
                                                         }
                                                         className="rounded-lg p-1.5 text-gray-300 transition-colors hover:bg-gray-100 hover:text-gray-500"
-                                                        aria-label="Remove column"
+                                                        aria-label={t(
+                                                            "tabular:add_column_modal.remove_column",
+                                                            "Remove column",
+                                                        )}
                                                     >
                                                         <X className="h-4 w-4" />
                                                     </button>
@@ -294,7 +311,10 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                             {!isCollapsed && (
                                                 <>
                                             <FieldLabel htmlFor={nameInputId}>
-                                                Column title
+                                                {t(
+                                                    "tabular:add_column_modal.column_title",
+                                                    "Column title",
+                                                )}
                                             </FieldLabel>
                                 {/* Name row */}
                                 <div className="flex items-start gap-2">
@@ -330,7 +350,10 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                                         : {}),
                                                 });
                                             }}
-                                            placeholder="Column name"
+                                            placeholder={t(
+                                                "tabular:add_column_modal.column_name_placeholder",
+                                                "Column name",
+                                            )}
                                             className="flex-1"
                                             autoFocus={index === 0}
                                         />
@@ -343,7 +366,10 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                                         : index,
                                                 )
                                             }
-                                            title="Column presets"
+                                            title={t(
+                                                "tabular:add_column_modal.presets",
+                                                "Column presets",
+                                            )}
                                             className="mt-1.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700"
                                         >
                                             <ChevronDown
@@ -360,7 +386,10 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                                     }}
                                                     className="theme-dropdown-item w-full border-b border-gray-100 px-3 py-2 text-left text-sm text-gray-400 transition-colors"
                                                 >
-                                                    No Preset
+                                                    {t(
+                                                        "tabular:add_column_modal.no_preset",
+                                                        "No Preset",
+                                                    )}
                                                 </button>
                                                 {PROMPT_PRESETS.map(
                                                     (preset) => (
@@ -399,7 +428,7 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                 {/* Format */}
                                 <div className="mt-4">
                                     <FieldLabel htmlFor={formatInputId}>
-                                        Format
+                                        {t("tabular:add_column_modal.format", "Format")}
                                     </FieldLabel>
                                     <ModalSelect
                                         id={formatInputId}
@@ -424,7 +453,7 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                 {column.format === "tag" && (
                                     <div className="mt-3">
                                         <FieldLabel htmlFor={tagInputId}>
-                                            Tags
+                                            {t("tabular:add_column_modal.tags", "Tags")}
                                         </FieldLabel>
                                         <div
                                             className={`mt-1 flex flex-wrap gap-1.5 rounded-xl px-2 py-1.5 ${LIQUID_GLASS_SUBTLE_CLASS} backdrop-blur-xl`}
@@ -470,12 +499,18 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                                     handleTagKeyDown(e, index)
                                                 }
                                                 onBlur={() => commitTag(index)}
-                                                placeholder="Add tag…"
+                                                placeholder={t(
+                                                    "tabular:add_column_modal.add_tag",
+                                                    "Add tag…",
+                                                )}
                                                 className="min-w-[80px] flex-1 bg-transparent font-sans text-sm text-gray-700 shadow-none placeholder:text-gray-400"
                                             />
                                         </div>
                                         <p className="mt-1 text-xs text-gray-400">
-                                            Press Enter or comma to add a tag.
+                                            {t(
+                                                "tabular:add_column_modal.tag_hint",
+                                                "Press Enter or comma to add a tag.",
+                                            )}
                                         </p>
                                     </div>
                                 )}
@@ -483,7 +518,7 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                 {/* Prompt */}
                                 <div className="mt-4 flex items-center justify-between">
                                     <FieldLabel htmlFor={promptInputId}>
-                                        Prompt
+                                        {t("tabular:add_column_modal.prompt", "Prompt")}
                                     </FieldLabel>
                                     <button
                                         type="button"
@@ -501,7 +536,10 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                         ) : (
                                             <Plus className="h-4 w-4" />
                                         )}
-                                        Auto-Generate Prompt
+                                        {t(
+                                            "tabular:add_column_modal.auto_generate",
+                                            "Auto-Generate Prompt",
+                                        )}
                                     </button>
                                 </div>
                                 <ModalTextarea
@@ -513,7 +551,10 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                             prompt: e.target.value,
                                         })
                                     }
-                                    placeholder="Write the analysis prompt — describe what Mike should extract from each document for this column…"
+                                    placeholder={t(
+                                        "tabular:add_column_modal.prompt_placeholder",
+                                        "Write the analysis prompt — describe what Mike should extract from each document for this column…",
+                                    )}
                                     className="mt-2 min-h-36"
                                 />
                                                 </>
@@ -531,7 +572,7 @@ export function AddColumnModal({ open, existingCount, onClose, onAdd, editingCol
                                 className="inline-flex items-center gap-1.5 text-sm text-gray-500 transition-colors hover:text-gray-900"
                             >
                                 <Plus className="h-4 w-4" />
-                                Add another column
+                                {t("tabular:add_another_column", "Add another column")}
                             </button>
                         )}
                 </div>

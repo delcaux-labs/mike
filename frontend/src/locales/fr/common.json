@@ -60,5 +60,22 @@
   "empty": {
     "no_results": "Aucun résultat trouvé",
     "no_items": "Aucun élément pour l'instant"
-  }
+  },
+  "upload": "Importer",
+  "uploading": "Importation en cours...",
+  "create": "Créer",
+  "save": "Enregistrer",
+  "saving": "Enregistrement...",
+  "saved": "Enregistré",
+  "cancel": "Annuler",
+  "confirm": "Confirmer",
+  "back": "Retour",
+  "next": "Suivant",
+  "delete": "Supprimer",
+  "edit": "Modifier",
+  "update": "Mettre à jour",
+  "updating": "Mise à jour...",
+  "updated": "Mis à jour",
+  "details": "Détails",
+  "or": "ou"
 }

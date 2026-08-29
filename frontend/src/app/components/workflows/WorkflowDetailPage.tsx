@@ -9,6 +9,8 @@ import {
 } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
   Check,
   ChevronDown,
@@ -114,6 +116,7 @@ const ASSISTANT_TABS: readonly AssistantTab[] = ["prompt", "assets"];
 // Page
 // ---------------------------------------------------------------------------
 export function WorkflowDetailPage({ id, workflowType }: Props) {
+  const { t } = useTranslation(["workflows", "common", "documents"]);
   const router = useRouter();
   const { user } = useAuth();
   const { profile } = useUserProfile();
@@ -656,7 +659,9 @@ export function WorkflowDetailPage({ id, workflowType }: Props) {
                     }
                   >
                     <Upload className="h-3.5 w-3.5" />
-                    {referenceFilesUploading ? "Uploading…" : "Upload files"}
+                    {referenceFilesUploading
+                      ? t("common:uploading", "Uploading…")
+                      : t("documents:upload_files", "Upload files")}
                   </TabPillButton>
                 ) : undefined
               }

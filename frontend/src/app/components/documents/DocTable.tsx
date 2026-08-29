@@ -1731,7 +1731,7 @@ export function DocTable({
                 filename: entry.name,
                 fileType: null,
                 depth,
-                statusLabel: "Uploading",
+                statusLabel: t("documents:uploading", "Uploading"),
                 entryKind: entry.kind,
             }),
         );

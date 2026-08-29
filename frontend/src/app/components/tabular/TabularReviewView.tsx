@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
     Plus,
     Loader2,
@@ -77,6 +79,7 @@ interface Props {
 }
 
 export function TRView({ reviewId, projectId }: Props) {
+    const { t } = useTranslation(["tabular", "common", "documents"]);
     const { setSidebarOpen } = useSidebar();
     const [review, setReview] = useState<TabularReview | null>(null);
     const [project, setProject] = useState<Project | null>(null);
@@ -950,14 +953,20 @@ export function TRView({ reviewId, projectId }: Props) {
                                 type: "search",
                                 value: search,
                                 onChange: setSearch,
-                                placeholder: "Search rows…",
+                                placeholder: t(
+                                    "tabular:search_rows",
+                                    "Search rows…",
+                                ),
                             },
                             !projectId
                                 ? {
                                       onClick: () => setPeopleModalOpen(true),
                                       disabled: loading,
                                       iconOnly: true,
-                                      title: "People with access",
+                                      title: t(
+                                          "tabular:view.people_with_access",
+                                          "People with access",
+                                      ),
                                       icon: <Users className="h-4 w-4" />,
                                   }
                                 : null,
@@ -967,23 +976,35 @@ export function TRView({ reviewId, projectId }: Props) {
                                     <HeaderActionsMenu
                                         items={[
                                             {
-                                                label: "Edit details",
+                                                label: t(
+                                                    "tabular:view.edit_details",
+                                                    "Edit details",
+                                                ),
                                                 icon: Pencil,
                                                 onSelect: requestReviewDetails,
                                             },
                                             {
-                                                label: "Apply workflow",
+                                                label: t(
+                                                    "tabular:view.apply_workflow",
+                                                    "Apply workflow",
+                                                ),
                                                 icon: WandSparkles,
                                                 onSelect: requestWorkflow,
                                             },
                                             {
-                                                label: "Export",
+                                                label: t(
+                                                    "tabular:view.export",
+                                                    "Export",
+                                                ),
                                                 icon: Download,
                                                 onSelect: () =>
                                                     exportTabularReviewToExcel({
                                                         reviewTitle:
                                                             review?.title ||
-                                                            "Tabular Review",
+                                                            t(
+                                                                "tabular:title",
+                                                                "Tabular Review",
+                                                            ),
                                                         columns,
                                                         rows,
                                                         cells,
@@ -993,7 +1014,10 @@ export function TRView({ reviewId, projectId }: Props) {
                                                     rows.length === 0,
                                             },
                                             {
-                                                label: "Clear results",
+                                                label: t(
+                                                    "tabular:view.clear_results",
+                                                    "Clear results",
+                                                ),
                                                 icon: X,
                                                 onSelect: handleClearAllResults,
                                                 disabled:
@@ -1001,7 +1025,10 @@ export function TRView({ reviewId, projectId }: Props) {
                                                     cellMutationsBlocked,
                                             },
                                             {
-                                                label: "Delete",
+                                                label: t(
+                                                    "tabular:view.delete",
+                                                    "Delete",
+                                                ),
                                                 icon: Trash2,
                                                 onSelect: requestReviewDelete,
                                                 variant: "danger",
@@ -1041,7 +1068,7 @@ export function TRView({ reviewId, projectId }: Props) {
                                 {
                                     onClick: () => setAddDocsOpen(true),
                                     disabled: loading || savingColumnsConfig,
-                                    title: "Add documents",
+                                    title: t("tabular:add_documents", "Add documents"),
                                     icon: <Upload className="h-4 w-4" />,
                                     iconOnly: true,
                                 },
@@ -1059,10 +1086,16 @@ export function TRView({ reviewId, projectId }: Props) {
                                         rows.length === 0 ||
                                         savingColumnsConfig,
                                     title: stoppingGeneration
-                                        ? "Stopping generation"
+                                        ? t("tabular:view.stopping", "Stopping…")
                                         : generating
-                                          ? "Stop generation"
-                                          : "Run review",
+                                          ? t(
+                                                "tabular:view.stop_generation",
+                                                "Stop generation",
+                                            )
+                                          : t(
+                                                "tabular:view.run_review",
+                                                "Run review",
+                                            ),
                                     icon: stoppingGeneration ? (
                                         <Loader2 className="h-4 w-4 animate-spin" />
                                     ) : generating ? (
@@ -1073,10 +1106,19 @@ export function TRView({ reviewId, projectId }: Props) {
                                     label: (
                                         <span className="hidden sm:inline">
                                             {stoppingGeneration
-                                                ? "Stopping…"
+                                                ? t(
+                                                      "tabular:view.stopping",
+                                                      "Stopping…",
+                                                  )
                                                 : generating
-                                                  ? "Stop"
-                                                  : "Run"}
+                                                  ? t(
+                                                        "tabular:view.stop",
+                                                        "Stop",
+                                                    )
+                                                  : t(
+                                                        "tabular:view.run",
+                                                        "Run",
+                                                    )}
                                         </span>
                                     ),
                                 },
@@ -1095,8 +1137,8 @@ export function TRView({ reviewId, projectId }: Props) {
                                         columns.length === 0 ||
                                         rows.length === 0,
                                     title: chatOpen
-                                        ? "Close chat"
-                                        : "Open chat",
+                                        ? t("tabular:view.close_chat", "Close chat")
+                                        : t("tabular:view.open_chat", "Open chat"),
                                     icon: chatOpen ? (
                                         <MessageSquareX className="h-4 w-4" />
                                     ) : (
@@ -1104,7 +1146,7 @@ export function TRView({ reviewId, projectId }: Props) {
                                     ),
                                     label: (
                                         <span className="hidden sm:inline">
-                                            Chat
+                                            {t("tabular:view.chat", "Chat")}
                                         </span>
                                     ),
                                 },
@@ -1144,7 +1186,10 @@ export function TRView({ reviewId, projectId }: Props) {
                                                         )
                                                     }
                                                 >
-                                                    Actions
+                                                    {t(
+                                                        "tabular:table.actions",
+                                                        "Actions",
+                                                    )}
                                                     <ChevronDown className="h-3.5 w-3.5" />
                                                 </TabPillButton>
                                                 {actionsOpen && (
@@ -1160,7 +1205,10 @@ export function TRView({ reviewId, projectId }: Props) {
                                                             }
                                                             className="theme-dropdown-item w-full px-3 py-1.5 text-left text-xs text-gray-700 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                                                         >
-                                                            Clear results
+                                                            {t(
+                                                                "tabular:view.clear_results",
+                                                                "Clear results",
+                                                            )}
                                                         </button>
                                                         <button
                                                             onClick={
@@ -1168,7 +1216,10 @@ export function TRView({ reviewId, projectId }: Props) {
                                                             }
                                                             className="w-full px-3 py-1.5 text-left text-xs text-red-600 hover:bg-red-50 transition-colors"
                                                         >
-                                                            Delete
+                                                            {t(
+                                                                "tabular:table.delete",
+                                                                "Delete",
+                                                            )}
                                                         </button>
                                                     </div>
                                                 )}
@@ -1179,13 +1230,19 @@ export function TRView({ reviewId, projectId }: Props) {
                                                 disabled={cellMutationsBlocked}
                                                 className="md:hidden"
                                             >
-                                                Clear results
+                                                {t(
+                                                    "tabular:view.clear_results",
+                                                    "Clear results",
+                                                )}
                                             </TabPillButton>
                                             <TabPillButton
                                                 onClick={handleDeleteDocuments}
                                                 className="md:hidden text-red-600"
                                             >
-                                                Delete
+                                                {t(
+                                                    "tabular:table.delete",
+                                                    "Delete",
+                                                )}
                                             </TabPillButton>
                                         </>
                                     )}
@@ -1198,7 +1255,10 @@ export function TRView({ reviewId, projectId }: Props) {
                                             }
                                         >
                                             <Plus className="h-3.5 w-3.5" />
-                                            Add Columns
+                                            {t(
+                                                "tabular:add_columns",
+                                                "Add Columns",
+                                            )}
                                         </TabPillButton>
                                     )}
                                 </div>

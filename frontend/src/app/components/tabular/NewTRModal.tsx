@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Upload } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import type { Document, Folder, Project, Workflow } from "../shared/types";
 import {
     getProject,
@@ -60,6 +62,7 @@ export function NewTRModal({
     projectName,
     projectCmNumber,
 }: Props) {
+    const { t } = useTranslation(["tabular", "common", "documents"]);
     const isProjectMode = projectId !== undefined;
     const [step, setStep] = useState<"details" | "documents">("details");
     const [title, setTitle] = useState("");
@@ -313,12 +316,16 @@ export function NewTRModal({
             onClose={handleClose}
             breadcrumbs={[
                 ...breadcrumbs,
-                step === "details" ? "Details" : "Add Documents",
+                step === "details"
+                    ? t("common:details", "Details")
+                    : t("documents:upload_button", "Add Documents"),
             ]}
             secondaryAction={
                 step === "documents"
                     ? {
-                          label: uploading ? "Uploading..." : "Upload",
+                          label: uploading
+                              ? t("common:uploading", "Uploading...")
+                              : t("common:upload", "Upload"),
                           icon: uploading ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />
                           ) : (
@@ -332,7 +339,7 @@ export function NewTRModal({
             cancelAction={
                 step === "documents"
                     ? {
-                          label: "Back",
+                          label: t("common:back", "Back"),
                           onClick: () => setStep("details"),
                           disabled: uploading,
                       }
@@ -341,7 +348,7 @@ export function NewTRModal({
             primaryAction={
                 step === "details"
                     ? {
-                          label: "Next",
+                          label: t("common:next", "Next"),
                           type: "button",
                           onClick: (event) => {
                               event.preventDefault();
@@ -353,7 +360,7 @@ export function NewTRModal({
                               !selectedModel,
                       }
                     : {
-                          label: "Create",
+                          label: t("common:create", "Create"),
                           type: "submit",
                           form: formId,
                           name: "modalAction",

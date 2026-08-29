@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { useDebouncedValue } from "@/app/hooks/useDebouncedValue";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, Loader2 } from "lucide-react";
@@ -68,6 +70,7 @@ const SORT_OPTIONS: TableFilterOption<TableSortDirection>[] = [
 ];
 
 export default function TabularReviewsPage() {
+    const { t } = useTranslation(["tabular", "common"]);
     const router = useRouter();
     const searchParams = useSearchParams();
     const [projects, setProjects] = useState<Project[]>([]);
@@ -76,6 +79,30 @@ export default function TabularReviewsPage() {
     const [detailsReview, setDetailsReview] = useState<TabularReview | null>(
         null,
     );
+
+    const reviewScopes = useMemo(
+        () => [
+            { id: "all" as ReviewScope, label: t("tabular:scopes.all", "All") },
+            {
+                id: "in-project" as ReviewScope,
+                label: t("tabular:scopes.in_project", "In Project"),
+            },
+            {
+                id: "standalone" as ReviewScope,
+                label: t("tabular:scopes.standalone", "Standalone"),
+            },
+        ],
+        [t],
+    );
+
+    const sortOptions = useMemo<TableFilterOption<TableSortDirection>[]>(
+        () => [
+            { value: "asc", label: t("common:sort.asc", "Ascending") },
+            { value: "desc", label: t("common:sort.desc", "Descending") },
+        ],
+        [t],
+    );
+
     const [activeScope, setActiveScope] = useQueryParamTab(
         REVIEW_SCOPE_IDS,
         "all",
@@ -370,42 +397,42 @@ export default function TabularReviewsPage() {
         sort?.key === "created" ? sort.direction : null;
     const nameFilterButton = (
         <TableFilters
-            label="Sort by review name"
+            label={t("tabular:table.sort_by_name", "Sort by name")}
             value={nameSortDirection}
-            allLabel="Default Order"
+            allLabel={t("tabular:table.default_order", "Default Order")}
             widthClassName="w-40"
             align="right"
-            options={SORT_OPTIONS}
+            options={sortOptions}
             onChange={(direction) => handleSortChange("name", direction)}
         />
     );
     const columnsFilterButton = (
         <TableFilters
-            label="Sort by columns"
+            label={t("tabular:table.sort_by_columns", "Sort by columns")}
             value={columnsSortDirection}
-            allLabel="Default Order"
+            allLabel={t("tabular:table.default_order", "Default Order")}
             widthClassName="w-40"
-            options={SORT_OPTIONS}
+            options={sortOptions}
             onChange={(direction) => handleSortChange("columns", direction)}
         />
     );
     const documentsFilterButton = (
         <TableFilters
-            label="Sort by documents"
+            label={t("tabular:table.sort_by_documents", "Sort by documents")}
             value={documentsSortDirection}
-            allLabel="Default Order"
+            allLabel={t("tabular:table.default_order", "Default Order")}
             widthClassName="w-40"
-            options={SORT_OPTIONS}
+            options={sortOptions}
             onChange={(direction) => handleSortChange("documents", direction)}
         />
     );
     const createdFilterButton = (
         <TableFilters
-            label="Sort by created date"
+            label={t("tabular:table.sort_by_created", "Sort by created date")}
             value={createdSortDirection}
-            allLabel="Default Order"
+            allLabel={t("tabular:table.default_order", "Default Order")}
             widthClassName="w-40"
-            options={SORT_OPTIONS}
+            options={sortOptions}
             onChange={(direction) => handleSortChange("created", direction)}
         />
     );
@@ -414,7 +441,7 @@ export default function TabularReviewsPage() {
         selectedIds.length > 0 ? (
             <div ref={actionsRef} className="relative">
                 <TabPillButton onClick={() => setActionsOpen((v) => !v)}>
-                    Actions
+                    {t("tabular:table.actions", "Actions")}
                     <ChevronDown className="h-3.5 w-3.5" />
                 </TabPillButton>
                 {actionsOpen && (
@@ -423,7 +450,7 @@ export default function TabularReviewsPage() {
                             onClick={requestDeleteSelected}
                             className="w-full px-3 py-1.5 text-left text-xs text-red-600 transition-colors hover:bg-red-500/10"
                         >
-                            Delete
+                            {t("tabular:table.delete", "Delete")}
                         </button>
                     </LiquidDropdownSurface>
                 )}
@@ -440,23 +467,23 @@ export default function TabularReviewsPage() {
                         type: "search",
                         value: search,
                         onChange: setSearch,
-                        placeholder: "Search reviews…",
+                        placeholder: t("tabular:search_placeholder", "Search reviews…"),
                     },
                     {
                         type: "new",
                         onClick: () => setNewTROpen(true),
                         loading: creating,
-                        title: "New tabular review",
+                        title: t("tabular:new_review", "New tabular review"),
                     },
                 ]}
             >
                 <h1 className="text-2xl font-medium font-serif text-gray-900">
-                    Tabular Reviews
+                    {t("tabular:title_plural", "Tabular Reviews")}
                 </h1>
             </PageHeader>
 
             <TableToolbar
-                items={REVIEW_SCOPES}
+                items={reviewScopes}
                 active={activeScope}
                 onChange={(scope) => {
                     setActiveScope(scope);
@@ -489,30 +516,30 @@ export default function TabularReviewsPage() {
                                     aria-label="Select all reviews"
                                 />
                             )}
-                            <span className="mr-1">Name</span>
+                            <span className="mr-1">{t("tabular:table.name", "Name")}</span>
                             {!loading && nameFilterButton}
                         </TableStickyCell>
                         <TableHeaderCell className="ml-auto w-24">
                             <div className="flex items-center gap-1">
-                                <span>Columns</span>
+                                <span>{t("tabular:table.columns", "Columns")}</span>
                                 {!loading && columnsFilterButton}
                             </div>
                         </TableHeaderCell>
                         <TableHeaderCell className="w-24">
                             <div className="flex items-center gap-1">
-                                <span>Documents</span>
+                                <span>{t("tabular:table.documents", "Documents")}</span>
                                 {!loading && documentsFilterButton}
                             </div>
                         </TableHeaderCell>
                         <TableHeaderCell className="w-52">
                             <div className="flex items-center gap-1">
-                                <span>Project</span>
+                                <span>{t("tabular:table.project", "Project")}</span>
                                 {!loading && projectFilterButton}
                             </div>
                         </TableHeaderCell>
                         <TableHeaderCell className="w-32">
                             <div className="flex items-center gap-1">
-                                <span>Created</span>
+                                <span>{t("tabular:table.created", "Created")}</span>
                                 {!loading && createdFilterButton}
                             </div>
                         </TableHeaderCell>
@@ -572,11 +599,13 @@ export default function TabularReviewsPage() {
                             <>
                                 <TabularReviewSkeuoIcon className="mb-4 h-8 w-8" />
                                 <p className="text-2xl font-medium font-serif text-gray-900">
-                                    Tabular Reviews
+                                    {t("tabular:table.empty_title", "Tabular Reviews")}
                                 </p>
                                 <p className="mt-1 text-xs text-gray-400 max-w-xs text-left">
-                                    Extract data from documents into tables
-                                    using AI.
+                                    {t(
+                                        "tabular:table.empty_description",
+                                        "Extract data from documents into tables using AI.",
+                                    )}
                                 </p>
                                 <PillButton
                                     tone="black"
@@ -585,12 +614,12 @@ export default function TabularReviewsPage() {
                                     disabled={creating}
                                     className="mt-4 px-3"
                                 >
-                                    Create
+                                    {t("common:create", "Create")}
                                 </PillButton>
                             </>
                         ) : (
                             <p className="text-sm text-gray-400">
-                                No reviews found
+                                {t("tabular:table.no_results", "No reviews found")}
                             </p>
                         )}
                     </TableEmptyState>

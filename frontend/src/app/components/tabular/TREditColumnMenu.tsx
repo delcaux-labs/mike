@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { ChevronDown, Loader2, MoreHorizontal, Plus, X } from "lucide-react";
 import type { ColumnConfig, ColumnFormat } from "../shared/types";
 import { generateTabularColumnPrompt } from "@/app/lib/mikeApi";
@@ -44,6 +46,7 @@ export function TREditColumnMenu({
     onSave,
     onDelete,
 }: TREditColumnMenuProps) {
+    const { t } = useTranslation(["tabular", "common"]);
     const [open, setOpen] = useState(false);
     const menuId = useId();
     const [name, setName] = useState(column.name);
@@ -262,7 +265,7 @@ export function TREditColumnMenu({
                         </GlassIconButton>
                     </div>
                     <FieldLabel htmlFor={`${menuId}-name`}>
-                        Label
+                        {t("tabular:add_column_modal.column_title", "Column title")}
                     </FieldLabel>
                     <input
                         id={`${menuId}-name`}
@@ -275,7 +278,7 @@ export function TREditColumnMenu({
                     {/* Format */}
                     <div className="mt-3">
                         <FieldLabel htmlFor={`${menuId}-format`}>
-                            Format
+                            {t("tabular:add_column_modal.format", "Format")}
                         </FieldLabel>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -373,7 +376,7 @@ export function TREditColumnMenu({
                     <div className="mt-3">
                         <div className="flex items-start justify-between">
                             <FieldLabel htmlFor={`${menuId}-prompt`}>
-                                Prompt
+                                {t("tabular:add_column_modal.prompt", "Prompt")}
                             </FieldLabel>
                             <button
                                 type="button"
@@ -386,7 +389,10 @@ export function TREditColumnMenu({
                                 ) : (
                                     <Plus className="h-3 w-3" />
                                 )}
-                                Auto-generate
+                                {t(
+                                    "tabular:add_column_modal.auto_generate",
+                                    "Auto-generate",
+                                )}
                             </button>
                         </div>
                         <textarea
@@ -404,7 +410,7 @@ export function TREditColumnMenu({
                             onClick={handleDelete}
                             disabled={deleting || saving}
                         >
-                            Delete
+                            {t("common:delete", "Delete")}
                         </PillButton>
                         <PillButton
                             tone="black"
@@ -419,7 +425,9 @@ export function TREditColumnMenu({
                             }
                             className="px-3"
                         >
-                            {saving ? "Saving…" : "Save"}
+                            {saving
+                                ? t("common:saving", "Saving…")
+                                : t("common:save", "Save")}
                         </PillButton>
                     </div>
                     </div>,

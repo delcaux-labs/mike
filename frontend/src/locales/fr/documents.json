@@ -1,6 +1,7 @@
 {
   "title": "Documents",
   "upload_button": "Importer un document",
+  "upload_files": "Importer des fichiers",
   "new_folder": "Nouveau dossier",
   "library": {
     "title": "Bibliothèque",

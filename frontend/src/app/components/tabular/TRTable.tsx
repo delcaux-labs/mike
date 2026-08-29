@@ -6,6 +6,8 @@ import {
     useRef,
     useState,
 } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { Loader2, Plus, Upload } from "lucide-react";
 import type {
     ColumnConfig,
@@ -104,6 +106,7 @@ export const TRTable = forwardRef<TRTableHandle, Props>(function TRTable(
     },
     ref,
 ) {
+    const { t } = useTranslation(["tabular", "documents", "common"]);
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const lastScrollLeftRef = useRef(0);
     const [scrollCloseSignal, setScrollCloseSignal] = useState(0);
@@ -123,7 +126,9 @@ export const TRTable = forwardRef<TRTableHandle, Props>(function TRTable(
         documents.map((document) => [document.id, document]),
     );
     const firstColumnLabel =
-        documentGrouping === "folder" ? "Folder / Document" : "Document";
+        documentGrouping === "folder"
+            ? t("tabular:folder_or_document", "Folder / Document")
+            : t("tabular:document", "Document");
     const totalContentWidth =
         DOC_COL_W_PX + sortedColumns.length * DATA_COL_W_PX + 32;
     const skeletonContentWidth =
@@ -260,8 +265,11 @@ export const TRTable = forwardRef<TRTableHandle, Props>(function TRTable(
                     <EmptyState
                         className="mx-auto w-full max-w-xs flex-1 justify-center"
                         icon={<TabularReviewSkeuoIcon />}
-                        title="Tabular Review"
-                        description="Add columns and documents to get started."
+                        title={t("tabular:title", "Tabular Review")}
+                        description={t(
+                            "tabular:empty_table_description",
+                            "Add columns and documents to get started.",
+                        )}
                         action={
                             <div className="flex items-center gap-2">
                                 <PillButton
@@ -271,7 +279,7 @@ export const TRTable = forwardRef<TRTableHandle, Props>(function TRTable(
                                     className="px-3"
                                 >
                                     <Plus className="h-3.5 w-3.5" />
-                                    Add Columns
+                                    {t("tabular:add_columns", "Add Columns")}
                                 </PillButton>
                                 <PillButton
                                     tone="white"
@@ -280,7 +288,7 @@ export const TRTable = forwardRef<TRTableHandle, Props>(function TRTable(
                                     className="px-3"
                                 >
                                     <Upload className="h-3.5 w-3.5" />
-                                    Add Documents
+                                    {t("tabular:add_documents", "Add Documents")}
                                 </PillButton>
                             </div>
                         }
