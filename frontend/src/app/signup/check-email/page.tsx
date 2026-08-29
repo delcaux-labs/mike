@@ -4,12 +4,15 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { authGlassCardClassName } from "@/app/components/auth/authStyles";
 import { SiteLogo } from "@/app/components/site-logo";
 import { PillButton } from "@/app/components/ui/pill-button";
 import { useAuth } from "@/app/contexts/AuthContext";
 
 export default function SignupCheckEmailPage() {
+    const { t } = useTranslation(["auth", "common"]);
     const router = useRouter();
     const { isAuthenticated, authLoading } = useAuth();
 
@@ -31,11 +34,10 @@ export default function SignupCheckEmailPage() {
                     ) : (
                         <>
                             <h1 className="font-serif text-2xl font-medium text-gray-950">
-                                Check your email
+                                {t("auth:check_email.title", "Check your email")}
                             </h1>
                             <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                                We sent a confirmation link to your email
-                                address. Confirm your address before logging in.
+                                {t("auth:check_email.desc", "We sent a confirmation link to your email address. Confirm your address before logging in.")}
                             </p>
                             <PillButton
                                 asChild
@@ -43,7 +45,7 @@ export default function SignupCheckEmailPage() {
                                 size="normal"
                                 className="mt-6"
                             >
-                                <Link href="/login">Return to login</Link>
+                                <Link href="/login">{t("auth:check_email.return_to_login", "Return to login")}</Link>
                             </PillButton>
                         </>
                     )}

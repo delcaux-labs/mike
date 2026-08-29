@@ -8,6 +8,8 @@ import {
     type KeyboardEvent,
 } from "react";
 import { Copy, Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
     AuthApiError,
     challengeMfa,
@@ -179,6 +181,7 @@ function MfaSettingsSkeleton() {
 }
 
 export default function SecurityPage() {
+    const { t } = useTranslation(["settings", "common"]);
     const { profile, updateMfaOnLogin } = useUserProfile();
     const [loading, setLoading] = useState(true);
     const [factors, setFactors] = useState<MfaFactor[]>([]);
@@ -471,32 +474,28 @@ export default function SecurityPage() {
         <div className="space-y-8">
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-gray-900">
-                    Multi-Factor Authentication
+                    {t("settings:security.title", "Security")}
                 </h2>
                 <SettingsSection>
                     {loading ? (
-                        <MfaSettingsSkeleton />
+                        <div className="flex items-center gap-2 p-4 text-sm text-gray-500">
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Loading MFA settings...
+                        </div>
                     ) : (
                         <>
-                            <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-                                <div className="min-w-0 space-y-1">
+                            <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                                <div className="space-y-1">
                                     <p className="text-sm font-medium text-gray-700">
-                                        Verification method
+                                        {t("settings:security.mfa", "Two-Factor Authentication (MFA)")}
                                     </p>
                                     <p className="text-sm text-gray-500">
-                                        {hasVerifiedFactor
-                                            ? sessionVerified
-                                                ? "Authenticator app is saved on your account. Sensitive actions are unlocked for this session."
-                                                : "Authenticator app is saved on your account. Sensitive actions require a verification code."
-                                            : "Add an authenticator app to protect sensitive actions such as exporting data, deleting data, deleting your account, and changing API keys."}
+                                        {t("settings:security.mfa_description", "Add an extra layer of security to your account")}
                                     </p>
                                 </div>
-                                {hasVerifiedFactor ? (
-                                    <span className="shrink-0 text-xs font-medium text-green-700">
-                                        Enabled
-                                    </span>
-                                ) : !enrollment ? (
+                                {!hasVerifiedFactor ? (
                                     <PillButton
+                                        type="button"
                                         tone="blue"
                                         size="sm"
                                         onClick={() => setSetupModalOpen(true)}
@@ -506,10 +505,10 @@ export default function SecurityPage() {
                                         {busy ? (
                                             <>
                                                 <Loader2 className="h-4 w-4 animate-spin" />
-                                                Starting...
+                                                {t("settings:security.starting", "Starting...")}
                                             </>
                                         ) : (
-                                            "Set up"
+                                            t("settings:security.set_up", "Set up")
                                         )}
                                     </PillButton>
                                 ) : null}
@@ -520,12 +519,10 @@ export default function SecurityPage() {
                                     <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                                         <div className="space-y-1">
                                             <p className="text-sm font-medium text-gray-700">
-                                                Login verification
+                                                {t("settings:security.login_verification", "Login verification")}
                                             </p>
                                             <p className="text-sm text-gray-500">
-                                                Ask for an authenticator code
-                                                after each new login, instead of
-                                                only before sensitive actions.
+                                                {t("settings:security.login_verification_desc", "Ask for an authenticator code after each new login, instead of only before sensitive actions.")}
                                             </p>
                                         </div>
                                         <SettingsToggle
@@ -549,7 +546,7 @@ export default function SecurityPage() {
                                             disabled={busy || !factors[0]?.id}
                                             className="text-xs font-medium text-red-600 transition-colors hover:text-red-700 disabled:cursor-not-allowed disabled:text-red-300"
                                         >
-                                            Remove authenticator app
+                                            {t("settings:security.remove_authenticator", "Remove authenticator app")}
                                         </button>
                                     </div>
                                 </>

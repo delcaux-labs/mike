@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { Upload, User, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
     addDocumentToProject,
     createProject,
@@ -25,6 +27,7 @@ interface Props {
 }
 
 export function NewProjectModal({ open, onClose, onCreated }: Props) {
+    const { t } = useTranslation(["projects", "common", "documents"]);
     const [step, setStep] = useState<"details" | "documents">("details");
     const [name, setName] = useState("");
     const [cmNumber, setCmNumber] = useState("");
@@ -152,14 +155,16 @@ export function NewProjectModal({ open, onClose, onCreated }: Props) {
             open={open}
             onClose={handleClose}
             breadcrumbs={[
-                "Projects",
-                "New project",
-                step === "details" ? "Details" : "Add Documents",
+                t("projects:title", "Projects"),
+                t("projects:modal.create_title", "New project"),
+                step === "details"
+                    ? t("common:details", "Details")
+                    : t("documents:upload_button", "Add Documents"),
             ]}
             secondaryAction={
                 step === "documents"
                     ? {
-                          label: `Upload${pendingFiles.length > 0 ? ` (${pendingFiles.length})` : ""}`,
+                          label: `${t("common:upload", "Upload")}${pendingFiles.length > 0 ? ` (${pendingFiles.length})` : ""}`,
                           icon: <Upload className="h-3.5 w-3.5" />,
                           onClick: () => fileInputRef.current?.click(),
                           disabled: loading,
@@ -169,7 +174,7 @@ export function NewProjectModal({ open, onClose, onCreated }: Props) {
             cancelAction={
                 step === "documents"
                     ? {
-                          label: "Back",
+                          label: t("common:back", "Back"),
                           onClick: () => setStep("details"),
                           disabled: loading,
                       }
@@ -178,7 +183,7 @@ export function NewProjectModal({ open, onClose, onCreated }: Props) {
             primaryAction={
                 step === "details"
                     ? {
-                          label: "Next",
+                          label: t("common:next", "Next"),
                           type: "button",
                           onClick: (event) => {
                               event.preventDefault();
@@ -187,7 +192,9 @@ export function NewProjectModal({ open, onClose, onCreated }: Props) {
                           disabled: !name.trim() || loading,
                       }
                     : {
-                          label: loading ? "Creating…" : "Create project",
+                          label: loading
+                              ? t("projects:modal.creating", "Creating…")
+                              : t("projects:modal.create_button", "Create project"),
                           type: "submit",
                           form: formId,
                           name: "modalAction",
@@ -212,14 +219,17 @@ export function NewProjectModal({ open, onClose, onCreated }: Props) {
                     <div className="space-y-6">
                         <div>
                             <FieldLabel htmlFor="new-project-name">
-                                Project name
+                                {t("projects:modal.name_label", "Project name")}
                             </FieldLabel>
                             <FormTextInput
                                 id="new-project-name"
                                 type="text"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                placeholder="Add project name"
+                                placeholder={t(
+                                    "projects:modal.name_placeholder",
+                                    "Add project name",
+                                )}
                                 variant="minimal"
                                 autoFocus
                             />
@@ -242,7 +252,7 @@ export function NewProjectModal({ open, onClose, onCreated }: Props) {
 
                         <div>
                             <FieldLabel htmlFor="new-project-practice">
-                                Practice
+                                {t("projects:modal.practice_label", "Practice")}
                             </FieldLabel>
                             <ProjectPracticeField
                                 id="new-project-practice"

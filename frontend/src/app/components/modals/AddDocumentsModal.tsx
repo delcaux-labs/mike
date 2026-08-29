@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AlertCircle, Upload, Loader2, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
     uploadStandaloneDocument,
     uploadProjectDocument,
@@ -53,6 +55,7 @@ export function AddDocumentsModal({
     tabs,
     disabledDocumentIds,
 }: Props) {
+    const { t } = useTranslation(["documents", "common"]);
     const [selectedDocuments, setSelectedDocuments] = useState<Document[]>([]);
     const [uploading, setUploading] = useState(false);
     const [uploadingFilenames, setUploadingFilenames] = useState<string[]>([]);
@@ -289,7 +292,9 @@ export function AddDocumentsModal({
             keepMounted={keepMounted}
             breadcrumbs={breadcrumb}
             secondaryAction={{
-                label: uploading ? "Uploading…" : "Upload",
+                label: uploading
+                    ? t("documents:upload_modal.uploading", "Uploading…")
+                    : t("common:upload", "Upload"),
                 icon: uploading ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
@@ -299,7 +304,9 @@ export function AddDocumentsModal({
                 disabled: uploading,
             }}
             primaryAction={{
-                label: uploading ? "Saving…" : "Confirm",
+                label: uploading
+                    ? t("common:saving", "Saving…")
+                    : t("common:confirm", "Confirm"),
                 onClick: handleConfirm,
                 disabled: selectedDocuments.length === 0 || uploading,
             }}

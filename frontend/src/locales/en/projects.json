@@ -1,0 +1,62 @@
+{
+  "title": "Projects",
+  "search_placeholder": "Search projects...",
+  "filters": {
+    "all": "All",
+    "mine": "Mine",
+    "shared_with_me": "Shared with me",
+    "filter_by_practice": "Filter by practice",
+    "filter_by_owner": "Filter by owner",
+    "all_practices": "All Practices",
+    "all_owners": "All Owners"
+  },
+  "table": {
+    "name": "Project Name",
+    "practice_area": "Practice Area",
+    "files": "Files",
+    "chats": "Chats",
+    "reviews": "Tabular Reviews",
+    "created": "Created",
+    "owner": "Owner",
+    "owner_me": "Me",
+    "owner_shared": "Shared",
+    "empty_title": "No projects found",
+    "empty_description": "Create your first project to organize documents, chats, and reviews.",
+    "new_project": "New Project",
+    "actions": {
+      "open": "Open",
+      "rename": "Rename",
+      "details": "Details",
+      "delete": "Delete"
+    }
+  },
+  "modal": {
+    "create_title": "Create Project",
+    "create_description": "Create a new project workspace for your matters and documents.",
+    "name_label": "Project Name",
+    "name_placeholder": "e.g. Acme Corp Acquisition",
+    "practice_label": "Practice Area",
+    "practice_placeholder": "Select practice area",
+    "description_label": "Description (Optional)",
+    "description_placeholder": "Brief summary of this project...",
+    "cancel": "Cancel",
+    "create_button": "Create Project",
+    "creating": "Creating..."
+  },
+  "details_modal": {
+    "title": "Project Details",
+    "name": "Project Name",
+    "practice": "Practice Area",
+    "description": "Description",
+    "owner": "Owner",
+    "created_at": "Created on",
+    "close": "Close"
+  },
+  "workspace": {
+    "tabs": {
+      "documents": "Documents",
+      "assistant": "Assistant",
+      "tabular_reviews": "Tabular Reviews"
+    }
+  }
+}

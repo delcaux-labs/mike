@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { ApiKeyField } from "@/app/components/settings/ApiKeyField";
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
 import { SettingsSection } from "../SettingsSection";
 import { SettingsToggle } from "../SettingsToggle";
 
 export default function FeaturesPage() {
+    const { t } = useTranslation(["settings", "common"]);
     const {
         profile,
         updateApiKey,
@@ -54,18 +57,17 @@ export default function FeaturesPage() {
             <section className="space-y-3">
                 <div className="flex items-center gap-2">
                     <h2 className="text-2xl font-medium font-serif text-gray-900">
-                        Assistant
+                        {t("settings:features.assistant_heading", "Assistant")}
                     </h2>
                 </div>
                 <SettingsSection>
                     <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Quick actions
+                                {t("settings:features.quick_actions_title", "Quick Actions")}
                             </p>
                             <p className="text-sm text-gray-500">
-                                Show the quick actions row on the assistant
-                                start screen.
+                                {t("settings:features.quick_actions_desc", "Show prompt suggestion chips below chat messages.")}
                             </p>
                             {quickActionsError && (
                                 <p className="text-sm text-red-600">
@@ -95,10 +97,10 @@ export default function FeaturesPage() {
                     <div className="flex items-center justify-between gap-3 px-4 py-5">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Enable CourtListener
+                                {t("settings:features.courtlistener_title", "US Case Law (CourtListener)")}
                             </p>
                             <p className="text-sm text-gray-500">
-                                CourtListener provides access to US case law.
+                                {t("settings:features.courtlistener_desc", "Allow the assistant to search federal and state case law opinions via CourtListener.")}
                             </p>
                         </div>
                         <SettingsToggle

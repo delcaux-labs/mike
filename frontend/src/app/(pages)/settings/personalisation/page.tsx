@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { SettingsSection } from "../SettingsSection";
 import {
     PersonalisationFields,
@@ -10,16 +12,6 @@ import {
 } from "@/app/components/settings/PersonalisationFields";
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
 import type { PersonalisationDetails } from "@/app/lib/mikeApi";
-
-function fieldStatus(
-    field: PersonalisationField,
-    savingField: PersonalisationField | null,
-    savedField: PersonalisationField | null,
-) {
-    if (savingField === field) return "Saving...";
-    if (savedField === field) return "Saved";
-    return null;
-}
 
 export default function PersonalisationPage() {
     const { profile } = useUserProfile();
@@ -37,6 +29,7 @@ function PersonalisationForm({
 }: {
     initial: ReturnType<typeof personalisationInitialValues>;
 }) {
+    const { t } = useTranslation(["settings", "common"]);
     const { updatePersonalisation } = useUserProfile();
     const [pendingField, setPendingField] =
         useState<PersonalisationField | null>(null);
@@ -140,22 +133,37 @@ function PersonalisationForm({
         [],
     );
 
+    function fieldStatus(
+        field: PersonalisationField,
+        saving: PersonalisationField | null,
+        saved: PersonalisationField | null,
+    ) {
+        if (saving === field) return t("personalisation.saving", "Saving...");
+        if (saved === field) return t("personalisation.saved", "Saved");
+        return null;
+    }
+
     return (
         <div className="space-y-8">
             <section className="space-y-3">
                 <h2 className="font-serif text-2xl font-medium text-gray-900">
-                    Personalisation
+                    {t("personalisation.title", "Personalisation")}
                 </h2>
                 <p className="text-sm text-gray-500">
-                    Tell Mike about your role and practice so responses can be
-                    tailored to your professional context.
+                    {t(
+                        "personalisation.description",
+                        "Tell Mike about your role and practice so responses can be tailored to your professional context.",
+                    )}
                 </p>
                 <SettingsSection>
                     <div className="p-4">
                         <PersonalisationFields
                             form={form}
                             className="space-y-8"
-                            practiceAreasAriaLabel="Practice areas"
+                            practiceAreasAriaLabel={t(
+                                "personalisation.practice_areas",
+                                "Practice areas",
+                            )}
                             statusFor={(field) =>
                                 fieldStatus(field, savingField, savedField)
                             }
@@ -189,7 +197,7 @@ function PersonalisationForm({
                                     }
                                     className="font-medium text-gray-700 hover:text-gray-950"
                                 >
-                                    Retry
+                                    {t("common:retry", "Retry")}
                                 </button>
                             </div>
                         )}

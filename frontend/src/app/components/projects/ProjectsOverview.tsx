@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
     getProjectFilterOptions,
     type ProjectFilterOptions,
@@ -54,12 +56,17 @@ import { LIQUID_GLASS_FLOAT_CLASS } from "@/shared/ui/LiquidGlassUI";
 
 import { formatDate } from "@/app/lib/formatDate";
 
-function getProjectOwnerLabel(project: Project, currentUserId?: string | null) {
-    if (project.is_owner ?? project.user_id === currentUserId) return "Me";
+function getProjectOwnerLabel(
+    project: Project,
+    currentUserId?: string | null,
+    meLabel: string = "Me",
+    sharedLabel: string = "Shared",
+) {
+    if (project.is_owner ?? project.user_id === currentUserId) return meLabel;
     return (
         project.owner_display_name?.trim() ||
         project.owner_email?.trim() ||
-        "Shared"
+        sharedLabel
     );
 }
 
@@ -84,6 +91,7 @@ const PROJECT_FILTERS: { id: ProjectFilter; label: string }[] = [
 const PROJECT_FILTER_IDS = PROJECT_FILTERS.map((filter) => filter.id);
 
 export function ProjectsOverview() {
+    const { t } = useTranslation(["projects", "common"]);
     const router = useRouter();
     const searchParams = useSearchParams();
     const [modalOpen, setModalOpen] = useState(false);
@@ -92,6 +100,15 @@ export function ProjectsOverview() {
         PROJECT_FILTER_IDS,
         "all",
     );
+
+    const projectFilters: { id: ProjectFilter; label: string }[] = [
+        { id: "all", label: t("projects:filters.all", "All") },
+        { id: "mine", label: t("projects:filters.mine", "Mine") },
+        {
+            id: "shared-with-me",
+            label: t("projects:filters.shared_with_me", "Shared with me"),
+        },
+    ];
     const [practiceFilter, setPracticeFilter] = useState<string | null>(null);
     const [ownerFilter, setOwnerFilter] = useState<string | null>(null);
     const [sort, setSort] = useState<{
@@ -414,22 +431,25 @@ export function ProjectsOverview() {
                         type: "search",
                         value: search,
                         onChange: setSearch,
-                        placeholder: "Search projects…",
+                        placeholder: t(
+                            "projects:search_placeholder",
+                            "Search projects…",
+                        ),
                     },
                     {
                         type: "new",
                         onClick: () => setModalOpen(true),
-                        title: "New project",
+                        title: t("projects:table.new_project", "New project"),
                     },
                 ]}
             >
                 <h1 className="text-2xl font-medium font-serif text-gray-900">
-                    Projects
+                    {t("projects:title", "Projects")}
                 </h1>
             </PageHeader>
 
             <TableToolbar
-                items={PROJECT_FILTERS}
+                items={projectFilters}
                 active={activeFilter}
                 onChange={(nextFilter) => {
                     setActiveFilter(nextFilter);
@@ -464,7 +484,7 @@ export function ProjectsOverview() {
                                     aria-label="Select all projects"
                                 />
                             )}
-                            <span className="mr-1">Name</span>
+                            <span className="mr-1">{t("projects:table.name", "Name")}</span>
                             {!loading && nameFilterButton}
                         </TableStickyCell>
                         <TableHeaderCell className="ml-auto w-32">
@@ -475,37 +495,37 @@ export function ProjectsOverview() {
                         </TableHeaderCell>
                         <TableHeaderCell className="w-36">
                             <div className="flex items-center gap-1">
-                                <span>Practice</span>
+                                <span>{t("projects:table.practice_area", "Practice")}</span>
                                 {!loading && practiceFilterButton}
                             </div>
                         </TableHeaderCell>
                         <TableHeaderCell className="w-32">
                             <div className="flex items-center gap-1">
-                                <span>Owner</span>
+                                <span>{t("projects:table.owner", "Owner")}</span>
                                 {!loading && ownerFilterButton}
                             </div>
                         </TableHeaderCell>
                         <TableHeaderCell className="w-24">
                             <div className="flex items-center gap-1">
-                                <span>Files</span>
+                                <span>{t("projects:table.files", "Files")}</span>
                                 {!loading && filesFilterButton}
                             </div>
                         </TableHeaderCell>
                         <TableHeaderCell className="w-24">
                             <div className="flex items-center gap-1">
-                                <span>Chats</span>
+                                <span>{t("projects:table.chats", "Chats")}</span>
                                 {!loading && chatsFilterButton}
                             </div>
                         </TableHeaderCell>
                         <TableHeaderCell className="w-36">
                             <div className="flex items-center gap-1">
-                                <span>Tabular Reviews</span>
+                                <span>{t("projects:table.reviews", "Tabular Reviews")}</span>
                                 {!loading && reviewsFilterButton}
                             </div>
                         </TableHeaderCell>
                         <TableHeaderCell className="w-32">
                             <div className="flex items-center gap-1">
-                                <span>Created</span>
+                                <span>{t("projects:table.created", "Created")}</span>
                                 {!loading && createdFilterButton}
                             </div>
                         </TableHeaderCell>
@@ -574,11 +594,14 @@ export function ProjectsOverview() {
                     </TableEmptyState>
                 ) : visibleProjects.length === 0 ? (
                     <TableEmptyState>
-                        {activeFilter === "all" || activeFilter === "mine" ? (
+                        {activeFilter === "all" ? (
                             <EmptyState
                                 icon={<OpenProjectSvgIcon />}
-                                title="Projects"
-                                description="Upload documents into projects and to commence chats and tabular reviews with them."
+                                title={t("projects:title", "Projects")}
+                                description={t(
+                                    "projects:table.empty_description",
+                                    "Upload documents into projects and to commence chats and tabular reviews with them.",
+                                )}
                                 action={
                                     <PillButton
                                         tone="black"
@@ -586,13 +609,13 @@ export function ProjectsOverview() {
                                         onClick={() => setModalOpen(true)}
                                         className="px-3"
                                     >
-                                        Create
+                                        {t("common:create", "Create")}
                                     </PillButton>
                                 }
                             />
                         ) : (
                             <p className="text-sm text-gray-400">
-                                No {activeFilter} projects
+                                {t("projects:table.empty_title", "No projects found")}
                             </p>
                         )}
                     </TableEmptyState>

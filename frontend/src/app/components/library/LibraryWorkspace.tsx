@@ -14,6 +14,8 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, FolderUp, Plus, Upload } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { DocTable } from "@/app/components/documents/DocTable";
 import type {
   DocTableFolderBreadcrumb,
@@ -499,6 +501,7 @@ export function LibraryCollectionPage({
     kind: LibraryKind;
     folderId?: string | null;
 }) {
+    const { t } = useTranslation(["documents", "common"]);
     const router = useRouter();
     const {
         collections,
@@ -518,7 +521,10 @@ export function LibraryCollectionPage({
     const search = searchByKind[kind];
     const collectionRootPath = kind === "files" ? "/library" : "/library/templates";
   const debouncedSearch = useDebouncedValue(search, 250);
-    const title = kind === "files" ? "Files" : "Templates";
+    const title =
+        kind === "files"
+            ? t("documents:library.tabs.files", "Files")
+            : t("documents:library.tabs.templates", "Templates");
   const [documentTypeOptions, setDocumentTypeOptions] = useState<string[]>([]);
   const [tableQuery, setTableQuery] = useState<DocTableQuery>({
     search: "",
@@ -651,7 +657,18 @@ export function LibraryCollectionPage({
     >([]);
     const loading =
         !collection || loadingByKind[kind] || !folderAvailable;
-    const addCollectionLabel = kind === "templates" ? "Templates" : "Files";
+    const addCollectionLabel =
+        kind === "templates"
+            ? t("documents:library.tabs.templates", "Templates")
+            : t("documents:library.tabs.files", "Files");
+
+    const libraryTabs: { id: LibraryKind; label: string }[] = [
+        { id: "files", label: t("documents:library.tabs.files", "Files") },
+        {
+            id: "templates",
+            label: t("documents:library.tabs.templates", "Templates"),
+        },
+    ];
 
     const handleAddDocumentsActionChange = useCallback(
         (action: (() => void) | null) => {
@@ -882,7 +899,7 @@ export function LibraryCollectionPage({
             <PageHeader
                 breadcrumbs={[
                     {
-                        label: "Library",
+                        label: t("documents:library.title", "Library"),
                         onClick: () => router.push("/library"),
                     },
                     {
@@ -898,7 +915,16 @@ export function LibraryCollectionPage({
                                 type: "search",
                                 value: search,
                 onChange: (value) => setSearchForKind(kind, value),
-                                placeholder: `Search ${title.toLowerCase()}...`,
+                                placeholder:
+                                    kind === "files"
+                                        ? t(
+                                              "documents:library.search_files",
+                                              "Search files...",
+                                          )
+                                        : t(
+                                              "documents:library.search_templates",
+                                              "Search templates...",
+                                          ),
                             },
                         ],
                     },
@@ -907,7 +933,16 @@ export function LibraryCollectionPage({
                             {
                                 icon: <Upload className="h-3.5 w-3.5" />,
                                 iconOnly: true,
-                                title: `Add ${addCollectionLabel}`,
+                                title:
+                                    kind === "files"
+                                        ? t(
+                                              "documents:library.add_files",
+                                              "Add Files",
+                                          )
+                                        : t(
+                                              "documents:library.add_templates",
+                                              "Add Templates",
+                                          ),
                                 onClick: addDocumentsAction ?? undefined,
                                 disabled: !addDocumentsAction || loading,
                             },
@@ -918,7 +953,7 @@ export function LibraryCollectionPage({
 
             <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden">
                 <TableToolbar
-                    items={LIBRARY_TABS}
+                    items={libraryTabs}
                     active={kind}
                     onChange={(next) =>
                         router.push(
@@ -930,7 +965,7 @@ export function LibraryCollectionPage({
                             {folderBackAction && (
                                 <TabPillButton onClick={folderBackAction}>
                                     <ChevronLeft className="h-3.5 w-3.5" />
-                                    Back
+                                    {t("documents:library.back", "Back")}
                                 </TabPillButton>
                             )}
                             <TabPillButton
@@ -939,7 +974,7 @@ export function LibraryCollectionPage({
                             >
                                 <FolderUp className="h-3.5 w-3.5" />
                                 <span className="hidden sm:inline">
-                                    Upload folder
+                                    {t("documents:library.upload_folder", "Upload folder")}
                                 </span>
                             </TabPillButton>
                             <TabPillButton
@@ -947,7 +982,9 @@ export function LibraryCollectionPage({
                                 disabled={!createFolderAction || loading}
                             >
                                 <Plus className="h-3.5 w-3.5" />
-                                <span className="hidden sm:inline">Folder</span>
+                                <span className="hidden sm:inline">
+                                    {t("documents:library.folder", "Folder")}
+                                </span>
                             </TabPillButton>
                         </>
                     }

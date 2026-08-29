@@ -6,6 +6,7 @@ import enAuth from "../locales/en/auth.json";
 import enSettings from "../locales/en/settings.json";
 import enChat from "../locales/en/chat.json";
 import enDocuments from "../locales/en/documents.json";
+import enProjects from "../locales/en/projects.json";
 import enWorkflows from "../locales/en/workflows.json";
 import enTabular from "../locales/en/tabular.json";
 
@@ -14,6 +15,7 @@ import frAuth from "../locales/fr/auth.json";
 import frSettings from "../locales/fr/settings.json";
 import frChat from "../locales/fr/chat.json";
 import frDocuments from "../locales/fr/documents.json";
+import frProjects from "../locales/fr/projects.json";
 import frWorkflows from "../locales/fr/workflows.json";
 import frTabular from "../locales/fr/tabular.json";
 
@@ -26,6 +28,7 @@ export const resources = {
     settings: enSettings,
     chat: enChat,
     documents: enDocuments,
+    projects: enProjects,
     workflows: enWorkflows,
     tabular: enTabular,
   },
@@ -35,6 +38,7 @@ export const resources = {
     settings: frSettings,
     chat: frChat,
     documents: frDocuments,
+    projects: frProjects,
     workflows: frWorkflows,
     tabular: frTabular,
   },

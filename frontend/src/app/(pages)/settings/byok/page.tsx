@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { ApiKeyField } from "@/app/components/settings/ApiKeyField";
 import { RouterSettingsSection } from "@/app/components/settings/RouterSettingsSection";
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
@@ -39,18 +41,17 @@ const MODEL_API_KEY_FIELDS = [
 ] as const;
 
 export default function ByokPage() {
+    const { t } = useTranslation(["settings", "common"]);
     const { profile, updateApiKey } = useUserProfile();
 
     return (
         <div className="space-y-8">
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-gray-900">
-                    API Keys
+                    {t("settings:byok.title", "API Keys")}
                 </h2>
                 <p className="text-sm text-gray-500">
-                    A personal API key saved here means all future requests for
-                    the relevant provider will automatically be routed through
-                    your API key and charged to your own API platform account.
+                    {t("settings:byok.description", "A personal API key saved here means all future requests for the relevant provider will automatically be routed through your API key and charged to your own API platform account.")}
                 </p>
                 <SettingsSection>
                     {MODEL_API_KEY_FIELDS.map((field) => (

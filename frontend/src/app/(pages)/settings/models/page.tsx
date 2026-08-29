@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
     DropdownMenu,
     DropdownMenuLabel,
@@ -33,6 +35,7 @@ import { useOllamaModels } from "@/app/hooks/useOllamaModels";
 type ModelPreferenceField = "titleModel" | "tabularModel";
 
 export default function ModelPreferencesPage() {
+    const { t } = useTranslation(["settings", "common"]);
     const { profile, updateModelPreference } = useUserProfile();
     const ollamaModels = useOllamaModels();
     const [savingField, setSavingField] = useState<ModelPreferenceField | null>(
@@ -90,14 +93,13 @@ export default function ModelPreferencesPage() {
         <div className="space-y-8">
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-gray-900">
-                    Model Preferences
+                    {t("settings:models.title", "Model Preferences")}
                 </h2>
                 <SettingsSection>
                     <div className="px-4 py-5">
-                        <FieldLabel>Title generation model</FieldLabel>
+                        <FieldLabel>{t("settings:models.title_generation_label", "Title generation model")}</FieldLabel>
                         <p className="text-xs text-gray-400 mb-2">
-                            By default, titles use the cheapest model from the
-                            chat provider. Choose a model here to override that.
+                            {t("settings:models.title_generation_desc", "By default, titles use the cheapest model from the chat provider. Choose a model here to override that.")}
                         </p>
                         <ModelPreferenceDropdown
                             value={canonicalModelId(
@@ -115,17 +117,16 @@ export default function ModelPreferencesPage() {
                             apiKeys={profile?.apiKeys}
                             isSaving={savingField === "titleModel"}
                             isSaved={savedField === "titleModel"}
-                            emptyOptionLabel="Automatic — same provider as chat"
+                            emptyOptionLabel={t("settings:models.title_auto", "Automatic — same provider as chat")}
                             onChange={(id) =>
                                 handleModelChange("titleModel", id)
                             }
                         />
                     </div>
                     <div className="px-4 py-5">
-                        <FieldLabel>Tabular review model</FieldLabel>
+                        <FieldLabel>{t("settings:models.tabular_review_label", "Tabular review model")}</FieldLabel>
                         <p className="text-xs text-gray-400 mb-2">
-                            Preselected when creating a review. Each review
-                            stores its own model and can be changed separately.
+                            {t("settings:models.tabular_review_desc", "Preselected when creating a review. Each review stores its own model and can be changed separately.")}
                         </p>
                         <ModelPreferenceDropdown
                             value={canonicalModelId(
@@ -143,7 +144,7 @@ export default function ModelPreferencesPage() {
                             apiKeys={profile?.apiKeys}
                             isSaving={savingField === "tabularModel"}
                             isSaved={savedField === "tabularModel"}
-                            emptyOptionLabel="No default model"
+                            emptyOptionLabel={t("settings:models.tabular_no_default", "No default model")}
                             onChange={(id) =>
                                 handleModelChange("tabularModel", id)
                             }

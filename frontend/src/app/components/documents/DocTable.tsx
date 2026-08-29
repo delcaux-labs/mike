@@ -14,6 +14,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Loader2, AlertCircle, ChevronDown, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
     deleteDocument,
     getDocumentUrl,
@@ -337,6 +339,7 @@ export function DocTable({
     autoLoadOnScroll = false,
     defaultSort = null,
 }: DocTableProps) {
+    const { t } = useTranslation(["documents", "common"]);
     const [addDocsOpen, setAddDocsOpen] = useState(false);
     const { user } = useAuth();
     const stickyCellBg = "bg-app-surface";
@@ -3008,27 +3011,27 @@ export function DocTable({
                                     onChange={() => void handleToggleAllDocuments()}
                                     className={TABLE_CHECKBOX_CLASS}
                                 />
-                                <span className="mr-1">Name</span>
+                                <span className="mr-1">{t("documents:table.name", "Name")}</span>
                                 {nameFilterButton}
                             </TableStickyCell>
                             <TableHeaderCell className="ml-auto flex w-20 items-center gap-1">
-                                <span>Type</span>
+                                <span>{t("documents:table.type", "Type")}</span>
                                 {typeFilterButton}
                             </TableHeaderCell>
                             <TableHeaderCell className="flex w-24 items-center gap-1">
-                                <span>Size</span>
+                                <span>{t("documents:table.size", "Size")}</span>
                                 {sizeFilterButton}
                             </TableHeaderCell>
                             <TableHeaderCell className="flex w-20 items-center gap-1">
-                                <span>Version</span>
+                                <span>{t("documents:table.version", "Version")}</span>
                                 {versionFilterButton}
                             </TableHeaderCell>
                             <TableHeaderCell className="flex w-32 items-center gap-1">
-                                <span>Created</span>
+                                <span>{t("documents:table.created", "Created")}</span>
                                 {createdFilterButton}
                             </TableHeaderCell>
                             <TableHeaderCell className="flex w-32 items-center gap-1">
-                                <span>Updated</span>
+                                <span>{t("documents:table.updated", "Updated")}</span>
                                 {updatedFilterButton}
                             </TableHeaderCell>
                             <TableHeaderCell className="w-8" />
@@ -3081,7 +3084,7 @@ export function DocTable({
                             {viewedFolderIsEmpty ? (
                                 <div className="flex flex-1 items-center justify-center py-24 text-center">
                                     <p className="text-sm text-gray-400">
-                                        Empty folder
+                                        {t("documents:table.empty_folder", "Empty folder")}
                                     </p>
                                 </div>
                             ) : docs.length === 0 &&
@@ -3090,7 +3093,9 @@ export function DocTable({
                             !hasVisibleCollectionUpload ? (
                                 serverQueryActive ? (
                                     <div className="flex-1 flex flex-col items-center justify-center py-24 text-center">
-                                        <p className="text-sm text-gray-400">No matches found</p>
+                                        <p className="text-sm text-gray-400">
+                                            {t("documents:table.no_matches", "No matches found")}
+                                        </p>
                                     </div>
                                 ) : (
                                     <div
@@ -3101,7 +3106,10 @@ export function DocTable({
                                             <EmptyState
                                                 icon={<LibrarySkeuoIcon />}
                                                 title={emptyStateTitle}
-                                                description="Upload documents or drop files and folders here"
+                                                description={t(
+                                                    "documents:table.empty_description",
+                                                    "Upload documents or drop files and folders here",
+                                                )}
                                                 action={
                                                     <PillButton
                                                         tone="black"
@@ -3111,7 +3119,7 @@ export function DocTable({
                                                             openAddDocuments();
                                                         }}
                                                     >
-                                                        Upload
+                                                        {t("common:upload", "Upload")}
                                                     </PillButton>
                                                 }
                                             />

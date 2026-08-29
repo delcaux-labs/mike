@@ -50,6 +50,8 @@ function expectedDateRange(from: Date, to: Date) {
 
 describe("HistoryPage", () => {
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-08-15T12:00:00Z"));
     vi.clearAllMocks();
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: true,
@@ -85,6 +87,7 @@ describe("HistoryPage", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 

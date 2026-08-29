@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { OnboardingShell } from "@/app/components/auth/OnboardingShell";
 import {
     PersonalisationFields,
@@ -39,6 +41,7 @@ function PracticeDetailsForm({
 }: {
     initial: ReturnType<typeof personalisationInitialValues>;
 }) {
+    const { t } = useTranslation(["auth", "common"]);
     const router = useRouter();
     const { completeOnboarding } = useUserProfile();
     const form = usePersonalisationFields(initial);
@@ -84,9 +87,9 @@ function PracticeDetailsForm({
 
     return (
         <OnboardingShell
-            step="Step 2 of 2"
-            title="Your legal practice"
-            description="Optionally add your professional setting, primary jurisdiction, and the areas you work in."
+            step={t("auth:onboarding.step2", "Step 2 of 2")}
+            title={t("auth:onboarding.step2_title", "Your legal practice")}
+            description={t("auth:onboarding.step2_desc", "Optionally add your professional setting, primary jurisdiction, and the areas you work in.")}
         >
             <form onSubmit={handleSubmit}>
                 <PersonalisationFields
@@ -117,7 +120,7 @@ function PracticeDetailsForm({
                         disabled={submitting}
                         onClick={() => router.push("/onboarding/profile")}
                     >
-                        Back
+                        {t("auth:onboarding.back", "Back")}
                     </PillButton>
                     <div className="flex items-center gap-4">
                         <button
@@ -126,7 +129,7 @@ function PracticeDetailsForm({
                             onClick={() => void finishOnboarding({})}
                             className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-950 disabled:cursor-not-allowed disabled:text-gray-300"
                         >
-                            Skip
+                            {t("auth:onboarding.skip", "Skip")}
                         </button>
                         <PillButton
                             type="submit"
@@ -134,7 +137,9 @@ function PracticeDetailsForm({
                             size="normal"
                             disabled={submitting}
                         >
-                            {submitting ? "Finishing..." : "Finish"}
+                            {submitting
+                                ? t("auth:onboarding.finishing", "Finishing...")
+                                : t("auth:onboarding.finish", "Finish")}
                         </PillButton>
                     </div>
                 </div>

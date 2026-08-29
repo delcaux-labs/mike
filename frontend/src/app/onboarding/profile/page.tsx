@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { OnboardingShell } from "@/app/components/auth/OnboardingShell";
 import { authInputClassName } from "@/app/components/auth/authStyles";
 import { Input } from "@/app/components/ui/input";
@@ -41,6 +43,7 @@ function ProfileDetailsForm({
     initialName: string;
     initialOrganisation: string;
 }) {
+    const { t } = useTranslation(["auth", "common"]);
     const router = useRouter();
     const { reloadProfile } = useUserProfile();
     const [name, setName] = useState(initialName);
@@ -74,14 +77,14 @@ function ProfileDetailsForm({
 
     return (
         <OnboardingShell
-            step="Step 1 of 2"
-            title="Tell us about you"
-            description="Add the details we should use across Mike."
+            step={t("auth:onboarding.step1", "Step 1 of 2")}
+            title={t("auth:onboarding.step1_title", "Tell us about you")}
+            description={t("auth:onboarding.step1_desc", "Add the details we should use across Mike.")}
         >
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                     <FieldLabel htmlFor="name">
-                        Name
+                        {t("auth:onboarding.name_label", "Name")}
                     </FieldLabel>
                     <Input
                         id="name"
@@ -95,7 +98,7 @@ function ProfileDetailsForm({
 
                 <div>
                     <FieldLabel htmlFor="organisation">
-                        Organisation
+                        {t("auth:onboarding.organisation_label", "Organisation")}
                     </FieldLabel>
                     <Input
                         id="organisation"
@@ -126,7 +129,9 @@ function ProfileDetailsForm({
                         disabled={submitting}
                         className="w-full"
                     >
-                        {submitting ? "Saving..." : "Continue"}
+                        {submitting
+                            ? t("auth:onboarding.saving", "Saving...")
+                            : t("auth:onboarding.continue", "Continue")}
                     </PillButton>
                 </div>
             </form>

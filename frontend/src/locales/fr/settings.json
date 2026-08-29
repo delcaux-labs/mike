@@ -19,26 +19,26 @@
   },
   "profile": {
     "title": "Profil",
-    "display_name": "Nom d'affichage",
+    "display_name": "Nom affiché",
     "display_name_placeholder": "Entrez votre nom",
     "organisation": "Organisation",
     "organisation_placeholder": "Entrez votre organisation",
     "email": "E-mail",
-    "email_placeholder": "Entrez votre adresse e-mail",
+    "email_placeholder": "Entrez votre e-mail",
     "email_updated": "E-mail mis à jour.",
-    "email_pending": "Une confirmation a été acceptée. Veuillez confirmer le changement d'adresse depuis vos deux adresses e-mail.",
+    "email_pending": "Confirmation en attente : {{email}}",
     "current_email": "E-mail actuel : {{email}}",
     "language_title": "Langue",
     "language_description": "Choisissez la langue de l'interface",
-    "english": "English",
+    "english": "Anglais",
     "french": "Français",
     "usage_plan": "Formule d'utilisation",
     "plan_free": "Gratuit",
     "danger_zone": "Zone de danger",
     "delete_account": "Supprimer le compte",
-    "delete_account_desc": "Supprime définitivement votre compte et toutes les données associées",
+    "delete_account_desc": "Supprimer définitivement votre compte et toutes les données associées",
     "delete_confirm_title": "Supprimer le compte",
-    "delete_confirm_desc": "Êtes-vous sûr(e) de vouloir supprimer définitivement votre compte ? Cette action est irréversible."
+    "delete_confirm_desc": "Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible."
   },
   "appearance": {
     "title": "Apparence",
@@ -47,11 +47,71 @@
     "theme_dark": "Sombre",
     "theme_system": "Système",
     "dark_mode": "Mode sombre",
-    "dark_mode_desc": "Utiliser une palette de couleurs plus sombre sur l'ensemble de Mike."
+    "dark_mode_desc": "Utiliser une palette de couleurs plus sombre dans toute l'application Mike."
+  },
+  "models": {
+    "title": "Préférences des modèles",
+    "title_generation_label": "Modèle de génération de titres",
+    "title_generation_desc": "Par défaut, les titres utilisent le modèle le plus économique du fournisseur de chat. Choisissez un modèle ici pour remplacer ce choix.",
+    "title_auto": "Automatique — même fournisseur que le chat",
+    "tabular_review_label": "Modèle pour revue tabulaire",
+    "tabular_review_desc": "Présélectionné lors de la création d'une revue. Chaque revue enregistre son propre modèle et peut être modifiée séparément.",
+    "tabular_no_default": "Aucun modèle par défaut"
+  },
+  "byok": {
+    "title": "Clés API",
+    "description": "Une clé API personnelle enregistrée ici signifie que toutes les futures requêtes pour le fournisseur concerné seront automatiquement acheminées via votre clé API et facturées sur votre propre compte."
+  },
+  "features": {
+    "title": "Fonctionnalités",
+    "assistant_heading": "Assistant",
+    "courtlistener_title": "Jurisprudence américaine (CourtListener)",
+    "courtlistener_desc": "Autoriser l'assistant à rechercher les avis et décisions de jurisprudence fédérale et étasunienne via CourtListener.",
+    "quick_actions_title": "Actions rapides",
+    "quick_actions_desc": "Afficher des suggestions d'invites sous les messages de discussion."
+  },
+  "personalisation": {
+    "title": "Personnalisation",
+    "heading": "Profil professionnel",
+    "description": "Personnalisez la façon dont Mike adapte ses réponses à votre juridiction, votre cadre d'exercice et votre spécialisation juridique.",
+    "saving": "Enregistrement...",
+    "saved": "Enregistré",
+    "professional_title": "Titre",
+    "professional_title_placeholder": "Sélectionnez un titre",
+    "practice_setting": "Cadre d'exercice",
+    "practice_setting_placeholder": "Sélectionnez un cadre professionnel",
+    "jurisdiction": "Juridiction d'exercice",
+    "jurisdiction_placeholder": "Sélectionnez un pays",
+    "other_jurisdiction": "Autre juridiction",
+    "other_jurisdiction_placeholder": "Entrez votre juridiction",
+    "practice_areas": "Domaines d'expertise",
+    "select_practice_areas": "Sélectionnez les domaines d'expertise",
+    "add_other_practice_area": "Ajouter un autre domaine",
+    "not_set": "Non spécifié"
   },
   "security": {
     "title": "Sécurité",
-    "mfa": "Authentification à deux facteurs (2FA)",
-    "mfa_description": "Ajoutez une couche de sécurité supplémentaire à votre compte"
+    "mfa": "Authentification à deux facteurs (MFA)",
+    "mfa_description": "Ajoutez un niveau de sécurité supplémentaire à votre compte",
+    "set_up": "Configurer",
+    "starting": "Démarrage...",
+    "login_verification": "Vérification à la connexion",
+    "login_verification_desc": "Demander un code d'authentification après chaque nouvelle connexion, au lieu de seulement avant les actions sensibles.",
+    "remove_authenticator": "Supprimer l'application d'authentification"
+  },
+  "privacy_data": {
+    "title": "Confidentialité & Données",
+    "export_title": "Exporter les données",
+    "export_desc": "Téléchargez une archive de vos données stockées dans Mike.",
+    "export_chats": "Exporter les discussions",
+    "export_tabular": "Exporter les revues tabulaires",
+    "export_account": "Exporter toutes les données du compte",
+    "danger_zone": "Gestion des données",
+    "delete_chats": "Supprimer toutes les discussions",
+    "delete_chats_desc": "Supprimer définitivement l'historique des discussions de l'assistant et des revues tabulaires.",
+    "delete_tabular": "Supprimer toutes les revues tabulaires",
+    "delete_tabular_desc": "Supprimer définitivement toutes les revues tabulaires dont vous êtes propriétaire.",
+    "delete_projects": "Supprimer tous les projets",
+    "delete_projects_desc": "Supprimer définitivement tous les projets, documents et revues dont vous êtes propriétaire."
   }
 }

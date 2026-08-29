@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { Input } from "@/app/components/ui/input";
 import { PillButton } from "@/app/components/ui/pill-button";
 import { SiteLogo } from "@/app/components/site-logo";
@@ -13,6 +15,7 @@ import { requestPasswordReset } from "@/app/lib/authApi";
 import { FieldLabel } from "@/app/components/ui/form-field";
 
 export default function ForgotPasswordPage() {
+    const { t } = useTranslation(["auth", "common"]);
     const [email, setEmail] = useState("");
     const [loading, setLoading] = useState(false);
     const [submitted, setSubmitted] = useState(false);
@@ -48,12 +51,10 @@ export default function ForgotPasswordPage() {
                     {submitted ? (
                         <div>
                             <h1 className="text-2xl font-medium font-serif text-gray-950">
-                                Check your email
+                                {t("auth:forgot_password.check_email_title", "Check your email")}
                             </h1>
                             <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                                If an account exists for {email.trim()}, we sent
-                                a password-reset link. The link expires and can
-                                only be used once.
+                                {t("auth:forgot_password.check_email_desc", "If an account exists for {{email}}, we sent a password-reset link. The link expires and can only be used once.", { email: email.trim() })}
                             </p>
                             <PillButton
                                 asChild
@@ -61,17 +62,16 @@ export default function ForgotPasswordPage() {
                                 size="normal"
                                 className="mt-6"
                             >
-                                <Link href="/login">Return to login</Link>
+                                <Link href="/login">{t("auth:forgot_password.return_to_login", "Return to login")}</Link>
                             </PillButton>
                         </div>
                     ) : (
                         <>
                             <h1 className="text-2xl font-medium font-serif text-gray-950">
-                                Reset your password
+                                {t("auth:forgot_password.title", "Reset your password")}
                             </h1>
                             <p className="mt-2 text-sm leading-relaxed text-gray-500">
-                                Enter your account email and we will send you a
-                                secure reset link.
+                                {t("auth:forgot_password.description", "Enter your account email and we will send you a secure reset link.")}
                             </p>
                             <form
                                 onSubmit={handleSubmit}
@@ -79,7 +79,7 @@ export default function ForgotPasswordPage() {
                             >
                                 <div>
                                     <FieldLabel htmlFor="email">
-                                        Email
+                                        {t("auth:forgot_password.email_label", "Email")}
                                     </FieldLabel>
                                     <Input
                                         id="email"
@@ -101,8 +101,8 @@ export default function ForgotPasswordPage() {
                                     className="w-full"
                                 >
                                     {loading
-                                        ? "Sending reset link..."
-                                        : "Send reset link"}
+                                        ? t("auth:forgot_password.sending", "Sending reset link...")
+                                        : t("auth:forgot_password.submit_button", "Send reset link")}
                                 </PillButton>
                             </form>
                             <div className="mt-5 text-center">
@@ -110,7 +110,7 @@ export default function ForgotPasswordPage() {
                                     href="/login"
                                     className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-950"
                                 >
-                                    Return to login
+                                    {t("auth:forgot_password.return_to_login", "Return to login")}
                                 </Link>
                             </div>
                         </>

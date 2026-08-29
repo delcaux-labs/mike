@@ -2,13 +2,36 @@
   "title": "Documents",
   "upload_button": "Upload Document",
   "new_folder": "New Folder",
+  "library": {
+    "title": "Library",
+    "tabs": {
+      "files": "Files",
+      "templates": "Templates"
+    },
+    "search_files": "Search files...",
+    "search_templates": "Search templates...",
+    "add_files": "Add Files",
+    "add_templates": "Add Templates",
+    "upload_folder": "Upload folder",
+    "folder": "Folder",
+    "back": "Back"
+  },
   "table": {
+    "name": "Name",
     "filename": "Filename",
+    "type": "Type",
     "size": "Size",
     "pages": "Pages",
+    "version": "Version",
     "created": "Created",
+    "updated": "Updated",
     "status": "Status",
-    "actions": "Actions"
+    "actions": "Actions",
+    "empty_folder": "Empty folder",
+    "empty_description": "Upload documents or drop files and folders here",
+    "no_matches": "No matches found",
+    "delete_document_title": "Delete document?",
+    "delete_folder_title": "Delete folder?"
   },
   "upload_modal": {
     "title": "Upload Files",

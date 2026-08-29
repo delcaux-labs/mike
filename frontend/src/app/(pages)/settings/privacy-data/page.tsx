@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Download, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { PillButton } from "@/app/components/ui/pill-button";
 import { useChatHistoryContext } from "@/app/contexts/ChatHistoryContext";
 import { ConfirmPopup } from "@/app/components/popups/ConfirmPopup";
@@ -54,6 +56,7 @@ const DELETE_DATA_COPY: Record<
 };
 
 export default function PrivacyDataPage() {
+    const { t } = useTranslation(["settings", "common"]);
     const { loadChats, setCurrentChatId } = useChatHistoryContext();
     const [pendingDeleteAction, setPendingDeleteAction] =
         useState<DeleteDataAction | null>(null);
@@ -215,13 +218,13 @@ export default function PrivacyDataPage() {
         <div className="space-y-8">
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-gray-900">
-                    Export data
+                    {t("settings:privacy_data.export_title", "Export Data")}
                 </h2>
                 <SettingsSection>
                     <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Export chats
+                                {t("settings:privacy_data.export_chats", "Export Chats")}
                             </p>
                             <p className="text-sm text-gray-500">
                                 Download assistant and tabular review chat
@@ -238,13 +241,13 @@ export default function PrivacyDataPage() {
                             {!isExportingChats && (
                                 <Download className="h-4 w-4 shrink-0" />
                             )}
-                            {isExportingChats ? "Exporting..." : "Export"}
+                            {isExportingChats ? t("common:actions.loading", "Exporting...") : t("common:actions.export", "Export")}
                         </PillButton>
                     </div>
                     <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Export tabular reviews
+                                {t("settings:privacy_data.export_tabular", "Export Tabular Reviews")}
                             </p>
                             <p className="text-sm text-gray-500">
                                 Download all owned tabular reviews, cells, and
@@ -262,14 +265,14 @@ export default function PrivacyDataPage() {
                                 <Download className="h-4 w-4 shrink-0" />
                             )}
                             {isExportingTabularReviews
-                                ? "Exporting..."
-                                : "Export"}
+                                ? t("common:actions.loading", "Exporting...")
+                                : t("common:actions.export", "Export")}
                         </PillButton>
                     </div>
                     <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Export account JSON
+                                {t("settings:privacy_data.export_account", "Export All Account Data")}
                             </p>
                             <p className="text-sm text-gray-500">
                                 Download account metadata, projects, document
@@ -286,7 +289,7 @@ export default function PrivacyDataPage() {
                             {!isExportingAccount && (
                                 <Download className="h-4 w-4 shrink-0" />
                             )}
-                            {isExportingAccount ? "Exporting..." : "Export"}
+                            {isExportingAccount ? t("common:actions.loading", "Exporting...") : t("common:actions.export", "Export")}
                         </PillButton>
                     </div>
                 </SettingsSection>
@@ -294,17 +297,16 @@ export default function PrivacyDataPage() {
 
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-gray-900">
-                    Delete data
+                    {t("settings:privacy_data.danger_zone", "Data Management")}
                 </h2>
                 <SettingsSection>
                     <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Delete all chats
+                                {t("settings:privacy_data.delete_chats", "Delete all chats")}
                             </p>
                             <p className="text-sm text-gray-500">
-                                Permanently delete your assistant and tabular
-                                review chat history.
+                                {t("settings:privacy_data.delete_chats_desc", "Permanently delete all assistant and tabular review chats.")}
                             </p>
                         </div>
                         <PillButton
@@ -315,17 +317,16 @@ export default function PrivacyDataPage() {
                             className="w-full shrink-0 sm:w-auto"
                         >
                             <Trash2 className="h-4 w-4 shrink-0" />
-                            Delete
+                            {t("common:actions.delete", "Delete")}
                         </PillButton>
                     </div>
                     <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Delete all tabular reviews
+                                {t("settings:privacy_data.delete_tabular", "Delete all tabular reviews")}
                             </p>
                             <p className="text-sm text-gray-500">
-                                Permanently delete all tabular reviews you own,
-                                including cells and review chats.
+                                {t("settings:privacy_data.delete_tabular_desc", "Permanently delete all tabular reviews you own.")}
                             </p>
                         </div>
                         <PillButton
@@ -338,17 +339,16 @@ export default function PrivacyDataPage() {
                             className="w-full shrink-0 sm:w-auto"
                         >
                             <Trash2 className="h-4 w-4 shrink-0" />
-                            Delete
+                            {t("common:actions.delete", "Delete")}
                         </PillButton>
                     </div>
                     <div className="flex flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Delete all projects
+                                {t("settings:privacy_data.delete_projects", "Delete all projects")}
                             </p>
                             <p className="text-sm text-gray-500">
-                                Permanently delete all projects you own,
-                                including documents, chats, and tabular reviews.
+                                {t("settings:privacy_data.delete_projects_desc", "Permanently delete all projects, documents, and reviews you own.")}
                             </p>
                         </div>
                         <PillButton
@@ -359,7 +359,7 @@ export default function PrivacyDataPage() {
                             className="w-full shrink-0 sm:w-auto"
                         >
                             <Trash2 className="h-4 w-4 shrink-0" />
-                            Delete
+                            {t("common:actions.delete", "Delete")}
                         </PillButton>
                     </div>
                 </SettingsSection>

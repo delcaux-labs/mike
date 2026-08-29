@@ -4,6 +4,8 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { Input } from "@/app/components/ui/input";
 import { PillButton } from "@/app/components/ui/pill-button";
 import { SiteLogo } from "@/app/components/site-logo";
@@ -19,6 +21,7 @@ import { getAuthSession, updateAuthPassword } from "@/app/lib/authApi";
 import { FieldLabel } from "@/app/components/ui/form-field";
 
 function ResetPasswordContent() {
+    const { t } = useTranslation(["auth", "common"]);
     const searchParams = useSearchParams();
     const [ready, setReady] = useState(false);
     const [password, setPassword] = useState("");
@@ -72,7 +75,7 @@ function ResetPasswordContent() {
             return;
         }
         if (password !== confirmPassword) {
-            setError("Passwords do not match.");
+            setError(t("auth:reset_password.mismatch_error", "Passwords do not match."));
             return;
         }
 
@@ -81,7 +84,7 @@ function ResetPasswordContent() {
             await updateAuthPassword(password, true);
             setSuccess(true);
         } catch {
-            setError("Unable to update your password. Please try again.");
+            setError(t("auth:reset_password.error_fallback", "Unable to update your password. Please try again."));
         } finally {
             setLoading(false);
         }
@@ -104,20 +107,19 @@ function ResetPasswordContent() {
                         <div>
                             <Loader2 className="h-6 w-6 animate-spin text-gray-500" />
                             <h1 className="mt-4 font-serif text-2xl font-medium text-gray-950">
-                                Verifying your reset link...
+                                {t("auth:reset_password.verifying_title", "Verifying your reset link...")}
                             </h1>
                             <p className="mt-2 text-sm text-gray-500">
-                                This should only take a moment.
+                                {t("auth:reset_password.verifying_desc", "This should only take a moment.")}
                             </p>
                         </div>
                     ) : success ? (
                         <div>
                             <h1 className="text-2xl font-medium font-serif text-gray-950">
-                                Password updated
+                                {t("auth:reset_password.success_title", "Password updated")}
                             </h1>
                             <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                                Your password has been changed. Log in again
-                                with your new password.
+                                {t("auth:reset_password.success_desc", "Your password has been changed. Log in again with your new password.")}
                             </p>
                             <PillButton
                                 asChild
@@ -125,13 +127,13 @@ function ResetPasswordContent() {
                                 size="normal"
                                 className="mt-6"
                             >
-                                <Link href="/login">Log in</Link>
+                                <Link href="/login">{t("auth:reset_password.login_button", "Log in")}</Link>
                             </PillButton>
                         </div>
                     ) : resetUnavailable ? (
                         <div>
                             <h1 className="text-2xl font-medium font-serif text-gray-950">
-                                Reset link unavailable
+                                {t("auth:reset_password.unavailable_title", "Reset link unavailable")}
                             </h1>
                             <p className="mt-3 text-sm leading-relaxed text-gray-600">
                                 {displayedError}
@@ -143,17 +145,17 @@ function ResetPasswordContent() {
                                 className="mt-6"
                             >
                                 <Link href="/forgot-password">
-                                    Request another link
+                                    {t("auth:reset_password.request_another", "Request another link")}
                                 </Link>
                             </PillButton>
                         </div>
                     ) : (
                         <>
                             <h1 className="text-2xl font-medium font-serif text-gray-950">
-                                Choose a new password
+                                {t("auth:reset_password.title", "Choose a new password")}
                             </h1>
                             <p className="mt-2 text-sm text-gray-500">
-                                Use at least {MIN_PASSWORD_LENGTH} characters.
+                                {t("auth:reset_password.description", "Use at least {{min}} characters.", { min: MIN_PASSWORD_LENGTH })}
                             </p>
                             <form
                                 onSubmit={handleSubmit}
@@ -161,7 +163,7 @@ function ResetPasswordContent() {
                             >
                                 <div>
                                     <FieldLabel htmlFor="password">
-                                        New password
+                                        {t("auth:reset_password.new_password_label", "New password")}
                                     </FieldLabel>
                                     <Input
                                         id="password"
@@ -177,7 +179,7 @@ function ResetPasswordContent() {
                                 </div>
                                 <div>
                                     <FieldLabel htmlFor="confirmPassword">
-                                        Confirm new password
+                                        {t("auth:reset_password.confirm_password_label", "Confirm new password")}
                                     </FieldLabel>
                                     <Input
                                         id="confirmPassword"
@@ -208,8 +210,8 @@ function ResetPasswordContent() {
                                     className="w-full"
                                 >
                                     {loading
-                                        ? "Updating password..."
-                                        : "Update password"}
+                                        ? t("auth:reset_password.updating", "Updating password...")
+                                        : t("auth:reset_password.submit_button", "Update password")}
                                 </PillButton>
                             </form>
                         </>

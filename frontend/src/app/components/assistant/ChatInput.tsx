@@ -17,6 +17,8 @@ import {
     Waypoints,
     X,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { AddDocButton } from "./AddDocButton";
 import { UploadOverlay } from "./UploadOverlay";
 import { FileTypeIcon } from "../shared/FileTypeIcon";
@@ -91,6 +93,7 @@ interface Props {
     chatModel?: string | null;
     chatReasoningLevel?: ReasoningLevel | null;
     chatKey?: string | null;
+    placeholder?: string;
 }
 
 export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput(
@@ -108,9 +111,11 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput(
         chatModel,
         chatReasoningLevel,
         chatKey,
+        placeholder,
     }: Props,
     ref,
 ) {
+    const { t } = useTranslation(["chat", "common"]);
     const [value, setValue] = useState("");
     const [attachedDocs, setAttachedDocs] = useState<Document[]>([]);
     const [selectedWorkflow, setSelectedWorkflow] = useState<{
@@ -615,7 +620,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput(
                         <textarea
                             ref={textareaRef}
                             rows={1}
-                            placeholder="How can I help?"
+                            placeholder={placeholder ?? t("chat:input_placeholder", "How can I help?")}
                             value={value}
                             onChange={handleChange}
                             onKeyDown={handleKeyDown}
@@ -705,7 +710,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput(
                             <button
                                 type="button"
                                 aria-label={
-                                    isLoading ? "Stop response" : "Send message"
+                                    isLoading
+                                        ? t("chat:stop_response", "Stop response")
+                                        : t("chat:send_message", "Send message")
                                 }
                                 className={cn(
                                     "relative bg-gradient-to-b from-neutral-700 to-black text-white rounded-[11px] h-8 w-8 flex items-center justify-center cursor-pointer disabled:cursor-default disabled:from-neutral-600 disabled:to-black backdrop-blur-xl border-0 active:enabled:scale-95 transition-all duration-150",

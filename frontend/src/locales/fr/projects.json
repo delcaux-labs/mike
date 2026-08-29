@@ -1,0 +1,62 @@
+{
+  "title": "Projets",
+  "search_placeholder": "Rechercher des projets...",
+  "filters": {
+    "all": "Tous",
+    "mine": "Mes projets",
+    "shared_with_me": "Partagés avec moi",
+    "filter_by_practice": "Filtrer par pratique",
+    "filter_by_owner": "Filtrer par propriétaire",
+    "all_practices": "Toutes les pratiques",
+    "all_owners": "Tous les propriétaires"
+  },
+  "table": {
+    "name": "Nom du projet",
+    "practice_area": "Domaine d'expertise",
+    "files": "Fichiers",
+    "chats": "Discussions",
+    "reviews": "Revues tabulaires",
+    "created": "Créé le",
+    "owner": "Propriétaire",
+    "owner_me": "Moi",
+    "owner_shared": "Partagé",
+    "empty_title": "Aucun projet trouvé",
+    "empty_description": "Créez votre premier projet pour organiser vos documents, discussions et revues.",
+    "new_project": "Nouveau projet",
+    "actions": {
+      "open": "Ouvrir",
+      "rename": "Renommer",
+      "details": "Détails",
+      "delete": "Supprimer"
+    }
+  },
+  "modal": {
+    "create_title": "Créer un projet",
+    "create_description": "Créez un nouvel espace de travail pour vos dossiers et documents.",
+    "name_label": "Nom du projet",
+    "name_placeholder": "ex. Acquisition Acme Corp",
+    "practice_label": "Domaine d'expertise",
+    "practice_placeholder": "Sélectionner un domaine",
+    "description_label": "Description (facultative)",
+    "description_placeholder": "Bref résumé du projet...",
+    "cancel": "Annuler",
+    "create_button": "Créer le projet",
+    "creating": "Création en cours..."
+  },
+  "details_modal": {
+    "title": "Détails du projet",
+    "name": "Nom du projet",
+    "practice": "Domaine d'expertise",
+    "description": "Description",
+    "owner": "Propriétaire",
+    "created_at": "Créé le",
+    "close": "Fermer"
+  },
+  "workspace": {
+    "tabs": {
+      "documents": "Documents",
+      "assistant": "Assistant",
+      "tabular_reviews": "Revues tabulaires"
+    }
+  }
+}

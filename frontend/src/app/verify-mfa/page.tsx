@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { SiteLogo } from "@/app/components/site-logo";
 import { PillButton } from "@/app/components/ui/pill-button";
 import { useAuth } from "@/app/contexts/AuthContext";
@@ -21,6 +23,7 @@ type MfaFactor = {
 };
 
 export default function VerifyMfaPage() {
+    const { t } = useTranslation(["auth", "common"]);
     const router = useRouter();
     const searchParams = useSearchParams();
     const { user, authLoading, signOut } = useAuth();
@@ -112,7 +115,7 @@ export default function VerifyMfaPage() {
             await challengeAndVerifyMfa(displayedFactorId, code.trim());
         } catch {
             setVerifying(false);
-            setError("The verification code is invalid or expired.");
+            setError(t("auth:verify_mfa.invalid_code", "The verification code is invalid or expired."));
             return;
         }
 
@@ -128,7 +131,7 @@ export default function VerifyMfaPage() {
             await signOut();
             router.replace("/login");
         } catch {
-            setError("Unable to sign out. Please try again.");
+            setError(t("auth:verify_mfa.signout_error", "Unable to sign out. Please try again."));
         }
     }
 
@@ -140,11 +143,10 @@ export default function VerifyMfaPage() {
             <div className={`w-full max-w-md ${authGlassCardClassName}`}>
                 <div className="mb-8 space-y-2">
                     <h1 className="font-serif text-2xl font-medium text-gray-950">
-                        Verify your identity
+                        {t("auth:verify_mfa.title", "Verify your identity")}
                     </h1>
                     <p className="text-sm text-gray-500">
-                        Enter the six-digit code from your authenticator app to
-                        continue.
+                        {t("auth:verify_mfa.desc", "Enter the six-digit code from your authenticator app to continue.")}
                     </p>
                 </div>
 
@@ -152,12 +154,11 @@ export default function VerifyMfaPage() {
                     {displayedLoading ? (
                         <div className="flex h-13 items-center justify-center text-sm text-gray-500">
                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            Loading authenticator...
+                            {t("auth:verify_mfa.loading", "Loading authenticator...")}
                         </div>
                     ) : displayedFactors.length === 0 ? (
                         <p className="rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-600">
-                            No verified authenticator factor is available for
-                            this session.
+                            {t("auth:verify_mfa.no_factors", "No verified authenticator factor is available for this session.")}
                         </p>
                     ) : (
                         <>
@@ -175,7 +176,7 @@ export default function VerifyMfaPage() {
                                             value={factor.id}
                                         >
                                             {factor.friendly_name ||
-                                                "Authenticator app"}
+                                                t("auth:verify_mfa.authenticator_app", "Authenticator app")}
                                         </option>
                                     ))}
                                 </select>
@@ -200,7 +201,7 @@ export default function VerifyMfaPage() {
                             disabled={verifying}
                             className="px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:text-gray-950 disabled:cursor-not-allowed disabled:text-gray-400"
                         >
-                            Cancel
+                            {t("auth:verify_mfa.cancel", "Cancel")}
                         </button>
                         <PillButton
                             tone="black"
@@ -212,10 +213,10 @@ export default function VerifyMfaPage() {
                             {verifying ? (
                                 <span className="inline-flex items-center gap-1.5">
                                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    Verifying...
+                                    {t("auth:verify_mfa.verifying", "Verifying...")}
                                 </span>
                             ) : (
-                                "Verify"
+                                t("auth:verify_mfa.verify", "Verify")
                             )}
                         </PillButton>
                     </div>

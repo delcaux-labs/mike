@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { Send, CheckCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { useAuth } from "@/app/contexts/AuthContext";
 import { FieldLabel } from "@/app/components/ui/form-field";
 import { authenticatedFetch } from "@/app/lib/authEvents";
@@ -10,6 +12,7 @@ import { authenticatedFetch } from "@/app/lib/authEvents";
 type FeedbackType = "bug" | "feature" | "question" | "other";
 
 export default function SupportPage() {
+    const { t } = useTranslation(["auth", "common"]);
     const router = useRouter();
     const { user, isAuthenticated, authLoading } = useAuth();
 
@@ -33,23 +36,23 @@ export default function SupportPage() {
     }[] = [
         {
             value: "bug",
-            label: "Bug Report",
-            description: "Report something that isn't working",
+            label: t("auth:support.types.bug", "Bug Report"),
+            description: t("auth:support.types.bug_desc", "Report something that isn't working"),
         },
         {
             value: "feature",
-            label: "Feature Request",
-            description: "Suggest a new feature or improvement",
+            label: t("auth:support.types.feature", "Feature Request"),
+            description: t("auth:support.types.feature_desc", "Suggest a new feature or improvement"),
         },
         {
             value: "question",
-            label: "Question",
-            description: "Ask a question about using Mike",
+            label: t("auth:support.types.question", "Question"),
+            description: t("auth:support.types.question_desc", "Ask a question about using Mike"),
         },
         {
             value: "other",
-            label: "Other",
-            description: "General feedback or other inquiries",
+            label: t("auth:support.types.other", "Other"),
+            description: t("auth:support.types.other_desc", "General feedback or other inquiries"),
         },
     ];
 
@@ -94,16 +97,16 @@ export default function SupportPage() {
                         </div>
                     </div>
                     <h2 className="text-2xl font-semibold text-gray-900 mb-2">
-                        Thank you for helping us improve.
+                        {t("auth:support.success_title", "Thank you for helping us improve.")}
                     </h2>
                     <p className="text-gray-600 mb-6">
-                        We will get in touch with you soon via email.
+                        {t("auth:support.success_desc", "We will get in touch with you soon via email.")}
                     </p>
                     <button
                         onClick={() => router.push("/")}
                         className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm"
                     >
-                        Back to Home
+                        {t("auth:support.back_home", "Back to Home")}
                     </button>
                 </div>
             </div>
@@ -117,7 +120,7 @@ export default function SupportPage() {
                 <div className="flex-shrink-0 pt-6 md:pt-10 pb-0">
                     <div className="mb-5">
                         <h1 className="text-4xl font-medium font-eb-garamond text-gray-900 mb-3">
-                            Support
+                            {t("auth:support.title", "Support")}
                         </h1>
                     </div>
                 </div>
@@ -129,7 +132,7 @@ export default function SupportPage() {
                             {/* Feedback Type Selection */}
                             <div>
                                 <FieldLabel as="p">
-                                    What can we help you with?
+                                    {t("auth:support.help_prompt", "What can we help you with?")}
                                 </FieldLabel>
                                 <div className="grid grid-cols-2 gap-3">
                                     {feedbackTypes.map((type) => (
@@ -166,7 +169,7 @@ export default function SupportPage() {
                             {feedbackType === "bug" && (
                                 <div>
                                     <FieldLabel htmlFor="link">
-                                        Link to issue (optional)
+                                        {t("auth:support.link_label", "Link to issue (optional)")}
                                     </FieldLabel>
                                     <input
                                         type="url"
@@ -175,14 +178,11 @@ export default function SupportPage() {
                                         onChange={(e) =>
                                             setLink(e.target.value)
                                         }
-                                        placeholder="https://mikeoss.com/..."
+                                        placeholder={t("auth:support.link_placeholder", "https://mikeoss.com/...")}
                                         className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
                                     />
                                     <p className="text-xs text-gray-500 mt-1">
-                                        If the bug is in a chat, mouseover the
-                                        chat in the sidebar, click the dots,
-                                        then click share and paste the link
-                                        here.
+                                        {t("auth:support.link_help", "If the bug is in a chat, mouseover the chat in the sidebar, click the dots, then click share and paste the link here.")}
                                     </p>
                                 </div>
                             )}
@@ -190,7 +190,7 @@ export default function SupportPage() {
                             {/* Subject */}
                             <div>
                                 <FieldLabel htmlFor="subject">
-                                    Subject
+                                    {t("auth:support.subject_label", "Subject")}
                                 </FieldLabel>
                                 <input
                                     type="text"
@@ -205,13 +205,13 @@ export default function SupportPage() {
                             {/* Message */}
                             <div>
                                 <FieldLabel htmlFor="message">
-                                    Message
+                                    {t("auth:support.message_label", "Message")}
                                 </FieldLabel>
                                 <textarea
                                     id="message"
                                     value={message}
                                     onChange={(e) => setMessage(e.target.value)}
-                                    placeholder="Please describe your question, issue, or suggestion in detail..."
+                                    placeholder={t("auth:support.message_placeholder", "Please describe your question, issue, or suggestion in detail...")}
                                     rows={5}
                                     className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all resize-none"
                                     required
@@ -221,7 +221,7 @@ export default function SupportPage() {
                             {/* Email Display (if logged in) */}
                             {user?.email && (
                                 <div className="text-sm text-gray-500">
-                                    We&apos;ll respond to:{" "}
+                                    {t("auth:support.respond_to", "We'll respond to:")}{" "}
                                     <span className="font-medium">
                                         {user.email}
                                     </span>
@@ -248,12 +248,12 @@ export default function SupportPage() {
                                 {isSubmitting ? (
                                     <>
                                         <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                        <span>Sending...</span>
+                                        <span>{t("auth:support.submitting", "Sending...")}</span>
                                     </>
                                 ) : (
                                     <>
                                         <Send className="h-4 w-4" />
-                                        <span>Submit</span>
+                                        <span>{t("auth:support.submit", "Submit")}</span>
                                     </>
                                 )}
                             </button>

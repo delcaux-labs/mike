@@ -26,7 +26,7 @@
     "email": "Email",
     "email_placeholder": "Enter your email",
     "email_updated": "Email updated.",
-    "email_pending": "One confirmation was accepted. Confirm the email change from both your current and new addresses to finish.",
+    "email_pending": "Pending confirmation: {{email}}",
     "current_email": "Current email: {{email}}",
     "language_title": "Language",
     "language_description": "Choose your interface language",
@@ -49,9 +49,69 @@
     "dark_mode": "Dark mode",
     "dark_mode_desc": "Use a darker color palette throughout Mike."
   },
+  "models": {
+    "title": "Model Preferences",
+    "title_generation_label": "Title generation model",
+    "title_generation_desc": "By default, titles use the cheapest model from the chat provider. Choose a model here to override that.",
+    "title_auto": "Automatic — same provider as chat",
+    "tabular_review_label": "Tabular review model",
+    "tabular_review_desc": "Preselected when creating a review. Each review stores its own model and can be changed separately.",
+    "tabular_no_default": "No default model"
+  },
+  "byok": {
+    "title": "API Keys",
+    "description": "A personal API key saved here means all future requests for the relevant provider will automatically be routed through your API key and charged to your own API platform account."
+  },
+  "features": {
+    "title": "Features",
+    "assistant_heading": "Assistant",
+    "courtlistener_title": "US Case Law (CourtListener)",
+    "courtlistener_desc": "Allow the assistant to search federal and state case law opinions via CourtListener.",
+    "quick_actions_title": "Quick Actions",
+    "quick_actions_desc": "Show prompt suggestion chips below chat messages."
+  },
+  "personalisation": {
+    "title": "Personalisation",
+    "heading": "Professional Profile",
+    "description": "Customise how Mike tailors responses to your jurisdiction, practice setting, and legal specialisation.",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "professional_title": "Title",
+    "professional_title_placeholder": "Select a title",
+    "practice_setting": "Professional setting",
+    "practice_setting_placeholder": "Select a professional setting",
+    "jurisdiction": "Jurisdiction of practice",
+    "jurisdiction_placeholder": "Select a country",
+    "other_jurisdiction": "Other jurisdiction",
+    "other_jurisdiction_placeholder": "Enter jurisdiction",
+    "practice_areas": "Practice areas",
+    "select_practice_areas": "Select practice areas",
+    "add_other_practice_area": "Add other practice area",
+    "not_set": "Not specified"
+  },
   "security": {
     "title": "Security",
     "mfa": "Two-Factor Authentication (MFA)",
-    "mfa_description": "Add an extra layer of security to your account"
+    "mfa_description": "Add an extra layer of security to your account",
+    "set_up": "Set up",
+    "starting": "Starting...",
+    "login_verification": "Login verification",
+    "login_verification_desc": "Ask for an authenticator code after each new login, instead of only before sensitive actions.",
+    "remove_authenticator": "Remove authenticator app"
+  },
+  "privacy_data": {
+    "title": "Privacy & Data",
+    "export_title": "Export Data",
+    "export_desc": "Download an archive of your data stored in Mike.",
+    "export_chats": "Export Chats",
+    "export_tabular": "Export Tabular Reviews",
+    "export_account": "Export All Account Data",
+    "danger_zone": "Data Management",
+    "delete_chats": "Delete all chats",
+    "delete_chats_desc": "Permanently delete all assistant and tabular review chats.",
+    "delete_tabular": "Delete all tabular reviews",
+    "delete_tabular_desc": "Permanently delete all tabular reviews you own.",
+    "delete_projects": "Delete all projects",
+    "delete_projects_desc": "Permanently delete all projects, documents, and reviews you own."
   }
 }

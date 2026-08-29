@@ -24,7 +24,7 @@ services:
       - db_data:/var/lib/postgresql/data
       - ./docker/db-init/roles.sql:/docker-entrypoint-initdb.d/zz-roles.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -104,11 +104,7 @@ services:
       - auth
       - rest
     healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "wget -q --spider http://127.0.0.1:8000/rest/v1/ || exit 1",
-        ]
+      test: [ "CMD-SHELL", "wget -q --spider http://127.0.0.1:8000/rest/v1/ || exit 1" ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -134,7 +130,7 @@ services:
       - ./backend/migrations/20260827_01_tabular_chat_model_reasoning.sql:/tabular-chat-settings-migration.sql:ro
       - ./backend/migrations/20260827_02_reasoning_max.sql:/reasoning-max-migration.sql:ro
       - ./backend/migrations/20260827_03_remove_minimal_reasoning.sql:/remove-minimal-reasoning-migration.sql:ro
-    entrypoint: ["bash", "-c"]
+    entrypoint: [ "bash", "-c" ]
     command:
       - |
         until psql "$$DB" -tAc "select to_regclass('auth.users')" | grep -q auth; do
@@ -221,7 +217,7 @@ services:
       - R2_ACCESS_KEY_ID=rustfsadmin
       - R2_SECRET_ACCESS_KEY=rustfsadmin
       - R2_BUCKET_NAME=mike
-    command: ["npm", "run", "sync:workflows"]
+    command: [ "npm", "run", "sync:workflows" ]
     depends_on:
       db-init:
         condition: service_completed_successfully
@@ -243,10 +239,7 @@ services:
     # Secrets must NOT be listed in `environment:` below — that section overrides
     # env_file, so a bare name unset on the host blanks out the file's value.
     env_file:
-      - path: ./backend/.env
-        required: false
-      - path: .env
-        required: false
+      - .env
     environment:
       # Topology + local Supabase wiring (override .env placeholders).
       - PORT=3001

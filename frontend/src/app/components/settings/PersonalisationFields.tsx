@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { authInputClassName } from "@/app/components/auth/authStyles";
 import { Input } from "@/app/components/ui/input";
 import { OptionPill } from "@/app/components/ui/option-pill";
@@ -218,14 +220,18 @@ export function PersonalisationFields({
     practiceAreasAriaLabel?: string;
     className?: string;
 }) {
+    const { t } = useTranslation(["settings", "common"]);
     const groups: Record<PersonalisationFieldGroup, React.ReactNode> = {
         professionalTitle: (
             <ProfileDropdown
                 id="professional-title"
-                label="Title"
+                label={t("personalisation.professional_title", "Title")}
                 status={statusFor?.("professionalTitle")}
                 value={form.professionalTitle}
-                placeholder="Select a title"
+                placeholder={t(
+                    "personalisation.professional_title_placeholder",
+                    "Select a title",
+                )}
                 options={PROFESSIONAL_TITLE_OPTIONS.map((title) => ({
                     value: title,
                     label: title,
@@ -240,10 +246,13 @@ export function PersonalisationFields({
         practiceSetting: (
             <ProfileDropdown
                 id="practice-setting"
-                label="Professional setting"
+                label={t("personalisation.practice_setting", "Professional setting")}
                 status={statusFor?.("practiceSetting")}
                 value={form.practiceSetting}
-                placeholder="Select a professional setting"
+                placeholder={t(
+                    "personalisation.practice_setting_placeholder",
+                    "Select a professional setting",
+                )}
                 options={PRACTICE_SETTING_OPTIONS}
                 onChange={(value) =>
                     form.setPracticeSetting(
@@ -256,10 +265,16 @@ export function PersonalisationFields({
             <>
                 <ProfileDropdown
                     id="jurisdiction"
-                    label="Jurisdiction of practice"
+                    label={t(
+                        "personalisation.jurisdiction",
+                        "Jurisdiction of practice",
+                    )}
                     status={statusFor?.("jurisdiction")}
                     value={form.jurisdictionChoice || null}
-                    placeholder="Select a country"
+                    placeholder={t(
+                        "personalisation.jurisdiction_placeholder",
+                        "Select a country",
+                    )}
                     options={[
                         ...COUNTRY_OPTIONS.map((country) => ({
                             value: country,
@@ -276,7 +291,10 @@ export function PersonalisationFields({
                 {form.jurisdictionChoice === OTHER_JURISDICTION_OPTION && (
                     <div className="mt-4">
                         <FieldLabelRow
-                            label="Other jurisdiction"
+                            label={t(
+                                "personalisation.other_jurisdiction",
+                                "Other jurisdiction",
+                            )}
                             htmlFor="other-jurisdiction"
                             status={statusFor?.("otherJurisdiction")}
                         />
@@ -287,7 +305,10 @@ export function PersonalisationFields({
                                 form.setOtherJurisdiction(event.target.value)
                             }
                             maxLength={100}
-                            placeholder="Enter your jurisdiction"
+                            placeholder={t(
+                                "personalisation.other_jurisdiction_placeholder",
+                                "Enter your jurisdiction",
+                            )}
                             className={`w-full ${authInputClassName}`}
                         />
                     </div>
@@ -297,7 +318,10 @@ export function PersonalisationFields({
         practiceAreas: (
             <div>
                 <FieldLabelRow
-                    label="Practice areas"
+                    label={t(
+                        "personalisation.practice_areas",
+                        "Practice areas",
+                    )}
                     status={statusFor?.("practiceAreas")}
                 />
                 <DropdownMenu>
@@ -315,7 +339,10 @@ export function PersonalisationFields({
                             <span className="truncate">
                                 {form.practiceAreas.length
                                     ? `${form.practiceAreas.length} selected`
-                                    : "Select practice areas"}
+                                    : t(
+                                          "personalisation.select_practice_areas",
+                                          "Select practice areas",
+                                      )}
                             </span>
                             <ChevronDown className="h-4 w-4 shrink-0 text-gray-400" />
                         </button>

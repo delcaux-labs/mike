@@ -12,6 +12,8 @@ import {
     useState,
 } from "react";
 import { useRouter, useSelectedLayoutSegments } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import {
     createTabularReview,
     deleteProject,
@@ -508,15 +510,28 @@ export function ProjectSectionToolbar({
 }: {
     actions?: ReactNode;
 }) {
+    const { t } = useTranslation(["projects", "common"]);
     const { activeSection, projectId } = useProjectWorkspace();
     const router = useRouter();
 
     return (
         <TableToolbar
             items={[
-                { id: "documents", label: "Documents" },
-                { id: "assistant", label: "Chats" },
-                { id: "reviews", label: "Tabular Reviews" },
+                {
+                    id: "documents",
+                    label: t("projects:workspace.tabs.documents", "Documents"),
+                },
+                {
+                    id: "assistant",
+                    label: t("projects:table.chats", "Chats"),
+                },
+                {
+                    id: "reviews",
+                    label: t(
+                        "projects:workspace.tabs.tabular_reviews",
+                        "Tabular Reviews",
+                    ),
+                },
             ]}
             active={activeSection}
             onChange={(next) => {

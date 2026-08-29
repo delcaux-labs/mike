@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { Modal } from "@/app/components/modals/Modal";
 import {
     FieldLabel,
@@ -27,6 +29,7 @@ export function ProjectDetailsModal({
     onSave,
     onShareProject,
 }: ProjectDetailsModalProps) {
+    const { t } = useTranslation(["projects", "common"]);
     const [nameDraft, setNameDraft] = useState("");
     const [cmDraft, setCmDraft] = useState("");
     const [practiceDraft, setPracticeDraft] = useState("");
@@ -83,11 +86,15 @@ export function ProjectDetailsModal({
         <Modal
             open={open}
             onClose={onClose}
-            breadcrumbs={["Projects", project.name, "Details"]}
+            breadcrumbs={[
+                t("projects:title", "Projects"),
+                project.name,
+                t("common:details", "Details"),
+            ]}
             secondaryAction={
                 onShareProject
                     ? {
-                          label: "Share Project",
+                          label: t("projects:details_modal.share", "Share Project"),
                           icon: <Users className="h-4 w-4" />,
                           onClick: onShareProject,
                       }
@@ -97,13 +104,17 @@ export function ProjectDetailsModal({
                 error ? (
                     <span className="text-sm text-red-600">{error}</span>
                 ) : saved ? (
-                    <span className="text-sm text-gray-400">Updated</span>
+                    <span className="text-sm text-gray-400">
+                        {t("common:updated", "Updated")}
+                    </span>
                 ) : null
             }
             primaryAction={
                 canEdit
                     ? {
-                          label: saving ? "Updating..." : "Update",
+                          label: saving
+                              ? t("common:updating", "Updating...")
+                              : t("common:update", "Update"),
                           onClick: () => void handleSave(),
                           disabled: saving || !hasChanges || !trimmedName,
                       }
@@ -114,7 +125,7 @@ export function ProjectDetailsModal({
             <div className="flex min-h-0 flex-1 flex-col gap-6 py-1">
                 <div>
                     <FieldLabel htmlFor="project-details-name">
-                        Project name
+                        {t("projects:details_modal.name", "Project name")}
                     </FieldLabel>
                     <FormTextInput
                         id="project-details-name"
@@ -125,7 +136,10 @@ export function ProjectDetailsModal({
                             setError(null);
                         }}
                         disabled={!canEdit || saving}
-                        placeholder="Add project name"
+                        placeholder={t(
+                            "projects:modal.name_placeholder",
+                            "Add project name",
+                        )}
                         variant="minimal"
                     />
                 </div>
@@ -151,7 +165,7 @@ export function ProjectDetailsModal({
 
                 <div>
                     <FieldLabel htmlFor="project-details-practice">
-                        Practice
+                        {t("projects:details_modal.practice", "Practice")}
                     </FieldLabel>
                     <ProjectPracticeField
                         id="project-details-practice"

@@ -1,21 +1,44 @@
 {
   "title": "Documents",
-  "upload_button": "Téléverser un document",
+  "upload_button": "Importer un document",
   "new_folder": "Nouveau dossier",
+  "library": {
+    "title": "Bibliothèque",
+    "tabs": {
+      "files": "Fichiers",
+      "templates": "Modèles"
+    },
+    "search_files": "Rechercher dans les fichiers...",
+    "search_templates": "Rechercher dans les modèles...",
+    "add_files": "Ajouter des fichiers",
+    "add_templates": "Ajouter des modèles",
+    "upload_folder": "Importer un dossier",
+    "folder": "Dossier",
+    "back": "Retour"
+  },
   "table": {
+    "name": "Nom",
     "filename": "Nom du fichier",
+    "type": "Type",
     "size": "Taille",
     "pages": "Pages",
-    "created": "Date de création",
+    "version": "Version",
+    "created": "Créé le",
+    "updated": "Modifié le",
     "status": "Statut",
-    "actions": "Actions"
+    "actions": "Actions",
+    "empty_folder": "Dossier vide",
+    "empty_description": "Importez des documents ou déposez des fichiers et dossiers ici",
+    "no_matches": "Aucun résultat trouvé",
+    "delete_document_title": "Supprimer le document ?",
+    "delete_folder_title": "Supprimer le dossier ?"
   },
   "upload_modal": {
-    "title": "Téléverser des fichiers",
-    "dropzone": "Glissez-déposez vos fichiers ici, ou cliquez pour sélectionner",
-    "supported_formats": "Formats acceptés : PDF, DOCX, XLSX",
-    "uploading": "Téléversement en cours...",
-    "success": "Fichiers téléversés avec succès"
+    "title": "Importer des fichiers",
+    "dropzone": "Glissez et déposez des fichiers ici, ou cliquez pour sélectionner",
+    "supported_formats": "Formats pris en charge : PDF, DOCX, XLSX",
+    "uploading": "Importation en cours...",
+    "success": "Fichiers importés avec succès"
   },
   "versions": {
     "history": "Historique des versions",
