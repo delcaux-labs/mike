@@ -206,7 +206,7 @@ function SignupContent() {
                             <div className="text-center text-xs text-gray-500">
                                 {t("auth:signup.terms_prefix", "By signing up, you agree to our")}{" "}
                                 <Link
-                                    href="https://mikeoss.com/terms"
+                                    href="https://abedi-tech.com/terms"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-blue-600 hover:underline"
@@ -215,7 +215,7 @@ function SignupContent() {
                                 </Link>{" "}
                                 {t("auth:signup.and", "and")}{" "}
                                 <Link
-                                    href="https://mikeoss.com/privacy"
+                                    href="https://abedi-tech.com/privacy"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-blue-600 hover:underline"

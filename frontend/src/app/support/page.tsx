@@ -34,27 +34,27 @@ export default function SupportPage() {
         label: string;
         description: string;
     }[] = [
-        {
-            value: "bug",
-            label: t("auth:support.types.bug", "Bug Report"),
-            description: t("auth:support.types.bug_desc", "Report something that isn't working"),
-        },
-        {
-            value: "feature",
-            label: t("auth:support.types.feature", "Feature Request"),
-            description: t("auth:support.types.feature_desc", "Suggest a new feature or improvement"),
-        },
-        {
-            value: "question",
-            label: t("auth:support.types.question", "Question"),
-            description: t("auth:support.types.question_desc", "Ask a question about using Mike"),
-        },
-        {
-            value: "other",
-            label: t("auth:support.types.other", "Other"),
-            description: t("auth:support.types.other_desc", "General feedback or other inquiries"),
-        },
-    ];
+            {
+                value: "bug",
+                label: t("auth:support.types.bug", "Bug Report"),
+                description: t("auth:support.types.bug_desc", "Report something that isn't working"),
+            },
+            {
+                value: "feature",
+                label: t("auth:support.types.feature", "Feature Request"),
+                description: t("auth:support.types.feature_desc", "Suggest a new feature or improvement"),
+            },
+            {
+                value: "question",
+                label: t("auth:support.types.question", "Question"),
+                description: t("auth:support.types.question_desc", "Ask a question about using Mike"),
+            },
+            {
+                value: "other",
+                label: t("auth:support.types.other", "Other"),
+                description: t("auth:support.types.other_desc", "General feedback or other inquiries"),
+            },
+        ];
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -142,18 +142,16 @@ export default function SupportPage() {
                                             onClick={() =>
                                                 setFeedbackType(type.value)
                                             }
-                                            className={`p-4 rounded-lg border-2 text-left transition-all ${
-                                                feedbackType === type.value
+                                            className={`p-4 rounded-lg border-2 text-left transition-all ${feedbackType === type.value
                                                     ? "border-blue-600 bg-blue-50"
                                                     : "border-gray-200 hover:border-gray-300"
-                                            }`}
+                                                }`}
                                         >
                                             <div
-                                                className={`font-medium ${
-                                                    feedbackType === type.value
+                                                className={`font-medium ${feedbackType === type.value
                                                         ? "text-blue-700"
                                                         : "text-gray-900"
-                                                }`}
+                                                    }`}
                                             >
                                                 {type.label}
                                             </div>
@@ -178,7 +176,7 @@ export default function SupportPage() {
                                         onChange={(e) =>
                                             setLink(e.target.value)
                                         }
-                                        placeholder={t("auth:support.link_placeholder", "https://mikeoss.com/...")}
+                                        placeholder={t("auth:support.link_placeholder", "https://abedi-tech.com/...")}
                                         className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
                                     />
                                     <p className="text-xs text-gray-500 mt-1">
