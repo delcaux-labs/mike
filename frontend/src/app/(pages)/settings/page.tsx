@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Trash2 } from "lucide-react";
+import { Trash2, Globe } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { PillButton } from "@/app/components/ui/pill-button";
 import { Modal } from "@/app/components/modals/Modal";
 import { FieldLabel } from "@/app/components/ui/form-field";
@@ -16,6 +18,7 @@ import {
 } from "@/app/components/popups/MfaVerificationPopup";
 import { WarningPopup } from "@/app/components/popups/WarningPopup";
 import { deleteAccount, isMfaRequiredError } from "@/app/lib/mikeApi";
+import { changeLanguage, SupportedLocale } from "@/i18n";
 import { SettingsSection } from "./SettingsSection";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -30,6 +33,7 @@ interface EmailWarning {
 
 export default function SettingsPage() {
     const router = useRouter();
+    const { t, i18n } = useTranslation(["settings", "common"]);
     const { user, signOut, updateEmail } = useAuth();
     const { profile, updateDisplayName, updateOrganisation } =
         useUserProfile();
@@ -220,23 +224,23 @@ export default function SettingsPage() {
             {/* Profile Settings */}
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-gray-900">
-                    Profile
+                    {t("settings:profile.title", "Profile")}
                 </h2>
                 <SettingsSection>
                     <div className="space-y-8 p-4">
                         <div>
                             <div className="flex items-start justify-between gap-3">
-                                <FieldLabel>Display Name</FieldLabel>
+                                <FieldLabel>{t("settings:profile.display_name", "Display Name")}</FieldLabel>
                                 <span
                                     className={`text-xs ${nameError ? "text-red-600" : "text-gray-400"}`}
                                     aria-live="polite"
                                 >
                                     {isSavingName
-                                        ? "Saving..."
+                                        ? t("common:actions.saving", "Saving...")
                                         : nameError
                                           ? nameError
                                           : saved
-                                            ? "Saved"
+                                            ? t("common:actions.saved", "Saved")
                                             : ""}
                                 </span>
                             </div>
@@ -252,23 +256,23 @@ export default function SettingsPage() {
                                     onBlur={() =>
                                         void handleSaveDisplayName()
                                     }
-                                    placeholder="Enter your name"
+                                    placeholder={t("settings:profile.display_name_placeholder", "Enter your name")}
                                 />
                             </div>
                         </div>
                         <div>
                             <div className="flex items-start justify-between gap-3">
-                                <FieldLabel>Organisation</FieldLabel>
+                                <FieldLabel>{t("settings:profile.organisation", "Organisation")}</FieldLabel>
                                 <span
                                     className={`text-xs ${orgError ? "text-red-600" : "text-gray-400"}`}
                                     aria-live="polite"
                                 >
                                     {isSavingOrg
-                                        ? "Saving..."
+                                        ? t("common:actions.saving", "Saving...")
                                         : orgError
                                           ? orgError
                                           : orgSaved
-                                            ? "Saved"
+                                            ? t("common:actions.saved", "Saved")
                                             : ""}
                                 </span>
                             </div>
@@ -284,9 +288,50 @@ export default function SettingsPage() {
                                     onBlur={() =>
                                         void handleSaveOrganisation()
                                     }
-                                    placeholder="Enter your organisation"
+                                    placeholder={t("settings:profile.organisation_placeholder", "Enter your organisation")}
                                 />
                             </div>
+                        </div>
+                    </div>
+                </SettingsSection>
+            </section>
+
+            {/* Language / Langue Selector */}
+            <section className="space-y-3">
+                <h2 className="text-2xl font-medium font-serif text-gray-900 flex items-center gap-2">
+                    <Globe className="h-5 w-5 text-gray-700" />
+                    {t("settings:profile.language_title", "Language")}
+                </h2>
+                <SettingsSection>
+                    <div className="space-y-3 p-4">
+                        <p className="text-sm text-gray-500">
+                            {t("settings:profile.language_description", "Choose your interface language")}
+                        </p>
+                        <div className="flex gap-2.5">
+                            <button
+                                type="button"
+                                onClick={() => changeLanguage("en")}
+                                className={`px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
+                                    i18n.language === "en" || !i18n.language || i18n.language.startsWith("en")
+                                        ? "bg-stone-900 text-white border-stone-900 shadow-sm"
+                                        : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                                }`}
+                                aria-pressed={i18n.language === "en" || !i18n.language || i18n.language.startsWith("en")}
+                            >
+                                {t("settings:profile.english", "English")}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => changeLanguage("fr")}
+                                className={`px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
+                                    i18n.language === "fr" || i18n.language?.startsWith("fr")
+                                        ? "bg-stone-900 text-white border-stone-900 shadow-sm"
+                                        : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                                }`}
+                                aria-pressed={i18n.language === "fr" || i18n.language?.startsWith("fr")}
+                            >
+                                {t("settings:profile.french", "Français")}
+                            </button>
                         </div>
                     </div>
                 </SettingsSection>
@@ -295,7 +340,7 @@ export default function SettingsPage() {
             {/* Email */}
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-gray-900">
-                    Email
+                    {t("settings:profile.email", "Email")}
                 </h2>
                 <SettingsSection>
                     <div className="space-y-2 p-4">
@@ -309,7 +354,7 @@ export default function SettingsPage() {
                                 setEmailWarning(null);
                                 setEmailSaved(false);
                             }}
-                            placeholder="Enter your email"
+                            placeholder={t("settings:profile.email_placeholder", "Enter your email")}
                         />
                         {emailStatus ? (
                             <p className="text-xs text-gray-500">
@@ -317,12 +362,12 @@ export default function SettingsPage() {
                             </p>
                         ) : user.pendingEmail ? (
                             <p className="text-xs text-gray-500">
-                                Pending confirmation: {user.pendingEmail}
+                                {t("settings:profile.email_pending", "Pending confirmation: {{email}}", { email: user.pendingEmail })}
                             </p>
                         ) : null}
                         {emailStatus && (
                             <p className="text-xs text-gray-400">
-                                Current email: {user.email}
+                                {t("settings:profile.current_email", "Current email: {{email}}", { email: user.email })}
                             </p>
                         )}
                         <div className="flex justify-end">
@@ -333,20 +378,20 @@ export default function SettingsPage() {
                                     isSavingEmail ||
                                     (!requiresPasswordForEmailChange &&
                                         (!email.trim() ||
-                                            email.trim() === user.email ||
-                                            email.trim() ===
-                                                user.pendingEmail ||
-                                            emailSaved))
+                                             email.trim() === user.email ||
+                                             email.trim() ===
+                                                 user.pendingEmail ||
+                                             emailSaved))
                                 }
                                 className="text-xs font-medium text-gray-700 transition-colors hover:text-gray-950 disabled:cursor-not-allowed disabled:text-gray-400"
                             >
                                 {requiresPasswordForEmailChange
-                                    ? "Update"
+                                    ? t("common:actions.update", "Update")
                                     : isSavingEmail
-                                    ? "Saving..."
+                                    ? t("common:actions.saving", "Saving...")
                                     : emailSaved
-                                      ? "Saved"
-                                      : "Save"}
+                                      ? t("common:actions.saved", "Saved")
+                                      : t("common:actions.save", "Save")}
                             </button>
                         </div>
                     </div>
@@ -356,12 +401,12 @@ export default function SettingsPage() {
             {/* Plan */}
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-gray-900">
-                    Usage Plan
+                    {t("settings:profile.usage_plan", "Usage Plan")}
                 </h2>
                 <SettingsSection>
                     <div className="p-4">
                         <p className="text-base font-medium text-gray-500 capitalize">
-                            {profile?.tier || "Free"}
+                            {profile?.tier || t("settings:profile.plan_free", "Free")}
                         </p>
                     </div>
                 </SettingsSection>
@@ -370,17 +415,16 @@ export default function SettingsPage() {
             {/* Danger Zone */}
             <section className="space-y-3">
                 <h2 className="text-2xl font-medium font-serif text-red-600">
-                    Danger Zone
+                    {t("settings:profile.danger_zone", "Danger Zone")}
                 </h2>
                 <SettingsSection>
                     <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                             <p className="text-sm font-medium text-gray-700">
-                                Delete account
+                                {t("settings:profile.delete_account", "Delete account")}
                             </p>
                             <p className="text-sm text-gray-500">
-                                Permanently delete your account and all
-                                associated data. This action cannot be undone.
+                                {t("settings:profile.delete_account_desc", "Permanently delete your account and all associated data. This action cannot be undone.")}
                             </p>
                         </div>
                         <PillButton
@@ -391,7 +435,7 @@ export default function SettingsPage() {
                             className="w-full shrink-0 sm:w-auto"
                         >
                             <Trash2 className="h-4 w-4 shrink-0" />
-                            Delete account
+                            {t("settings:profile.delete_account", "Delete account")}
                         </PillButton>
                     </div>
                 </SettingsSection>

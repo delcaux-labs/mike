@@ -1,0 +1,13 @@
+{
+  "title": "Revue tabulaire",
+  "new_review": "Nouvelle revue",
+  "columns": "Colonnes",
+  "rows": "Lignes",
+  "add_column": "Ajouter une colonne",
+  "add_document": "Ajouter un document",
+  "cell_summary": "Résumé",
+  "cell_reasoning": "Raisonnement",
+  "flags": "Drapeaux",
+  "export_excel": "Exporter en Excel",
+  "export_csv": "Exporter en CSV"
+}

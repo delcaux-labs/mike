@@ -8,7 +8,9 @@ import {
     useRef,
     type UIEvent,
 } from "react";
-import { PanelLeft, ChevronsUpDown, ChevronDown, Loader2 } from "lucide-react";
+import { PanelLeft, ChevronsUpDown, ChevronDown, Loader2, Globe } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n, { changeLanguage } from "@/i18n";
 import { useAuth } from "@/app/contexts/AuthContext";
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
 import { useChatHistoryContext } from "@/app/contexts/ChatHistoryContext";
@@ -37,15 +39,16 @@ import {
 } from "@/app/components/ui/liquid-surface";
 
 const NAV_ITEMS = [
-    { href: "/assistant", label: "Assistant", icon: ChatSkeuoIcon },
-    { href: "/projects", label: "Projects", icon: FolderSkeuoIcon },
-    { href: "/library", label: "Library", icon: LibrarySkeuoIcon },
+    { href: "/assistant", labelKey: "nav.assistant", fallback: "Assistant", icon: ChatSkeuoIcon },
+    { href: "/projects", labelKey: "nav.projects", fallback: "Projects", icon: FolderSkeuoIcon },
+    { href: "/library", labelKey: "nav.library", fallback: "Library", icon: LibrarySkeuoIcon },
     {
         href: "/tabular-reviews",
-        label: "Tabular Review",
+        labelKey: "nav.tabular_reviews",
+        fallback: "Tabular Review",
         icon: TabularReviewSkeuoIcon,
     },
-    { href: "/workflows", label: "Workflows", icon: WorkflowSkeuoIcon },
+    { href: "/workflows", labelKey: "nav.workflows", fallback: "Workflows", icon: WorkflowSkeuoIcon },
 ];
 
 const RECENT_PROJECT_PAGE_SIZE = 10;
@@ -67,6 +70,7 @@ interface AppSidebarProps {
 }
 
 export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
+    const { t } = useTranslation(["common", "chat", "settings"]);
     const { user, signOut } = useAuth();
     const { profile } = useUserProfile();
     const { chats, loadingMoreChats, loadMoreChats, setCurrentChatId } =
@@ -298,7 +302,8 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
                 </div>
 
                 {/* Nav items */}
-                {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+                {NAV_ITEMS.map(({ href, labelKey, fallback, icon: Icon }) => {
+                    const label = t(labelKey, fallback);
                     const isActive =
                         href === "/assistant"
                             ? pathname === href
@@ -352,7 +357,7 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
                                     shouldAnimate ? "sidebar-fade-in" : ""
                                 }`}
                             >
-                                <span>Recent Projects</span>
+                                <span>{t("common:nav.recent_projects", "Recent Projects")}</span>
                                 <ChevronDown
                                     className={`h-3.5 w-3.5 transition-transform ${
                                         projectsCollapsed ? "-rotate-90" : ""
@@ -391,7 +396,7 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
                                                     : ""
                                             }`}
                                         >
-                                            No projects yet
+                                            {t("common:empty.no_items", "No projects yet")}
                                         </div>
                                     ) : (
                                         <div
@@ -460,7 +465,7 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
                                     shouldAnimate ? "sidebar-fade-in" : ""
                                 }`}
                             >
-                                <span>Assistant History</span>
+                                <span>{t("chat:history", "Assistant History")}</span>
                                 <ChevronDown
                                     className={`h-3.5 w-3.5 transition-transform ${
                                         historyCollapsed ? "-rotate-90" : ""
@@ -497,7 +502,7 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
                                                 : ""
                                         }`}
                                     >
-                                        No chats yet
+                                        {t("common:empty.no_items", "No chats yet")}
                                     </div>
                                 ) : (
                                     <>
@@ -608,7 +613,7 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
                                         )}
                                     >
                                         <HistorySkeuoIcon className="h-4 w-4" />
-                                        History
+                                        {t("common:nav.history", "History")}
                                     </button>
                                     <button
                                         onClick={() => {
@@ -621,7 +626,26 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
                                         )}
                                     >
                                         <SettingsSkeuoIcon className="h-4 w-4" />
-                                        Settings
+                                        {t("common:nav.settings", "Settings")}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            changeLanguage(i18n.language?.startsWith("fr") ? "en" : "fr");
+                                        }}
+                                        className={cn(
+                                            "flex w-full items-center justify-between gap-2 rounded-md px-4 py-2 text-left text-sm text-gray-700",
+                                            LIQUID_GLASS_HOVER_CLASS,
+                                        )}
+                                        title={i18n.language?.startsWith("fr") ? "Switch to English" : "Passer en Français"}
+                                    >
+                                        <span className="flex items-center gap-2">
+                                            <Globe className="h-4 w-4 text-gray-500" />
+                                            {t("settings:language.title", "Language")}
+                                        </span>
+                                        <span className="text-[11px] font-semibold text-gray-600 rounded bg-gray-200/80 px-1.5 py-0.5">
+                                            {i18n.language?.startsWith("fr") ? "FR" : "EN"}
+                                        </span>
                                     </button>
                                     <button
                                         onClick={() => {
@@ -640,7 +664,7 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
                                         )}
                                     >
                                         <SignOutSkeuoIcon className="h-4 w-4" />
-                                        Sign out
+                                        {t("common:nav.logout", "Sign out")}
                                     </button>
                                 </div>
                             )}

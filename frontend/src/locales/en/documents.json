@@ -1,0 +1,25 @@
+{
+  "title": "Documents",
+  "upload_button": "Upload Document",
+  "new_folder": "New Folder",
+  "table": {
+    "filename": "Filename",
+    "size": "Size",
+    "pages": "Pages",
+    "created": "Created",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "upload_modal": {
+    "title": "Upload Files",
+    "dropzone": "Drag & drop files here, or click to select",
+    "supported_formats": "Supported formats: PDF, DOCX, XLSX",
+    "uploading": "Uploading...",
+    "success": "Files uploaded successfully"
+  },
+  "versions": {
+    "history": "Version History",
+    "active": "Active Version",
+    "restore": "Restore this version"
+  }
+}

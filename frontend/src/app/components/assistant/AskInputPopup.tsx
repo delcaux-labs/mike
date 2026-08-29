@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Check, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { PillButton } from "@/app/components/ui/pill-button";
 import { TabPillButton } from "@/app/components/ui/tab-pill-button";
 import type { AssistantEvent, Document, MessageFile } from "../shared/types";
@@ -34,6 +36,7 @@ export function AskInputPopup({
     ) => void;
     onDismiss?: () => void;
 }) {
+    const { t } = useTranslation(["chat", "common"]);
     const [answers, setAnswers] = useState<Record<string, string>>({});
     const [otherOpen, setOtherOpen] = useState<Record<string, boolean>>({});
     const [otherValues, setOtherValues] = useState<Record<string, string>>({});
@@ -309,7 +312,7 @@ export function AskInputPopup({
                     <div className="flex min-w-0 items-center">
                         <div className="text-sm text-gray-500">
                             {submitted ? (
-                                "Inputs sent"
+                                t("chat:ask_input.inputs_sent", "Inputs sent")
                             ) : (
                                 <div className="flex flex-wrap gap-x-1.5 gap-y-1">
                                     {event.items.map((item) => {
@@ -318,8 +321,8 @@ export function AskInputPopup({
                                         const isResolved = itemResolved(item);
                                         const label =
                                             item.kind === "documents"
-                                                ? "Documents"
-                                                : "Question";
+                                                ? t("chat:ask_input.documents", "Documents")
+                                                : t("chat:ask_input.question", "Question");
                                         return (
                                             <TabPillButton
                                                 key={item.id}
@@ -492,8 +495,8 @@ export function AskInputPopup({
                                         className="px-1 font-sans text-[10px] text-gray-500 transition-colors hover:text-gray-800"
                                     >
                                         {skipped.has(activeItem.id)
-                                            ? "Unskip"
-                                            : "Skip"}
+                                            ? t("chat:ask_input.unskip", "Unskip")
+                                            : t("chat:ask_input.skip", "Skip")}
                                     </button>
                                     <PillButton
                                         tone="black"
@@ -510,11 +513,11 @@ export function AskInputPopup({
                                     >
                                         {confirmed.has(activeItem.id) ? (
                                             <>
-                                                Confirmed
+                                                {t("chat:ask_input.confirmed", "Confirmed")}
                                                 <Check className="h-3 w-3" />
                                             </>
                                         ) : (
-                                            "Confirm"
+                                            t("chat:ask_input.confirm", "Confirm")
                                         )}
                                     </PillButton>
                                 </div>
@@ -695,9 +698,10 @@ function OptionInput({
 }
 
 function DocumentPrompt() {
+    const { t } = useTranslation("chat");
     return (
         <p className="mt-0.5 text-sm text-gray-800">
-            Add the following documents if available:
+            {t("ask_input.doc_prompt", "Add the following documents if available:")}
         </p>
     );
 }
@@ -794,7 +798,9 @@ function DocumentInput({
                             </span>
                             <span className="mt-0.5 shrink-0 whitespace-nowrap font-sans text-[10px] text-gray-500">
                                 {docs.length > 0
-                                    ? `${docs.length} file${docs.length === 1 ? "" : "s"} added`
+                                    ? docs.length === 1
+                                        ? "1 file added"
+                                        : `${docs.length} files added`
                                     : "+ Add"}
                             </span>
                         </span>

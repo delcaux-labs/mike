@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { useUserProfile } from "@/app/contexts/UserProfileContext";
 import { userFacingApiError } from "@/app/lib/userFacingError";
 import { SettingsSection } from "../SettingsSection";
 import { SettingsToggle } from "../SettingsToggle";
 
 export default function AppearancePage() {
+    const { t } = useTranslation("settings");
     const { profile, updateDarkMode } = useUserProfile();
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -34,16 +37,16 @@ export default function AppearancePage() {
     return (
         <section className="space-y-3">
             <h2 className="font-serif text-2xl font-medium text-gray-900">
-                Appearance
+                {t("appearance.title", "Appearance")}
             </h2>
             <SettingsSection>
                 <div className="flex items-center justify-between gap-4 px-4 py-5">
                     <div className="min-w-0 space-y-1">
                         <p className="text-sm font-medium text-gray-900">
-                            Dark mode
+                            {t("appearance.dark_mode", "Dark mode")}
                         </p>
                         <p className="text-sm text-gray-500">
-                            Use a darker color palette throughout Mike.
+                            {t("appearance.dark_mode_desc", "Use a darker color palette throughout Mike.")}
                         </p>
                         {error && (
                             <p role="alert" className="text-xs text-red-600">

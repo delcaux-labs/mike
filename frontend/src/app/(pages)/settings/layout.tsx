@@ -3,37 +3,43 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { useAuth } from "@/app/contexts/AuthContext";
 import { settingsTabButtonClassName } from "./settingsStyles";
 
 interface TabDef {
     id: string;
-    label: string;
+    labelKey: string;
+    fallback: string;
     href: string;
 }
 
 const TABS: TabDef[] = [
-    { id: "account", label: "Account", href: "/settings" },
+    { id: "account", labelKey: "tabs.profile", fallback: "Profile", href: "/settings" },
     {
         id: "personalisation",
-        label: "Personalisation",
+        labelKey: "tabs.personalisation",
+        fallback: "Personalisation",
         href: "/settings/personalisation",
     },
-    { id: "appearance", label: "Appearance", href: "/settings/appearance" },
-    { id: "features", label: "Features", href: "/settings/features" },
+    { id: "appearance", labelKey: "tabs.appearance", fallback: "Appearance", href: "/settings/appearance" },
+    { id: "features", labelKey: "tabs.features", fallback: "Features", href: "/settings/features" },
     {
         id: "privacy-data",
-        label: "Privacy & Data",
+        labelKey: "tabs.privacy",
+        fallback: "Privacy & Data",
         href: "/settings/privacy-data",
     },
-    { id: "security", label: "Security", href: "/settings/security" },
-    { id: "models", label: "Model Preferences", href: "/settings/models" },
+    { id: "security", labelKey: "tabs.security", fallback: "Security", href: "/settings/security" },
+    { id: "models", labelKey: "tabs.models", fallback: "Model Preferences", href: "/settings/models" },
     {
         id: "byok",
-        label: "Bring Your Own Keys",
+        labelKey: "tabs.byok",
+        fallback: "Bring Your Own Keys",
         href: "/settings/byok",
     },
-    { id: "connectors", label: "Connectors", href: "/settings/connectors" },
+    { id: "connectors", labelKey: "tabs.connectors", fallback: "Connectors", href: "/settings/connectors" },
 ];
 
 export default function SettingsLayout({
@@ -44,6 +50,7 @@ export default function SettingsLayout({
     const router = useRouter();
     const pathname = usePathname();
     const { isAuthenticated, authLoading } = useAuth();
+    const { t } = useTranslation("settings");
 
     useEffect(() => {
         if (!authLoading && !isAuthenticated) {
@@ -67,7 +74,7 @@ export default function SettingsLayout({
         <div className="flex h-full flex-col overflow-y-auto">
             <header className="mx-auto flex h-16 w-full max-w-5xl shrink-0 items-end px-6 pb-2 md:h-24 md:pb-4">
                 <h1 className="text-4xl font-medium font-eb-garamond">
-                    Settings
+                    {t("title", "Settings")}
                 </h1>
             </header>
 
@@ -101,7 +108,7 @@ export default function SettingsLayout({
                                                         active,
                                                     )}
                                                 >
-                                                    {tab.label}
+                                                    {t(tab.labelKey, tab.fallback)}
                                                 </button>
                                             </li>
                                         );

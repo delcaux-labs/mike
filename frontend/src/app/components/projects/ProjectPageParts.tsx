@@ -46,13 +46,8 @@ export function formatBytes(bytes: number): string {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export function formatDate(iso: string) {
-    return new Date(iso).toLocaleDateString(undefined, {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-    });
-}
+import { formatDate } from "@/app/lib/formatDate";
+export { formatDate };
 
 export function DocIcon({
     fileType,

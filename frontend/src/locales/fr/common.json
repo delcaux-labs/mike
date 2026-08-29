@@ -1,0 +1,64 @@
+{
+  "nav": {
+    "assistant": "Assistant",
+    "projects": "Projets",
+    "recent_projects": "Projets récents",
+    "library": "Bibliothèque",
+    "templates": "Modèles",
+    "workflows": "Flux de travail",
+    "history": "Historique",
+    "tabular_reviews": "Revues tabulaires",
+    "settings": "Paramètres",
+    "support": "Assistance",
+    "logout": "Se déconnecter"
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "saved": "Enregistré",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "deleting": "Suppression...",
+    "edit": "Modifier",
+    "update": "Mettre à jour",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "submit": "Soumettre",
+    "search": "Rechercher...",
+    "upload": "Téléverser",
+    "download": "Télécharger",
+    "copy": "Copier",
+    "copied": "Copié",
+    "filter": "Filtrer",
+    "view": "Afficher",
+    "create": "Créer",
+    "apply": "Appliquer",
+    "retry": "Réessayer",
+    "skip": "Passer",
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "export": "Exporter"
+  },
+  "status": {
+    "loading": "Chargement...",
+    "ready": "Prêt",
+    "pending": "En attente",
+    "processing": "Traitement en cours",
+    "error": "Erreur",
+    "success": "Succès",
+    "offline": "Hors ligne",
+    "online": "En ligne"
+  },
+  "dialog": {
+    "confirm_title": "Êtes-vous sûr(e) ?",
+    "delete_title": "Confirmer la suppression",
+    "unsaved_changes": "Vous avez des modifications non enregistrées. Voulez-vous quitter ?",
+    "warning": "Avertissement"
+  },
+  "empty": {
+    "no_results": "Aucun résultat trouvé",
+    "no_items": "Aucun élément pour l'instant"
+  }
+}

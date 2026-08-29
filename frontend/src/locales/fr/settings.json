@@ -1,0 +1,57 @@
+{
+  "title": "Paramètres",
+  "language": {
+    "title": "Langue",
+    "description": "Choisissez la langue de l'interface",
+    "english": "Anglais",
+    "french": "Français"
+  },
+  "tabs": {
+    "profile": "Profil",
+    "appearance": "Apparence",
+    "byok": "Clés API (BYOK)",
+    "connectors": "Connecteurs",
+    "features": "Fonctionnalités",
+    "models": "Modèles",
+    "personalisation": "Personnalisation",
+    "privacy": "Confidentialité & Données",
+    "security": "Sécurité"
+  },
+  "profile": {
+    "title": "Profil",
+    "display_name": "Nom d'affichage",
+    "display_name_placeholder": "Entrez votre nom",
+    "organisation": "Organisation",
+    "organisation_placeholder": "Entrez votre organisation",
+    "email": "E-mail",
+    "email_placeholder": "Entrez votre adresse e-mail",
+    "email_updated": "E-mail mis à jour.",
+    "email_pending": "Une confirmation a été acceptée. Veuillez confirmer le changement d'adresse depuis vos deux adresses e-mail.",
+    "current_email": "E-mail actuel : {{email}}",
+    "language_title": "Langue",
+    "language_description": "Choisissez la langue de l'interface",
+    "english": "English",
+    "french": "Français",
+    "usage_plan": "Formule d'utilisation",
+    "plan_free": "Gratuit",
+    "danger_zone": "Zone de danger",
+    "delete_account": "Supprimer le compte",
+    "delete_account_desc": "Supprime définitivement votre compte et toutes les données associées",
+    "delete_confirm_title": "Supprimer le compte",
+    "delete_confirm_desc": "Êtes-vous sûr(e) de vouloir supprimer définitivement votre compte ? Cette action est irréversible."
+  },
+  "appearance": {
+    "title": "Apparence",
+    "theme": "Thème",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre",
+    "theme_system": "Système",
+    "dark_mode": "Mode sombre",
+    "dark_mode_desc": "Utiliser une palette de couleurs plus sombre sur l'ensemble de Mike."
+  },
+  "security": {
+    "title": "Sécurité",
+    "mfa": "Authentification à deux facteurs (2FA)",
+    "mfa_description": "Ajoutez une couche de sécurité supplémentaire à votre compte"
+  }
+}

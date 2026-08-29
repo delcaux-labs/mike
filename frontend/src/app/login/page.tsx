@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { login } from "@/app/lib/authApi";
 import { Input } from "@/app/components/ui/input";
 import { PillButton } from "@/app/components/ui/pill-button";
@@ -25,6 +27,7 @@ const LOGIN_ERROR_MESSAGES = {
 
 export default function LoginPage() {
     const router = useRouter();
+    const { t } = useTranslation(["auth", "common"]);
     const {
         isAuthenticated,
         authLoading,
@@ -74,11 +77,11 @@ export default function LoginPage() {
                 {/* Login Form */}
                 <div className={cn(authGlassCardClassName, "mb-4")}>
                     <h2 className="mb-6 text-left text-2xl font-medium font-serif text-gray-950">
-                        Log In
+                        {t("auth:login.title", "Log In")}
                     </h2>
                     <form onSubmit={handleLogin} className="space-y-4">
                         <div>
-                            <FieldLabel htmlFor="email">Email</FieldLabel>
+                            <FieldLabel htmlFor="email">{t("auth:login.email_label", "Email")}</FieldLabel>
                             <Input
                                 id="email"
                                 type="email"
@@ -86,19 +89,20 @@ export default function LoginPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
                                 className={`w-full ${authInputClassName}`}
+                                placeholder={t("auth:login.email_placeholder", "name@example.com")}
                             />
                         </div>
 
                         <div>
                             <div className="flex items-start justify-between gap-3">
                                 <FieldLabel htmlFor="password">
-                                    Password
+                                    {t("auth:login.password_label", "Password")}
                                 </FieldLabel>
                                 <Link
                                     href="/forgot-password"
                                     className="text-xs font-medium text-gray-500 transition-colors hover:text-gray-950"
                                 >
-                                    Forgot password?
+                                    {t("auth:login.forgot_password", "Forgot password?")}
                                 </Link>
                             </div>
                             <Input
@@ -122,7 +126,7 @@ export default function LoginPage() {
                                         }
                                         className="ml-2 underline underline-offset-2"
                                     >
-                                        Retry
+                                        {t("common:actions.retry", "Retry")}
                                     </button>
                                 )}
                             </div>
@@ -136,7 +140,7 @@ export default function LoginPage() {
                                 disabled={loading}
                                 className="w-full"
                             >
-                                {loading ? "Logging in..." : "Log in"}
+                                {loading ? t("common:status.loading", "Logging in...") : t("auth:login.submit_button", "Log in")}
                             </PillButton>
                         </div>
                         <AuthDivider />
@@ -148,12 +152,12 @@ export default function LoginPage() {
                     </form>
                 </div>
                 <div className="text-center text-sm text-gray-500">
-                    Don&apos;t have an account?{" "}
+                    {t("auth:login.no_account", "Don't have an account?")}{" "}
                     <Link
                         href="/signup"
                         className="font-medium transition-colors hover:text-gray-950"
                     >
-                        Sign up
+                        {t("auth:login.sign_up", "Sign up")}
                     </Link>
                 </div>
             </div>

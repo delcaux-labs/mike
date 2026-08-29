@@ -1,0 +1,64 @@
+{
+  "nav": {
+    "assistant": "Assistant",
+    "projects": "Projects",
+    "recent_projects": "Recent Projects",
+    "library": "Library",
+    "templates": "Templates",
+    "workflows": "Workflows",
+    "history": "History",
+    "tabular_reviews": "Tabular Reviews",
+    "settings": "Settings",
+    "support": "Support",
+    "logout": "Log out"
+  },
+  "actions": {
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "edit": "Edit",
+    "update": "Update",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "search": "Search...",
+    "upload": "Upload",
+    "download": "Download",
+    "copy": "Copy",
+    "copied": "Copied",
+    "filter": "Filter",
+    "view": "View",
+    "create": "Create",
+    "apply": "Apply",
+    "retry": "Retry",
+    "skip": "Skip",
+    "accept": "Accept",
+    "reject": "Reject",
+    "export": "Export"
+  },
+  "status": {
+    "loading": "Loading...",
+    "ready": "Ready",
+    "pending": "Pending",
+    "processing": "Processing",
+    "error": "Error",
+    "success": "Success",
+    "offline": "Offline",
+    "online": "Online"
+  },
+  "dialog": {
+    "confirm_title": "Are you sure?",
+    "delete_title": "Confirm Deletion",
+    "unsaved_changes": "You have unsaved changes. Do you want to leave?",
+    "warning": "Warning"
+  },
+  "empty": {
+    "no_results": "No results found",
+    "no_items": "No items yet"
+  }
+}

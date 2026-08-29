@@ -1,0 +1,35 @@
+{
+  "input_placeholder": "Ask Mike anything about your documents...",
+  "send": "Send",
+  "stop": "Stop",
+  "new_chat": "New Chat",
+  "history": "Chat History",
+  "model_select": "Select Model",
+  "reasoning_level": "Reasoning Level",
+  "citations": "Citations",
+  "attachments": "Attachments",
+  "ask_input": {
+    "title": "Information Required",
+    "inputs_sent": "Inputs sent",
+    "question": "Question",
+    "documents": "Documents",
+    "skip": "Skip",
+    "unskip": "Unskip",
+    "confirm": "Confirm",
+    "confirmed": "Confirmed",
+    "submit": "Submit Answers",
+    "other_option": "Other...",
+    "type_answer": "Type your answer...",
+    "doc_prompt": "Add the following documents if available:",
+    "add": "+ Add",
+    "files_added": "{{count}} file added",
+    "files_added_plural": "{{count}} files added"
+  },
+  "edits": {
+    "accept": "Accept",
+    "reject": "Reject",
+    "accept_all": "Accept All",
+    "reject_all": "Reject All",
+    "diff_view": "View Diff"
+  }
+}

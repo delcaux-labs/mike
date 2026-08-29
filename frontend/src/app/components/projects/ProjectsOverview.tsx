@@ -52,13 +52,7 @@ import { TabPillButton } from "@/app/components/ui/tab-pill-button";
 import { useQueryParamTab } from "@/app/hooks/useQueryParamTab";
 import { LIQUID_GLASS_FLOAT_CLASS } from "@/shared/ui/LiquidGlassUI";
 
-function formatDate(iso: string) {
-    return new Date(iso).toLocaleDateString(undefined, {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-    });
-}
+import { formatDate } from "@/app/lib/formatDate";
 
 function getProjectOwnerLabel(project: Project, currentUserId?: string | null) {
     if (project.is_owner ?? project.user_id === currentUserId) return "Me";

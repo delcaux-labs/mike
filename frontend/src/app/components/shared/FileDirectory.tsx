@@ -99,14 +99,7 @@ function mergeDirectoryRows<T extends { id: string }>(current: T[], next: T[]) {
   return [...rows.values()];
 }
 
-function formatDate(iso: string | null) {
-    if (!iso) return null;
-    return new Date(iso).toLocaleDateString(undefined, {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-    });
-}
+import { formatDate } from "@/app/lib/formatDate";
 
 function formatBytes(bytes: number | null | undefined) {
     if (bytes == null) return null;

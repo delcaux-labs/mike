@@ -1,0 +1,57 @@
+{
+  "title": "Settings",
+  "language": {
+    "title": "Language",
+    "description": "Choose your interface language",
+    "english": "English",
+    "french": "Français"
+  },
+  "tabs": {
+    "profile": "Profile",
+    "appearance": "Appearance",
+    "byok": "API Keys (BYOK)",
+    "connectors": "Connectors",
+    "features": "Features",
+    "models": "Models",
+    "personalisation": "Personalisation",
+    "privacy": "Privacy & Data",
+    "security": "Security"
+  },
+  "profile": {
+    "title": "Profile",
+    "display_name": "Display Name",
+    "display_name_placeholder": "Enter your name",
+    "organisation": "Organisation",
+    "organisation_placeholder": "Enter your organisation",
+    "email": "Email",
+    "email_placeholder": "Enter your email",
+    "email_updated": "Email updated.",
+    "email_pending": "One confirmation was accepted. Confirm the email change from both your current and new addresses to finish.",
+    "current_email": "Current email: {{email}}",
+    "language_title": "Language",
+    "language_description": "Choose your interface language",
+    "english": "English",
+    "french": "Français",
+    "usage_plan": "Usage Plan",
+    "plan_free": "Free",
+    "danger_zone": "Danger Zone",
+    "delete_account": "Delete account",
+    "delete_account_desc": "Permanently delete your account and all associated data",
+    "delete_confirm_title": "Delete Account",
+    "delete_confirm_desc": "Are you sure you want to permanently delete your account? This action cannot be undone."
+  },
+  "appearance": {
+    "title": "Appearance",
+    "theme": "Theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_system": "System",
+    "dark_mode": "Dark mode",
+    "dark_mode_desc": "Use a darker color palette throughout Mike."
+  },
+  "security": {
+    "title": "Security",
+    "mfa": "Two-Factor Authentication (MFA)",
+    "mfa_description": "Add an extra layer of security to your account"
+  }
+}

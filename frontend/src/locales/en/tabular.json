@@ -1,0 +1,13 @@
+{
+  "title": "Tabular Review",
+  "new_review": "New Review",
+  "columns": "Columns",
+  "rows": "Rows",
+  "add_column": "Add Column",
+  "add_document": "Add Document",
+  "cell_summary": "Summary",
+  "cell_reasoning": "Reasoning",
+  "flags": "Flags",
+  "export_excel": "Export as Excel",
+  "export_csv": "Export as CSV"
+}

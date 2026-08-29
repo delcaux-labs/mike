@@ -1,0 +1,35 @@
+{
+  "input_placeholder": "Posez une question à Mike sur vos documents...",
+  "send": "Envoyer",
+  "stop": "Arrêter",
+  "new_chat": "Nouvelle discussion",
+  "history": "Historique des discussions",
+  "model_select": "Sélectionner un modèle",
+  "reasoning_level": "Niveau de raisonnement",
+  "citations": "Citations",
+  "attachments": "Pièces jointes",
+  "ask_input": {
+    "title": "Informations requises",
+    "inputs_sent": "Informations envoyées",
+    "question": "Question",
+    "documents": "Documents",
+    "skip": "Ignorer",
+    "unskip": "Ne pas ignorer",
+    "confirm": "Confirmer",
+    "confirmed": "Confirmé",
+    "submit": "Envoyer les réponses",
+    "other_option": "Autre...",
+    "type_answer": "Saisissez votre réponse...",
+    "doc_prompt": "Ajoutez les documents suivants si disponibles :",
+    "add": "+ Ajouter",
+    "files_added": "{{count}} fichier ajouté",
+    "files_added_plural": "{{count}} fichiers ajoutés"
+  },
+  "edits": {
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "accept_all": "Tout accepter",
+    "reject_all": "Tout refuser",
+    "diff_view": "Voir les modifications"
+  }
+}

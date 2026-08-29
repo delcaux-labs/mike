@@ -1,0 +1,11 @@
+{
+  "title": "Workflows",
+  "catalog": "Workflow Catalog",
+  "my_workflows": "My Workflows",
+  "run": "Run Workflow",
+  "running": "Running...",
+  "history": "Execution History",
+  "details": "Workflow Details",
+  "inputs": "Inputs",
+  "outputs": "Outputs"
+}

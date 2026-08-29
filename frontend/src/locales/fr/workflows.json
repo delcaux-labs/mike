@@ -1,0 +1,11 @@
+{
+  "title": "Flux de travail",
+  "catalog": "Catalogue de flux de travail",
+  "my_workflows": "Mes flux de travail",
+  "run": "Exécuter le flux",
+  "running": "Exécution en cours...",
+  "history": "Historique des exécutions",
+  "details": "Détails du flux",
+  "inputs": "Entrées",
+  "outputs": "Sorties"
+}

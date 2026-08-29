@@ -2,6 +2,8 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 import { signup } from "@/app/lib/authApi";
 import { Input } from "@/app/components/ui/input";
 import { PillButton } from "@/app/components/ui/pill-button";
@@ -31,6 +33,7 @@ import { GoogleAuthButton } from "@/app/components/auth/GoogleAuthButton";
 import { FieldLabel } from "@/app/components/ui/form-field";
 
 function SignupContent() {
+    const { t } = useTranslation(["auth", "common"]);
     const router = useRouter();
     const searchParams = useSearchParams();
     const { isAuthenticated, authLoading, refreshSession } = useAuth();
@@ -116,10 +119,10 @@ function SignupContent() {
                 <div className="w-full max-w-md">
                     <div className={authGlassCardClassName}>
                         <h1 className="font-serif text-2xl font-medium text-gray-950">
-                            Account created!
+                            {t("auth:signup.account_created", "Account created!")}
                         </h1>
                         <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                            Redirecting you to finish setting up your account...
+                            {t("auth:signup.redirecting", "Redirecting you to finish setting up your account...")}
                         </p>
                         <PillButton
                             asChild
@@ -127,7 +130,7 @@ function SignupContent() {
                             size="normal"
                             className="mt-6"
                         >
-                            <Link href="/onboarding/profile">Continue</Link>
+                            <Link href="/onboarding/profile">{t("common:actions.next", "Continue")}</Link>
                         </PillButton>
                     </div>
                 </div>
@@ -144,13 +147,13 @@ function SignupContent() {
             <div className="w-full max-w-md">
                 <div className={cn(authGlassCardClassName, "mb-4")}>
                     <h2 className="mb-6 text-left text-2xl font-medium font-serif text-gray-950">
-                        Sign Up
+                        {t("auth:signup.title", "Sign Up")}
                     </h2>
 
                     <form onSubmit={handleSignup} className="space-y-4">
                         <div>
                             <FieldLabel htmlFor="email">
-                                Email
+                                {t("auth:signup.email_label", "Email")}
                             </FieldLabel>
                             <Input
                                 id="email"
@@ -164,7 +167,7 @@ function SignupContent() {
 
                         <div>
                             <FieldLabel htmlFor="password">
-                                Password
+                                {t("auth:signup.password_label", "Password")}
                             </FieldLabel>
                             <Input
                                 id="password"
@@ -179,7 +182,7 @@ function SignupContent() {
 
                         <div>
                             <FieldLabel htmlFor="confirmPassword">
-                                Confirm Password
+                                {t("auth:signup.confirm_password_label", "Confirm Password")}
                             </FieldLabel>
                             <Input
                                 id="confirmPassword"
@@ -201,23 +204,23 @@ function SignupContent() {
 
                         <div className="space-y-3 pt-2">
                             <div className="text-center text-xs text-gray-500">
-                                By signing up, you agree to our{" "}
+                                {t("auth:signup.terms_prefix", "By signing up, you agree to our")}{" "}
                                 <Link
                                     href="https://mikeoss.com/terms"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-blue-600 hover:underline"
                                 >
-                                    Terms of Use
+                                    {t("auth:signup.terms_of_use", "Terms of Use")}
                                 </Link>{" "}
-                                and{" "}
+                                {t("auth:signup.and", "and")}{" "}
                                 <Link
                                     href="https://mikeoss.com/privacy"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-blue-600 hover:underline"
                                 >
-                                    Privacy Policy
+                                    {t("auth:signup.privacy_policy", "Privacy Policy")}
                                 </Link>
                             </div>
                             <PillButton
@@ -227,7 +230,7 @@ function SignupContent() {
                                 disabled={loading}
                                 className="w-full"
                             >
-                                {loading ? "Creating account..." : "Sign up"}
+                                {loading ? t("auth:signup.creating", "Creating account...") : t("auth:signup.submit_button", "Sign up")}
                             </PillButton>
                             <AuthDivider />
                             <GoogleAuthButton
@@ -239,12 +242,12 @@ function SignupContent() {
                     </form>
                 </div>
                 <div className="text-center text-sm text-gray-500">
-                    Have an account?{" "}
+                    {t("auth:signup.already_account", "Have an account?")}{" "}
                     <Link
                         href="/login"
                         className="font-medium transition-colors hover:text-gray-950"
                     >
-                        Log in
+                        {t("auth:signup.log_in", "Log in")}
                     </Link>
                 </div>
             </div>
