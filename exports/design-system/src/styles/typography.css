@@ -1,0 +1,20 @@
+/* Typography variables and default scale utilities */
+:root {
+    --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-eb-garamond: "EB Garamond", Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* Liquid-glass heading and title helper styles */
+.display-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 500;
+}
+
+.dense-label {
+    font-size: 0.625rem;
+    line-height: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}

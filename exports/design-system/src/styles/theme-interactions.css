@@ -1,0 +1,68 @@
+:root {
+    --liquid-glass-hover-background: #f5f6f8;
+    --liquid-glass-selected-background: var(--app-surface-active, #eff0f3);
+    --liquid-glass-modal-row-hover-background: #f3f4f6;
+    --liquid-glass-modal-row-selected-background: #e5e7eb;
+
+    --content-fade-color: var(--app-surface, #fdfdfe);
+    --shimmer-edge: #e5e7eb;
+    --shimmer-middle: #d1d5db;
+}
+
+.dark {
+    --liquid-glass-hover-background: var(--app-surface-hover, #19212c);
+    --liquid-glass-selected-background: var(--app-surface-active, #222c38);
+    --liquid-glass-modal-row-hover-background: rgba(25, 33, 44, 0.9);
+    --liquid-glass-modal-row-selected-background: #222c38;
+
+    --content-fade-color: var(--app-surface, #131922);
+    --shimmer-edge: #253142;
+    --shimmer-middle: #364152;
+}
+
+.theme-dropdown-item:hover,
+.theme-dropdown-item:focus,
+.theme-dropdown-item[data-highlighted],
+.liquid-glass-hover:not(:disabled):hover {
+    background-color: var(--liquid-glass-hover-background);
+}
+
+.theme-dropdown-item[data-selected="true"],
+.theme-dropdown-item[data-state="checked"],
+.liquid-glass-selected {
+    background-color: var(--liquid-glass-selected-background);
+}
+
+.theme-dropdown-selected,
+.theme-dropdown-item.theme-dropdown-selected {
+    background-color: var(--liquid-glass-selected-background);
+}
+
+.liquid-glass-pressed:not(:disabled):active {
+    background-color: var(--liquid-glass-selected-background);
+}
+
+.group:hover .liquid-glass-group-hover {
+    background-color: var(--liquid-glass-hover-background);
+}
+
+.liquid-glass-modal-row-hover:not(:disabled):hover {
+    background-color: var(--liquid-glass-modal-row-hover-background);
+}
+
+.liquid-glass-modal-row-selected {
+    background-color: var(--liquid-glass-modal-row-selected-background);
+}
+
+.theme-shimmer {
+    background-image: linear-gradient(
+        to right,
+        var(--shimmer-edge),
+        var(--shimmer-middle),
+        var(--shimmer-edge)
+    );
+}
+
+.content-bottom-fade {
+    background: linear-gradient(to bottom, transparent, var(--content-fade-color));
+}

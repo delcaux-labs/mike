@@ -1,0 +1,24 @@
+{
+  "extends": "../../frontend/tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "typeRoots": ["../../frontend/node_modules/@types"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@radix-ui/*": ["../../frontend/node_modules/@radix-ui/*"],
+      "class-variance-authority": ["../../frontend/node_modules/class-variance-authority"],
+      "clsx": ["../../frontend/node_modules/clsx"],
+      "lucide-react": ["../../frontend/node_modules/lucide-react"],
+      "tailwind-merge": ["../../frontend/node_modules/tailwind-merge"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
